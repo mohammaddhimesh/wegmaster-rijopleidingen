@@ -115,21 +115,26 @@ VARIANT_BREEDTES = (640, 960, 1280)
 
 
 def optimaliseer_hero(h, wat):
-    def tag(cls):
+    def tag(cls, optioneel=False):
         m = re.search(r'<img class="' + re.escape(cls) + r'"[^>]*>', h) or \
             re.search(r'<img [^>]*class="' + re.escape(cls) + r'"[^>]*>', h)
         if not m:
+            if optioneel:
+                return None
             raise BuildFout(f"{wat}: hero-foto {cls} niet gevonden")
         return m.group(0)
 
-    t_s2, t_clean, t_city = tag("stp-slide stp-s2"), tag("stp-clean"), tag("stp-city")
+    # .stp-s2 (bovenste foto op mobiel) is optioneel: sinds 28-11-2026 verwijderd, alleen .stp-city
+    t_s2, t_clean, t_city = tag("stp-slide stp-s2", True), tag("stp-clean"), tag("stp-city")
     src = lambda t: re.search(r'src="(/img/[^"]+)"', t).group(1)
-    s2, clean, city = src(t_s2), src(t_clean), src(t_city)
+    s2, clean, city = (src(t_s2) if t_s2 else None), src(t_clean), src(t_city)
 
     # srcset voor .stp-s2 als de kleinere versies bestaan
-    naam = os.path.splitext(os.path.basename(s2))[0]
-    varianten = [(f"/{VARIANT_DIR}/{naam}-{w}.webp", w) for w in VARIANT_BREEDTES
-                 if os.path.exists(os.path.join(ROOT, VARIANT_DIR, f"{naam}-{w}.webp"))]
+    varianten = []
+    if s2:
+        naam = os.path.splitext(os.path.basename(s2))[0]
+        varianten = [(f"/{VARIANT_DIR}/{naam}-{w}.webp", w) for w in VARIANT_BREEDTES
+                     if os.path.exists(os.path.join(ROOT, VARIANT_DIR, f"{naam}-{w}.webp"))]
     s2_srcset = ", ".join(f"{u} {w}w" for u, w in varianten + [(s2, 1672)]) if varianten else ""
 
     # telefoon (<=600px): .stp-city als uitsnede = precies het deel dat je ziet (zelfde pixels, half zo groot)
@@ -141,7 +146,7 @@ def optimaliseer_hero(h, wat):
     city_m_set = f"{city_m720} 720w, {city_m} 855w" if city_m720 else city_m
 
     nieuw_s2 = t_s2
-    if s2_srcset:
+    if s2 and s2_srcset:
         nieuw_s2 = nieuw_s2.replace(f'src="{s2}"', f'src="{s2}" srcset="{s2_srcset}" sizes="100vw"')
     nieuw_clean = re.sub(r'\s(loading="lazy"|fetchpriority="low")', "", t_clean)
     nieuw_clean = nieuw_clean.replace("<img ", '<img fetchpriority="high" ', 1)
@@ -153,8 +158,10 @@ def optimaliseer_hero(h, wat):
     if city_m:
         pic_city = pic_city.replace("<img ", f'<source media="(max-width:600px)" srcset="{city_m_set}"'
                                     + (' sizes="100vw"' if city_m720 else '') + '><img ', 1)
-    for oud, nieuw in ((t_s2, pic(MQ_GROOT, nieuw_s2)), (t_clean, pic(MQ_KLEIN, nieuw_clean)),
-                       (t_city, pic_city)):
+    paren = [(t_clean, pic(MQ_KLEIN, nieuw_clean)), (t_city, pic_city)]
+    if t_s2:
+        paren.insert(0, (t_s2, pic(MQ_GROOT, nieuw_s2)))
+    for oud, nieuw in paren:
         if h.count(oud) != 1:
             raise BuildFout(f"{wat}: hero-foto niet precies 1x gevonden")
         h = h.replace(oud, nieuw)
@@ -162,7 +169,7 @@ def optimaliseer_hero(h, wat):
     # preload per schermformaat (oude algemene preload vervalt)
     pre_s2 = (f'<link rel="preload" as="image" href="{s2}" imagesrcset="{s2_srcset}" imagesizes="100vw" '
               if s2_srcset else f'<link rel="preload" as="image" href="{s2}" ')
-    pre = (pre_s2 + f'media="{MQ_KLEIN}" fetchpriority="high">\n'
+    pre = ((pre_s2 + f'media="{MQ_KLEIN}" fetchpriority="high">\n' if s2 else '')
            + (f'<link rel="preload" as="image" href="{city_m}" '
               + (f'imagesrcset="{city_m_set}" imagesizes="100vw" ' if city_m720 else '')
               + 'media="(max-width:600px)" fetchpriority="high">\n'
