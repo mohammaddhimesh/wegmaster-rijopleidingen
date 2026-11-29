@@ -2148,6 +2148,7 @@ html.is-admin.kb-open .admin-toggle{display:none!important;}
     <input type="tel" name="qf_tel" autocomplete="tel" required placeholder="Telefoon" data-ph-nl="Telefoon" data-ph-en="Phone">
     <input type="text" name="qf_pc" autocomplete="postal-code" required placeholder="Postcode" data-ph-nl="Postcode" data-ph-en="Postcode">
   </div>
+  <input type="email" name="qf_email" autocomplete="email" inputmode="email" required placeholder="E-mailadres" data-ph-nl="E-mailadres" data-ph-en="Email address">
   <button type="submit" data-nl="Plan je gratis proefles &rarr;" data-en="Book your free trial lesson &rarr;">Plan je gratis proefles &rarr;</button>
   <p class="qf-note" data-nl="Vrijblijvend &middot; binnen 24 uur reactie" data-en="No obligation &middot; reply within 24 hours">Vrijblijvend &middot; binnen 24 uur reactie</p>
 </form></div>
@@ -2193,6 +2194,7 @@ html.is-admin.kb-open .admin-toggle{display:none!important;}
     <input type="tel" name="qf_tel" autocomplete="tel" required placeholder="Telefoon" data-ph-nl="Telefoon" data-ph-en="Phone">
     <input type="text" name="qf_pc" autocomplete="postal-code" required placeholder="Postcode" data-ph-nl="Postcode" data-ph-en="Postcode">
   </div>
+  <input type="email" name="qf_email" autocomplete="email" inputmode="email" required placeholder="E-mailadres" data-ph-nl="E-mailadres" data-ph-en="Email address">
   <button type="submit" data-nl="Plan je gratis proefles &rarr;" data-en="Book your free trial lesson &rarr;">Plan je gratis proefles &rarr;</button>
   <p class="qf-note" data-nl="Vrijblijvend &middot; binnen 24 uur reactie" data-en="No obligation &middot; reply within 24 hours">Vrijblijvend &middot; binnen 24 uur reactie</p>
 </form>
@@ -4255,9 +4257,9 @@ if (FAME_PHOTOS.length){
 
 
 <script>
-/* Snel-aanmeldformulier (hero): naam + telefoon + postcode is genoeg.
-   Direct versturen (EmailJS naar WegMaster), Google Ads-conversie "Aanmelding formulier",
-   Meta Lead en Sheet-log. Geen e-mail nodig, geen andere pagina. */
+/* Snel-aanmeldformulier (hero): naam + telefoon + postcode + e-mail is genoeg.
+   Direct versturen (EmailJS naar WegMaster + bevestiging aan leerling), Google Ads-conversie
+   "Aanmelding formulier", Meta Lead en Sheet-log. Geen andere pagina. */
 (function(){
   document.querySelectorAll('form.qf').forEach(function(qf){
   function en(){ return (typeof lang!=='undefined'&&lang==='en'); }
@@ -4269,22 +4271,22 @@ if (FAME_PHOTOS.length){
     if(!box){ box=document.createElement('p'); box.className='qf-result'; box.setAttribute('role','status'); qf.appendChild(box); }
     box.className='qf-result '+(ok?'qf-result--ok':'qf-result--err');
     box.textContent = ok
-      ? (en()?'✅ Thank you! We will call you within 1 hour.':'✅ Bedankt! We bellen je binnen 1 uur.')
+      ? (en()?'✅ Thank you! We will call you within 1 hour. Check your inbox for a confirmation.':'✅ Bedankt! We bellen je binnen 1 uur. Check ook je inbox voor een bevestiging.')
       : (en()?'Sending failed. Please try again or send us a WhatsApp.':'Versturen lukte niet. Probeer het opnieuw of stuur ons een WhatsApp.');
   }
   qf.addEventListener('submit',function(e){
     e.preventDefault(); e.stopPropagation();
     if(qf.dataset.state==='sending'||qf.dataset.state==='sent') return;
-    var n=qf.qf_naam.value.trim(), t=qf.qf_tel.value.trim(), pc=qf.qf_pc.value.trim();
-    if(!n||!t||!pc){ (!n?qf.qf_naam:!t?qf.qf_tel:qf.qf_pc).focus(); qf.reportValidity&&qf.reportValidity(); return; }
+    var n=qf.qf_naam.value.trim(), t=qf.qf_tel.value.trim(), pc=qf.qf_pc.value.trim(), em=qf.qf_email.value.trim();
+    if(!n||!t||!pc||!em||!qf.qf_email.checkValidity()){ (!n?qf.qf_naam:!t?qf.qf_tel:!pc?qf.qf_pc:qf.qf_email).focus(); qf.reportValidity&&qf.reportValidity(); return; }
     if(t.replace(/[^0-9]/g,'').length<9){ qf.qf_tel.setCustomValidity(en()?'Please enter a valid phone number':'Vul een geldig telefoonnummer in'); qf.qf_tel.reportValidity(); qf.qf_tel.addEventListener('input',function(){ qf.qf_tel.setCustomValidity(''); },{once:true}); return; }
     var id='wm-'+((window.crypto&&typeof crypto.randomUUID==='function')?crypto.randomUUID():Date.now().toString(36)+'-'+Math.random().toString(36).slice(2));
     var gclid=(window.wmGetGclid?window.wmGetGclid():'');
     var p={
       submission_id:id, from_name:n, phone:t,
-      reply_to:EMAILJS_CONFIG.adminEmail, student_email:'-',
+      reply_to:em, student_email:em,
       city:pc, category:'-', package:'-',
-      remarks:'Snel-formulier (hero): alleen naam, telefoon en postcode',
+      remarks:'Snel-formulier (hero)',
       admin_email:EMAILJS_CONFIG.adminEmail,
       submitted_at:new Date().toLocaleString('nl-NL'),
       gclid:gclid,
@@ -4297,7 +4299,8 @@ if (FAME_PHOTOS.length){
     if(btn){ btn.disabled=true; btn.textContent=en()?'Sending…':'Versturen…'; }
     emailjs.send(EMAILJS_CONFIG.serviceId, EMAILJS_CONFIG.adminTemplateId, p).then(function(){
       qf.dataset.state='sent';
-      try{ wmTrackConversion('lead', undefined, { phone:t }, id); }catch(err){}
+      try{ wmTrackConversion('lead', undefined, { email:em, phone:t }, id); }catch(err){}
+      try{ emailjs.send(EMAILJS_CONFIG.serviceId, EMAILJS_CONFIG.studentTemplateId, Object.assign({}, p, {gclid:'', bron:'', klik_datum:''})).catch(function(){}); }catch(err){}
       try{ wmLogLead(p); }catch(err){}
       msg(true);
       qf.querySelectorAll('input').forEach(function(el){ el.disabled=true; });
