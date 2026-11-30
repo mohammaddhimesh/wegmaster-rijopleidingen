@@ -1,20 +1,16 @@
 # Verre steden zonder echte lessen: doorsturen naar home
-# (Gooi-plaatsen, ook Hilversum, gaan naar /rijschool-gooi)
+# (Gooi: Hilversum, Bussum en Huizen hebben een eigen pagina; Naarden -> Bussum, Blaricum -> Huizen, rest -> /rijschool-gooi)
 # (Nieuwegein en Houten gaan naar /rijschool-utrecht)
 /rijschool-nieuwegein   /rijschool-utrecht   301!
 /rijschool-nieuwegein.html   /rijschool-utrecht   301!
 /rijschool-houten   /rijschool-utrecht   301!
 /rijschool-houten.html   /rijschool-utrecht   301!
-/rijschool-hilversum   /rijschool-gooi   301!
-/rijschool-hilversum.html   /rijschool-gooi   301!
 /rijschool-almere        /   301!
 /rijschool-almere.html   /   301!
 /rijschool-almere-stad        /   301!
 /rijschool-almere-stad.html   /   301!
-/rijschool-blaricum   /rijschool-gooi   301!
-/rijschool-blaricum.html   /rijschool-gooi   301!
-/rijschool-bussum   /rijschool-gooi   301!
-/rijschool-bussum.html   /rijschool-gooi   301!
+/rijschool-blaricum   /rijschool-huizen   301!
+/rijschool-blaricum.html   /rijschool-huizen   301!
 /rijschool-diemen        /   301!
 /rijschool-diemen.html   /   301!
 /rijschool-driebergen        /   301!
@@ -23,8 +19,6 @@
 /rijschool-ermelo.html   /   301!
 /rijschool-harderwijk        /   301!
 /rijschool-harderwijk.html   /   301!
-/rijschool-huizen   /rijschool-gooi   301!
-/rijschool-huizen.html   /rijschool-gooi   301!
 /rijschool-ijsselstein        /   301!
 /rijschool-ijsselstein.html   /   301!
 /rijschool-laren   /rijschool-gooi   301!
@@ -33,8 +27,8 @@
 /rijschool-lelystad.html   /   301!
 /rijschool-maarssen        /   301!
 /rijschool-maarssen.html   /   301!
-/rijschool-naarden   /rijschool-gooi   301!
-/rijschool-naarden.html   /rijschool-gooi   301!
+/rijschool-naarden   /rijschool-bussum   301!
+/rijschool-naarden.html   /rijschool-bussum   301!
 /rijschool-nunspeet        /   301!
 /rijschool-nunspeet.html   /   301!
 /rijschool-putten        /   301!
