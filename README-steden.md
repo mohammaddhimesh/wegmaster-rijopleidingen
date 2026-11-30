@@ -2,7 +2,7 @@
 
 **Kort:** je bewerkt alleen `index.html` (en soms `steden.json`). Netlify draait bij elke deploy `python3 build.py`, en dat maakt automatisch:
 
-- 14 stadspagina's: `/rijschool-amersfoort`, `/rijschool-soest`, `/rijschool-nijkerk`, `/rijschool-leusden`, `/rijschool-hoevelaken`, `/rijschool-zeist`, `/rijschool-baarn`, `/rijschool-bunschoten`, `/rijschool-woudenberg`, `/rijschool-soesterberg`, `/rijschool-bilthoven`, `/rijschool-de-bilt`, `/rijschool-gooi` (Gooi regio), `/rijschool-utrecht` (Utrecht, Nieuwegein, Houten)
+- 17 stadspagina's: `/rijschool-amersfoort`, `/rijschool-soest`, `/rijschool-nijkerk`, `/rijschool-leusden`, `/rijschool-hoevelaken`, `/rijschool-zeist`, `/rijschool-baarn`, `/rijschool-bunschoten`, `/rijschool-woudenberg`, `/rijschool-soesterberg`, `/rijschool-bilthoven`, `/rijschool-de-bilt`, `/rijschool-gooi` (Gooi regio), `/rijschool-hilversum`, `/rijschool-bussum` (Bussum + Naarden), `/rijschool-huizen` (Huizen + Blaricum), `/rijschool-utrecht` (Utrecht, Nieuwegein, Houten)
 - de map `/img/` (de foto's van de stadspagina's als losse bestanden)
 - 1 dienstpagina, precies dezelfde pagina als de homepage: `/automaat-rijles-amersfoort`. Instellingen: `DIENSTEN` in `build.py`. (`/spoed-rijlessen-amersfoort` is verwijderd en wordt via `_redirects` doorgestuurd naar de homepage.)
 - 1 pagina voor de verkeersregelaar-opleiding: `/verkeersregelaar-opleiding` (dezelfde pagina als de homepage, maar opent direct op de verkeersregelaar-inhoud). Op de stadspagina's, de dienstpagina en de homepage wordt die inhoud weggehaald; het menu en de footer linken daar naar `/verkeersregelaar-opleiding`. Zo zien Google en Google Ads op een stadspagina alleen rijles-inhoud.
