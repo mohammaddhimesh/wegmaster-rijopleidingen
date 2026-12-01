@@ -30,10 +30,12 @@ SITE = "https://wegmaster-rijopleidingen.nl"
 # Tracking die op ELKE pagina aanwezig moet zijn. Ontbreekt er één,
 # dan stopt de build (de live site blijft dan zoals hij is).
 TRACKING = [
-    "AW-18306777925",
-    "AW-18306777925/GRwtCOzhlJ8dEMWGrZlE",   # formulier (primair)
-    "AW-18306777925/xI6uCKfg59QcEMWGrZlE",   # bellen / WhatsApp
-    "allow_enhanced_conversions",
+    "consent.js",                            # Consent Mode + eigenaar/test-vlag (vóór GTM)
+    "GTM-P3T8JRZK",                          # Google Tag Manager (Ads, GA4, Clarity)
+    "event:'wm_lead'",                       # formulier -> Ads 'Aanmelding formulier' (primair)
+    "event:'wm_call'",                       # bellen   -> Ads 'Bellen / WhatsApp klik'
+    "event:'wm_whatsapp'",                   # WhatsApp -> Ads 'Bellen / WhatsApp klik'
+    "transaction_id",                        # dubbele formulier-conversies voorkomen
     "template_xcebm69",                      # EmailJS admin
     "template_zq02f9v",                      # EmailJS leerling
     "wm_gclid",

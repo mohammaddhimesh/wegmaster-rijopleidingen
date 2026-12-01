@@ -40,14 +40,20 @@
 <!-- ===== Consent Mode (standaard granted) + Clarity ===== -->
 <script src="consent.js"></script>
 
-<!-- ===== Google Ads (gtag.js) — Conversie actief bij: Bellen, WhatsApp én gelukte formulier-aanmelding ===== -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18306777925"></script>
+<!-- ===== Google Tag Manager (GTM-P3T8JRZK) — alle tags (Google Ads, GA4, Clarity) staan in GTM =====
+     consent.js hierboven MOET vóór GTM laden (Consent Mode standaard 'granted').
+     De site meldt alleen WAT er gebeurt via dataLayer-events:
+       wm_lead      = gelukte aanmelding (groot formulier of snel-formulier)   -> Google Ads 'Aanmelding formulier' + GA4 generate_lead
+       wm_call      = klik op bellen (tel:)                                    -> Google Ads 'Bellen / WhatsApp klik' + GA4 phone_click
+       wm_whatsapp  = klik op WhatsApp                                         -> Google Ads 'Bellen / WhatsApp klik' + GA4 whatsapp_click -->
+<!-- Netlify deploy previews laden de GTM-testomgeving 'Deploy previews (test)'; de live site laadt altijd de gewone (Live) versie. -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl+(/^deploy-preview-\d+--/.test(location.hostname)?'&gtm_auth=MAYfd9S1Ql1DKWwPBHKUBw&gtm_preview=env-29&gtm_cookies_win=x':'');f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-P3T8JRZK');</script>
 <script>
   window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'AW-18306777925', { 'allow_enhanced_conversions': true });
-  gtag('config', 'G-RQ52QDSQX7');   // Google Analytics 4 (zelfde tag, zelfde consent)
 
   // gclid vastleggen bij binnenkomst via advertentie (voor offline conversie-matching)
   (function(){
@@ -58,10 +64,25 @@
     }catch(e){}
   })();
   window.wmGetGclid = function(){ try{ return localStorage.getItem('wm_gclid') || ''; }catch(e){ return ''; } };
-  // Vuurt een Google Ads-conversie af bij klik op Bellen of WhatsApp.
+
+  // Stuurt een event naar GTM. cb (optioneel) wordt aangeroepen zodra GTM klaar is
+  // met de tags voor dit event (eventCallback), met eventTimeout als vangnet.
+  function wmPush(data, cb){
+    var done = false;
+    var fin = function(){ if(done) return; done = true; if(cb){ try{ cb(); }catch(e){} } };
+    try{
+      if(cb){ data.eventCallback = fin; data.eventTimeout = 800; }
+      data.pagina = location.pathname;
+      window.dataLayer.push(data);
+    }catch(e){ fin(); }
+    // GTM niet geladen (bv. adblocker)? De aanroeper heeft een vangnet van 800ms.
+    return fin;
+  }
+
+  // Meldt een aanmelding ('lead') of een klik op Bellen ('call') aan GTM.
   // Voor 'call' (tel:-links) wachten we tot de conversie is verstuurd
   // VOORDAT we de telefoon-app openen — anders gaat de meting verloren op mobiel.
-  function wmTrackConversion(type, url, userData, transactionId){
+  function wmTrackConversion(type, url, userData, transactionId, formType){
     try{ if(window.wmMeta){ if(type === 'lead') window.wmMeta('Lead'); else if(type === 'call') window.wmMeta('Contact'); } }catch(e){}
     var navigated = false;
     var go = function(){
@@ -70,33 +91,19 @@
       if(typeof url === 'string' && url){ window.location.href = url; }
     };
     try{
-      if(typeof gtag==='function'){
-        // Enhanced conversions: gehashte e-mail/telefoon meesturen (Google hasht client-side)
-        if(userData && (userData.email || userData.phone)){
-          // Normaliseren voor betere match: e-mail kleine letters, telefoon in E.164 (+31...)
-          var em = userData.email ? String(userData.email).trim().toLowerCase() : undefined;
-          var ph = userData.phone ? String(userData.phone).replace(/[^0-9+]/g,'') : '';
-          if(ph.indexOf('00') === 0) ph = '+' + ph.slice(2);
-          else if(ph.charAt(0) === '0') ph = '+31' + ph.slice(1);
-          else if(ph && ph.charAt(0) !== '+') ph = '+' + ph;
-          gtag('set', 'user_data', {
-            'email': em,
-            'phone_number': ph || undefined
-          });
-        }
-        var wmSendTo = (type === 'lead')
-          ? 'AW-18306777925/GRwtCOzhlJ8dEMWGrZlE'   /* Aanmelding formulier (echte lead) */
-          : 'AW-18306777925/xI6uCKfg59QcEMWGrZlE';  /* WhatsApp / Bellen klik */
-        gtag('event','conversion',{
-          'send_to': wmSendTo,
-          'value':1.0,
-          'currency':'EUR',
-          'transaction_id': (type === 'lead') ? transactionId : undefined,
-          'event_callback': (type === 'call') ? go : undefined
-        });
+      if(type === 'lead'){
+        // Enhanced conversions: e-mail/telefoon genormaliseerd meegeven (GTM hasht ze voor Google Ads)
+        var em = (userData && userData.email) ? String(userData.email).trim().toLowerCase() : undefined;
+        var ph = (userData && userData.phone) ? String(userData.phone).replace(/[^0-9+]/g,'') : '';
+        if(ph.indexOf('00') === 0) ph = '+' + ph.slice(2);
+        else if(ph.charAt(0) === '0') ph = '+31' + ph.slice(1);
+        else if(ph && ph.charAt(0) !== '+') ph = '+' + ph;
+        wmPush({ event:'wm_lead', transaction_id: transactionId || undefined,
+                 email: em, phone: ph || undefined, form_type: formType || 'formulier' });
+        // Persoonsgegevens niet laten hangen voor volgende events
+        try{ window.dataLayer.push({ email: undefined, phone: undefined, transaction_id: undefined }); }catch(e){}
       } else if(type === 'call'){
-        // gtag niet geladen: toch doorgaan naar de telefoon-app
-        go();
+        wmPush({ event:'wm_call' }, go);
       }
     }catch(e){ if(type === 'call'){ go(); } }
 
@@ -106,7 +113,7 @@
       setTimeout(go, 800);
       return false; // voorkom dat de browser de tel:-link direct opent
     }
-    return true; // WhatsApp e.d.: opent in nieuw tabblad, pagina blijft leven
+    return true;
   }
 
   // Voegt een herkomst-tag toe aan de WhatsApp-tekst, zodat de eigenaar in de
@@ -136,7 +143,7 @@
     }catch(e){ return url; }
   }
 
-  // Opent WhatsApp betrouwbaar: vuurt eerst de conversie af en wacht op mobiel
+  // Opent WhatsApp betrouwbaar: meldt eerst het event aan GTM en wacht op mobiel
   // tot de meting is verstuurd VOORDAT de pagina naar de WhatsApp-app springt,
   // anders gaat de conversie verloren (zelfde aanpak als de Bellen-knop).
   function wmOpenWhatsApp(url){
@@ -147,22 +154,14 @@
 
     if(!isMobile){
       // Desktop: opent in nieuw tabblad, de pagina blijft leven dus de ping voltooit.
-      try{ if(typeof gtag==='function'){ gtag('event','conversion',{'send_to':'AW-18306777925/xI6uCKfg59QcEMWGrZlE','value':1.0,'currency':'EUR'}); } }catch(e){}
+      wmPush({ event:'wm_whatsapp' });
       window.open(url, '_blank', 'noopener');
       return;
     }
-    // Mobiel: wacht tot de conversie is verstuurd, open daarna WhatsApp.
+    // Mobiel: wacht tot GTM klaar is, open daarna WhatsApp.
     var opened = false;
     var go = function(){ if(opened) return; opened = true; window.location.href = url; };
-    try{
-      if(typeof gtag==='function'){
-        gtag('event','conversion',{
-          'send_to':'AW-18306777925/xI6uCKfg59QcEMWGrZlE',
-          'value':1.0,'currency':'EUR',
-          'event_callback': go
-        });
-      } else { go(); }
-    }catch(e){ go(); }
+    wmPush({ event:'wm_whatsapp' }, go);
     setTimeout(go, 800); // vangnet: open WhatsApp sowieso, ook als de callback uitblijft
   }
 </script>
@@ -2047,6 +2046,8 @@ html.is-admin.kb-open .admin-toggle{display:none!important;}
 </style>
 </head>
 <body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-P3T8JRZK" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <!-- Editable data: prices/lessons and success-story photos live here so the
      admin panel can update them and bake the changes into a downloadable copy
@@ -3493,7 +3494,7 @@ function handleRegisterSubmit(e){
       accepted = true;
       form.dataset.submissionState = 'sent';
       try{
-        wmTrackConversion('lead', undefined, { email: email, phone: telefoon }, submissionId);
+        wmTrackConversion('lead', undefined, { email: email, phone: telefoon }, submissionId, 'groot');
       }catch(err){ console.warn('Registration accepted; conversion tracking failed.'); }
       try{ wmLogLead(templateParams); }catch(err){}
       showRegisterResult('success');
@@ -4305,7 +4306,7 @@ if (FAME_PHOTOS.length){
     if(btn){ btn.disabled=true; btn.textContent=en()?'Sending…':'Versturen…'; }
     emailjs.send(EMAILJS_CONFIG.serviceId, EMAILJS_CONFIG.adminTemplateId, p).then(function(){
       qf.dataset.state='sent';
-      try{ wmTrackConversion('lead', undefined, { email:em, phone:t }, id); }catch(err){}
+      try{ wmTrackConversion('lead', undefined, { email:em, phone:t }, id, 'hero'); }catch(err){}
       try{ emailjs.send(EMAILJS_CONFIG.serviceId, EMAILJS_CONFIG.studentTemplateId, Object.assign({}, p, {gclid:'', bron:'', klik_datum:''})).catch(function(){}); }catch(err){}
       try{ wmLogLead(p); }catch(err){}
       msg(true);

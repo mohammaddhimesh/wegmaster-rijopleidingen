@@ -2,6 +2,33 @@
 <html lang="nl">
 <head>
 <meta charset="UTF-8">
+<!-- ===== Tracking: Consent Mode + Google Tag Manager (GTM-P3T8JRZK) ===== -->
+<script src="/consent.js"></script>
+<!-- Netlify deploy previews laden de GTM-testomgeving 'Deploy previews (test)'; de live site laadt altijd de gewone (Live) versie. -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl+(/^deploy-preview-\d+--/.test(location.hostname)?'&gtm_auth=MAYfd9S1Ql1DKWwPBHKUBw&gtm_preview=env-29&gtm_cookies_win=x':'');f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-P3T8JRZK');</script>
+<script>
+  // gclid vastleggen (zelfde als op de rest van de site)
+  (function(){ try{ var p=new URLSearchParams(location.search); var id=p.get('gclid')||p.get('wbraid')||p.get('gbraid');
+    if(id){ localStorage.setItem('wm_gclid', id); localStorage.setItem('wm_gclid_ts', String(Date.now())); } }catch(e){} })();
+  // Bellen / WhatsApp op blogpagina's: event naar GTM, pas daarna de app openen (vangnet 800ms)
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[href^="tel:"], a[href*="wa.me/"], a[href*="api.whatsapp.com"]');
+    if(!a) return;
+    var isTel = a.getAttribute('href').indexOf('tel:') === 0;
+    var url = a.href, newTab = !isTel && a.target === '_blank';
+    var mobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '');
+    var ev = { event: isTel ? 'wm_call' : 'wm_whatsapp', pagina: location.pathname };
+    if(newTab && !mobile){ window.dataLayer.push(ev); return; } // desktop: nieuw tabblad, pagina blijft leven
+    e.preventDefault();
+    var done = false, go = function(){ if(done) return; done = true; if(newTab && !mobile){ window.open(url, '_blank', 'noopener'); } else { location.href = url; } };
+    ev.eventCallback = go; ev.eventTimeout = 800;
+    window.dataLayer.push(ev); setTimeout(go, 800);
+  }, true);
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Wat Kost een Rijschool in 2026? — Complete Prijsoverzicht | WegMaster Rijopleidingen</title>
 <meta name="description" content="Wat kost een rijschool in Amersfoort en Nederland in 2026? Alle kosten op een rij: rijlessen, CBR-examen, pakketten. Transparante prijzen bij WegMaster Rijopleidingen.">
@@ -125,6 +152,8 @@ tr:nth-child(even) td{background:var(--paper);}
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Hoeveel kost een rijbewijs B gemiddeld in totaal?","acceptedAnswer":{"@type":"Answer","text":"Inclusief theorie-examen, praktijkexamen en rijlessen betaal je gemiddeld €1.500 tot €2.500 voor een rijbewijs B in Nederland."}},{"@type":"Question","name":"Zijn er verborgen kosten bij rijschool WegMaster?","acceptedAnswer":{"@type":"Answer","text":"Nee. Je betaalt je lespakket (bijvoorbeeld 15 lessen voor €795) en geen inschrijfkosten. Het CBR-praktijkexamen betaal je apart: bij WegMaster €350."}},{"@type":"Question","name":"Kan ik rijlessen betalen in termijnen?","acceptedAnswer":{"@type":"Answer","text":"Neem contact op via 06 12452088 om de betalingsmogelijkheden te bespreken. We zoeken graag een oplossing die bij jou past."}},{"@type":"Question","name":"Is een goedkope rijschool een goede keuze?","acceptedAnswer":{"@type":"Answer","text":"Niet altijd. Een lage prijs per les kan meer lessen betekenen. Kijk ook naar het slagingspercentage en reviews van de rijschool."}}]}</script>
 </head>
 <body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-P3T8JRZK" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <header class="hdr">
   <div class="container--wide hdr-row">
     <a href="https://wegmaster-rijopleidingen.nl" class="brand">

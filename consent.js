@@ -1,12 +1,13 @@
-/* WegMaster — tracking-instellingen (laden vóór gtag.js)
-   - Google Ads / GA4: altijd aan (consent standaard 'granted'), geen cookiebanner.
-   - Microsoft Clarity: laadt altijd, met cookies.
+/* WegMaster — tracking-instellingen (laden vóór Google Tag Manager)
+   - Google Ads / GA4 / Clarity draaien via GTM (GTM-P3T8JRZK); consent standaard 'granted', geen cookiebanner.
    - Eigenaar-schakelaar: open 1x  /?owner=1  op je eigen telefoon/pc
-     -> Clarity laadt daar nooit meer en GA4 telt je niet mee.
-     Ongedaan maken: /?owner=0                                               */
+     -> Clarity laadt daar niet, GA4 telt je niet mee en er gaan GEEN Google Ads-conversies weg.
+     Ongedaan maken: /?owner=0
+   - Testmodus: /?wmtest=1  (alleen dit tabblad/deze sessie)
+     -> alle events lopen door GTM (zichtbaar in Tag Assistant), maar er gaan GEEN Google Ads-conversies weg
+        en GA4 krijgt ze als debug (DebugView). Uitzetten: /?wmtest=0 of tabblad sluiten.        */
 (function () {
   var OWNER_KEY = 'wm_owner';
-  var CLARITY_ID = 'yxaoh4p5b0';
   window.dataLayer = window.dataLayer || [];
   window.gtag = window.gtag || function () { dataLayer.push(arguments); };
 
@@ -25,8 +26,20 @@
   } catch (e) {}
   var isOwner = read(OWNER_KEY) === '1';
 
-  // Eigenaar telt ook niet mee in Google Analytics 4 (Google Ads-conversies blijven gewoon werken)
+  // ---- Testmodus (?wmtest=1 / ?wmtest=0), geldt per sessie ----
+  var isTest = false;
+  try {
+    var qt = new URLSearchParams(location.search);
+    if (qt.get('wmtest') === '1') sessionStorage.setItem('wm_test', '1');
+    if (qt.get('wmtest') === '0') sessionStorage.removeItem('wm_test');
+    isTest = sessionStorage.getItem('wm_test') === '1';
+  } catch (e) {}
+
+  // Eigenaar telt niet mee in Google Analytics 4
   if (isOwner) { window['ga-disable-G-RQ52QDSQX7'] = true; }
+
+  // Voor GTM: eigenaar/test-vlag. GTM blokkeert dan de Google Ads-conversies (en Clarity voor de eigenaar).
+  dataLayer.push({ wm_owner: isOwner ? 'true' : 'false', wm_test: isTest ? 'true' : 'false' });
 
   // ---- Google Consent Mode v2: alles toegestaan ----
   gtag('consent', 'default', {
@@ -87,13 +100,5 @@
     window.addEventListener('load', watchCards);
   }
 
-  // ---- Microsoft Clarity (niet voor de eigenaar) ----
-  if (!isOwner) {
-    (function (c, l, a, r, i, t, y) {
-      c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
-      t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
-      y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
-    })(window, document, 'clarity', 'script', CLARITY_ID);
-    window.clarity('consentv2', { ad_Storage: 'granted', analytics_Storage: 'granted' });
-  }
+  // Microsoft Clarity (yxaoh4p5b0) laadt nu via GTM (niet voor de eigenaar).
 })();
