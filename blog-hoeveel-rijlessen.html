@@ -2,6 +2,32 @@
 <html lang="nl">
 <head>
 <meta charset="UTF-8">
+<!-- ===== Tracking: Consent Mode + Google Tag Manager (GTM-P3T8JRZK) ===== -->
+<script src="/consent.js"></script>
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-P3T8JRZK');</script>
+<script>
+  // gclid vastleggen (zelfde als op de rest van de site)
+  (function(){ try{ var p=new URLSearchParams(location.search); var id=p.get('gclid')||p.get('wbraid')||p.get('gbraid');
+    if(id){ localStorage.setItem('wm_gclid', id); localStorage.setItem('wm_gclid_ts', String(Date.now())); } }catch(e){} })();
+  // Bellen / WhatsApp op blogpagina's: event naar GTM, pas daarna de app openen (vangnet 800ms)
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[href^="tel:"], a[href*="wa.me/"], a[href*="api.whatsapp.com"]');
+    if(!a) return;
+    var isTel = a.getAttribute('href').indexOf('tel:') === 0;
+    var url = a.href, newTab = !isTel && a.target === '_blank';
+    var mobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '');
+    var ev = { event: isTel ? 'wm_call' : 'wm_whatsapp', pagina: location.pathname };
+    if(newTab && !mobile){ window.dataLayer.push(ev); return; } // desktop: nieuw tabblad, pagina blijft leven
+    e.preventDefault();
+    var done = false, go = function(){ if(done) return; done = true; if(newTab && !mobile){ window.open(url, '_blank', 'noopener'); } else { location.href = url; } };
+    ev.eventCallback = go; ev.eventTimeout = 800;
+    window.dataLayer.push(ev); setTimeout(go, 800);
+  }, true);
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Hoeveel Rijlessen Heb Je Nodig? — Eerlijk Antwoord | WegMaster Rijopleidingen</title>
 <meta name="description" content="Hoeveel rijlessen heb je nodig voor je rijbewijs? Lees het eerlijke antwoord per situatie. WegMaster Rijopleidingen geeft na de proefles een persoonlijke inschatting.">
@@ -125,6 +151,8 @@ tr:nth-child(even) td{background:var(--paper);}
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Kan ik met 10 rijlessen al examen doen?","acceptedAnswer":{"@type":"Answer","text":"Dat is uitzonderlijk zeldzaam. Gemiddeld zijn 25-40 lessen nodig. Met 2toDrive ervaring kan het soms minder zijn, maar 10 lessen is voor de meeste mensen te weinig."}},{"@type":"Question","name":"Is het slim om meerdere lessen per week te volgen?","acceptedAnswer":{"@type":"Answer","text":"Ja, meer lessen per week zorgt voor minder vergeten en snellere progressie. Dit is het principe achter de spoedcursus."}},{"@type":"Question","name":"Geeft WegMaster een garantie op het aantal lessen?","acceptedAnswer":{"@type":"Answer","text":"We geven een eerlijke inschatting na de proefles. Het exacte aantal hangt af van jouw voortgang en inzet."}},{"@type":"Question","name":"Tellen rijlessen met een begeleider (2toDrive) mee?","acceptedAnswer":{"@type":"Answer","text":"Indirect wel — je bouwt rijervaring op. Dit betekent dat je bij de rijschool vaak minder lessen nodig hebt."}}]}</script>
 </head>
 <body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-P3T8JRZK" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <header class="hdr">
   <div class="container--wide hdr-row">
     <a href="https://wegmaster-rijopleidingen.nl" class="brand">

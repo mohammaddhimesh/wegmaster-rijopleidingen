@@ -2,6 +2,32 @@
 <html lang="nl">
 <head>
 <meta charset="UTF-8">
+<!-- ===== Tracking: Consent Mode + Google Tag Manager (GTM-P3T8JRZK) ===== -->
+<script src="/consent.js"></script>
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-P3T8JRZK');</script>
+<script>
+  // gclid vastleggen (zelfde als op de rest van de site)
+  (function(){ try{ var p=new URLSearchParams(location.search); var id=p.get('gclid')||p.get('wbraid')||p.get('gbraid');
+    if(id){ localStorage.setItem('wm_gclid', id); localStorage.setItem('wm_gclid_ts', String(Date.now())); } }catch(e){} })();
+  // Bellen / WhatsApp op blogpagina's: event naar GTM, pas daarna de app openen (vangnet 800ms)
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[href^="tel:"], a[href*="wa.me/"], a[href*="api.whatsapp.com"]');
+    if(!a) return;
+    var isTel = a.getAttribute('href').indexOf('tel:') === 0;
+    var url = a.href, newTab = !isTel && a.target === '_blank';
+    var mobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '');
+    var ev = { event: isTel ? 'wm_call' : 'wm_whatsapp', pagina: location.pathname };
+    if(newTab && !mobile){ window.dataLayer.push(ev); return; } // desktop: nieuw tabblad, pagina blijft leven
+    e.preventDefault();
+    var done = false, go = function(){ if(done) return; done = true; if(newTab && !mobile){ window.open(url, '_blank', 'noopener'); } else { location.href = url; } };
+    ev.eventCallback = go; ev.eventTimeout = 800;
+    window.dataLayer.push(ev); setTimeout(go, 800);
+  }, true);
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Rijbewijs Halen als Volwassene — Tips & Ervaringen | WegMaster Rijopleidingen</title>
 <meta name="description" content="Laat beginnen met rijles als volwassene? Geen probleem. Lees de voordelen, uitdagingen en tips voor rijles op latere leeftijd bij WegMaster Rijopleidingen.">
@@ -125,6 +151,8 @@ tr:nth-child(even) td{background:var(--paper);}
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is er een maximumleeftijd voor rijles?","acceptedAnswer":{"@type":"Answer","text":"Nee, er is geen maximumleeftijd voor het rijbewijs B in Nederland. Je kunt op elke leeftijd beginnen."}},{"@type":"Question","name":"Duurt rijles langer als je ouder bent?","acceptedAnswer":{"@type":"Answer","text":"Niet per se. Volwassenen leren soms zelfs sneller door hogere motivatie. Gemiddeld heb je als volwassen beginner iets meer lessen nodig."}},{"@type":"Question","name":"Heb ik als volwassene last van rijangst?","acceptedAnswer":{"@type":"Answer","text":"Rijangst komt voor op alle leeftijden. WegMaster Rijopleidingen biedt extra begeleiding voor mensen met rijangst of faalangst."}},{"@type":"Question","name":"Kan ik als volwassene ook een spoedcursus doen?","acceptedAnswer":{"@type":"Answer","text":"Ja, een spoedcursus is ook als volwassene mogelijk. Bespreek de mogelijkheden na je gratis proefles."}}]}</script>
 </head>
 <body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-P3T8JRZK" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <header class="hdr">
   <div class="container--wide hdr-row">
     <a href="https://wegmaster-rijopleidingen.nl" class="brand">

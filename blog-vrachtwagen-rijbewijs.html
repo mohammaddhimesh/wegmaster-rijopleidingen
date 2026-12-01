@@ -2,6 +2,32 @@
 <html lang="nl">
 <head>
 <meta charset="UTF-8">
+<!-- ===== Tracking: Consent Mode + Google Tag Manager (GTM-P3T8JRZK) ===== -->
+<script src="/consent.js"></script>
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-P3T8JRZK');</script>
+<script>
+  // gclid vastleggen (zelfde als op de rest van de site)
+  (function(){ try{ var p=new URLSearchParams(location.search); var id=p.get('gclid')||p.get('wbraid')||p.get('gbraid');
+    if(id){ localStorage.setItem('wm_gclid', id); localStorage.setItem('wm_gclid_ts', String(Date.now())); } }catch(e){} })();
+  // Bellen / WhatsApp op blogpagina's: event naar GTM, pas daarna de app openen (vangnet 800ms)
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[href^="tel:"], a[href*="wa.me/"], a[href*="api.whatsapp.com"]');
+    if(!a) return;
+    var isTel = a.getAttribute('href').indexOf('tel:') === 0;
+    var url = a.href, newTab = !isTel && a.target === '_blank';
+    var mobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '');
+    var ev = { event: isTel ? 'wm_call' : 'wm_whatsapp', pagina: location.pathname };
+    if(newTab && !mobile){ window.dataLayer.push(ev); return; } // desktop: nieuw tabblad, pagina blijft leven
+    e.preventDefault();
+    var done = false, go = function(){ if(done) return; done = true; if(newTab && !mobile){ window.open(url, '_blank', 'noopener'); } else { location.href = url; } };
+    ev.eventCallback = go; ev.eventTimeout = 800;
+    window.dataLayer.push(ev); setTimeout(go, 800);
+  }, true);
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Vrachtwagen Rijbewijs C en CE — Complete Gids 2026 | WegMaster Rijopleidingen</title>
 <meta name="description" content="Alles over rijbewijs C en CE: kosten, vereisten, doorlooptijd en Code 95. WegMaster Rijopleidingen biedt vrachtwagenopleiding in Amersfoort en omgeving.">
@@ -125,6 +151,8 @@ tr:nth-child(even) td{background:var(--paper);}
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Hoe lang duurt een vrachtwagen rijbewijs halen?","acceptedAnswer":{"@type":"Answer","text":"Gemiddeld 4-8 weken voor rijbewijs C, en 2-4 weken extra voor CE. Dit hangt af van je rijervaring en beschikbaarheid."}},{"@type":"Question","name":"Heb ik rijbewijs B nodig voor rijbewijs C?","acceptedAnswer":{"@type":"Answer","text":"Ja, rijbewijs B is een verplichte voorwaarde voor het halen van rijbewijs C of CE."}},{"@type":"Question","name":"Wat is Code 95?","acceptedAnswer":{"@type":"Answer","text":"Code 95 is een vakbekwaamheidscertificaat dat verplicht is voor beroepsmatige vrachtwagenchauffeurs. Je moet dit elke 5 jaar verlengen via 35 uur nascholing."}},{"@type":"Question","name":"Kan ik rijbewijs CE halen zonder eerst CE te hebben?","acceptedAnswer":{"@type":"Answer","text":"Je kunt direct starten met CE, maar de meeste mensen halen eerst C en dan CE. Bespreek de beste route met ons."}},{"@type":"Question","name":"Is er een tekort aan vrachtwagenchauffeurs?","acceptedAnswer":{"@type":"Answer","text":"Ja, in heel Europa is er een groot tekort aan gecertificeerde vrachtwagenchauffeurs. Kansen op de arbeidsmarkt zijn uitstekend."}}]}</script>
 </head>
 <body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-P3T8JRZK" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <header class="hdr">
   <div class="container--wide hdr-row">
     <a href="https://wegmaster-rijopleidingen.nl" class="brand">

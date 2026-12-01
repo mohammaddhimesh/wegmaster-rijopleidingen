@@ -2,6 +2,32 @@
 <html lang="nl">
 <head>
 <meta charset="UTF-8">
+<!-- ===== Tracking: Consent Mode + Google Tag Manager (GTM-P3T8JRZK) ===== -->
+<script src="/consent.js"></script>
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-P3T8JRZK');</script>
+<script>
+  // gclid vastleggen (zelfde als op de rest van de site)
+  (function(){ try{ var p=new URLSearchParams(location.search); var id=p.get('gclid')||p.get('wbraid')||p.get('gbraid');
+    if(id){ localStorage.setItem('wm_gclid', id); localStorage.setItem('wm_gclid_ts', String(Date.now())); } }catch(e){} })();
+  // Bellen / WhatsApp op blogpagina's: event naar GTM, pas daarna de app openen (vangnet 800ms)
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[href^="tel:"], a[href*="wa.me/"], a[href*="api.whatsapp.com"]');
+    if(!a) return;
+    var isTel = a.getAttribute('href').indexOf('tel:') === 0;
+    var url = a.href, newTab = !isTel && a.target === '_blank';
+    var mobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '');
+    var ev = { event: isTel ? 'wm_call' : 'wm_whatsapp', pagina: location.pathname };
+    if(newTab && !mobile){ window.dataLayer.push(ev); return; } // desktop: nieuw tabblad, pagina blijft leven
+    e.preventDefault();
+    var done = false, go = function(){ if(done) return; done = true; if(newTab && !mobile){ window.open(url, '_blank', 'noopener'); } else { location.href = url; } };
+    ev.eventCallback = go; ev.eventTimeout = 800;
+    window.dataLayer.push(ev); setTimeout(go, 800);
+  }, true);
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>CBR Rijexamen Tips — Zo Slaag je voor je Praktijkexamen | WegMaster Rijopleidingen</title>
 <meta name="description" content="10 tips voor je CBR-praktijkexamen in Amersfoort. Van voorbereiding tot de meest gemaakte fouten. WegMaster Rijopleidingen bereidt jou optimaal voor.">
@@ -125,6 +151,8 @@ tr:nth-child(even) td{background:var(--paper);}
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Hoe lang duurt het CBR-praktijkexamen?","acceptedAnswer":{"@type":"Answer","text":"Het CBR-praktijkexamen duurt 35 tot 45 minuten, inclusief de beoordeling voor- en na het rijden."}},{"@type":"Question","name":"Wat mag ik meenemen naar het CBR-examen?","acceptedAnswer":{"@type":"Answer","text":"Neem mee: je geldig identiteitsbewijs, je theoriebewijs (of CBR-pas) en optioneel een bril als je die normaal draagt bij het rijden."}},{"@type":"Question","name":"Hoeveel fouten mag ik maken bij het rijexamen?","acceptedAnswer":{"@type":"Answer","text":"Je mag een beperkt aantal gewone fouten maken. Eén ernstige fout betekent direct zakken. Jouw instructeur legt dit in detail uit."}},{"@type":"Question","name":"Kan ik op elke dag examen doen bij het CBR Amersfoort?","acceptedAnswer":{"@type":"Answer","text":"Het CBR plant examens door de week en soms in het weekend. WegMaster helpt je de beste datum te kiezen."}}]}</script>
 </head>
 <body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-P3T8JRZK" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <header class="hdr">
   <div class="container--wide hdr-row">
     <a href="https://wegmaster-rijopleidingen.nl" class="brand">

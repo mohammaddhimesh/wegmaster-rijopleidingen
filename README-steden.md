@@ -33,7 +33,7 @@ De homepage (`/`) is algemeen ("WegMaster Rijopleidingen"). Amersfoort heeft een
 4. `'Google advertentie' : 'Website (geen advertentie)'` (de bron in de admin-mail)
 5. `<script src="consent.js"></script>`
 
-En deze tracking moet blijven staan (anders stopt de build ook): `AW-18306777925`, `…/GRwtCOzhlJ8dEMWGrZlE` (formulier), `…/xI6uCKfg59QcEMWGrZlE` (bellen/WhatsApp), `allow_enhanced_conversions`, `template_xcebm69`, `template_zq02f9v`, `wm_gclid`.
+En deze tracking moet blijven staan (anders stopt de build ook): `consent.js`, `GTM-P3T8JRZK` (Google Tag Manager), de events `wm_lead` (formulier), `wm_call` (bellen), `wm_whatsapp` (WhatsApp), `transaction_id`, de EmailJS-templates en `wm_gclid`. De tags zelf (Google Ads, GA4, Clarity) staan in GTM, niet meer in de code.
 
 ## De build ging mis — wat nu?
 
