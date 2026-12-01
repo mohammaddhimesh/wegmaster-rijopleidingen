@@ -46,10 +46,11 @@
        wm_lead      = gelukte aanmelding (groot formulier of snel-formulier)   -> Google Ads 'Aanmelding formulier' + GA4 generate_lead
        wm_call      = klik op bellen (tel:)                                    -> Google Ads 'Bellen / WhatsApp klik' + GA4 phone_click
        wm_whatsapp  = klik op WhatsApp                                         -> Google Ads 'Bellen / WhatsApp klik' + GA4 whatsapp_click -->
+<!-- Netlify deploy previews laden de GTM-testomgeving 'Deploy previews (test)'; de live site laadt altijd de gewone (Live) versie. -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+'https://www.googletagmanager.com/gtm.js?id='+i+dl+(/^deploy-preview-\d+--/.test(location.hostname)?'&gtm_auth=MAYfd9S1Ql1DKWwPBHKUBw&gtm_preview=env-29&gtm_cookies_win=x':'');f.parentNode.insertBefore(j,f);
 })(window,document,'script','dataLayer','GTM-P3T8JRZK');</script>
 <script>
   window.dataLayer = window.dataLayer || [];
