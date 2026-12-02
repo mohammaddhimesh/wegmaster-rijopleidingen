@@ -1388,8 +1388,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 .wm-proof .g{display:inline-flex;align-items:center;gap:4px;background:#fff;border:1px solid #d8e1e9;border-radius:999px;padding:4px 9px;font-size:11.5px;font-weight:700;color:#17354d;white-space:nowrap}
 .qf--mobile .wm-proof{gap:5px;flex-wrap:wrap;margin-bottom:8px}.qf--mobile .wm-proof .g{padding:3px 7px;font-size:10.5px}
 .wm-klarna{background:#FFB3C7;color:#0B051D;font-weight:900;font-size:.85em;padding:2px 7px;border-radius:6px;margin-left:5px;white-space:nowrap}
-.wm-topbar{background:#F3801E;color:#fff;font-weight:700;font-size:12.5px;display:flex;justify-content:center;gap:18px;overflow:hidden;white-space:nowrap;padding:7px 12px}
-@media(max-width:700px){.wm-topbar{justify-content:flex-start;gap:14px;font-size:12px}}
+.wm-topbar{background:#F3801E;color:#fff;font-weight:700;font-size:12.5px;overflow:hidden;white-space:nowrap;padding:7px 0}
+.wm-tb-track{display:flex;width:max-content;animation:wmTb 28s linear infinite}
+.wm-tb-set{display:flex;gap:36px;padding-right:36px}
+.wm-topbar:hover .wm-tb-track{animation-play-state:paused}
+@keyframes wmTb{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(max-width:700px){.wm-topbar{font-size:12px}.wm-tb-track{animation-duration:20s}.wm-tb-set{gap:28px;padding-right:28px}}
+@media(prefers-reduced-motion:reduce){.wm-tb-track{animation:none}}
 </style>
 
 <style id="impeccable-refinements">
@@ -2054,7 +2059,7 @@ html.is-admin.kb-open .admin-toggle{display:none!important;}
 </style>
 </head>
 <body>
-<div class="wm-topbar"><span data-nl="🚀 Direct starten" data-en="🚀 Start right away">🚀 Direct starten</span><span>⭐ 5.0 Google</span><span data-nl="✅ 95% geslaagd CBR" data-en="✅ 95% CBR pass rate">✅ 95% geslaagd CBR</span><span data-nl="💳 Betaal in termijnen (zonder rente)" data-en="💳 Pay in instalments (interest-free)">💳 Betaal in termijnen (zonder rente)</span></div>
+<div class="wm-topbar" role="note"><div class="wm-tb-track"><div class="wm-tb-set"><span data-nl="🚀 Direct starten" data-en="🚀 Start right away">🚀 Direct starten</span><span>⭐ 5.0 Google</span><span data-nl="✅ 95% geslaagd CBR" data-en="✅ 95% CBR pass rate">✅ 95% geslaagd CBR</span><span data-nl="💳 Betaal in termijnen (zonder rente)" data-en="💳 Pay in instalments (interest-free)">💳 Betaal in termijnen (zonder rente)</span></div><div class="wm-tb-set" aria-hidden="true"><span data-nl="🚀 Direct starten" data-en="🚀 Start right away">🚀 Direct starten</span><span>⭐ 5.0 Google</span><span data-nl="✅ 95% geslaagd CBR" data-en="✅ 95% CBR pass rate">✅ 95% geslaagd CBR</span><span data-nl="💳 Betaal in termijnen (zonder rente)" data-en="💳 Pay in instalments (interest-free)">💳 Betaal in termijnen (zonder rente)</span></div></div></div>
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-P3T8JRZK" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
