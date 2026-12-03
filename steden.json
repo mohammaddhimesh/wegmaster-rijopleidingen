@@ -755,20 +755,22 @@
           "id": "laren",
           "naam": "Laren",
           "nl": "We halen je thuis op in Laren.",
-          "en": "We pick you up at home in Laren."
+          "en": "We pick you up at home in Laren.",
+          "link": "/rijschool-laren"
         },
         {
           "id": "blaricum",
           "naam": "Blaricum",
           "nl": "We halen je thuis op in Blaricum.",
           "en": "We pick you up at home in Blaricum.",
-          "link": "/rijschool-huizen"
+          "link": "/rijschool-blaricum"
         },
         {
           "id": "eemnes",
           "naam": "Eemnes",
           "nl": "We halen je thuis op in Eemnes.",
-          "en": "We pick you up at home in Eemnes."
+          "en": "We pick you up at home in Eemnes.",
+          "link": "/rijschool-eemnes"
         }
       ]
     },
@@ -1106,7 +1108,444 @@
           "naam": "Blaricum",
           "nl": "We halen je thuis op in Blaricum.",
           "en": "We pick you up at home in Blaricum.",
-          "link": "/rijschool-huizen"
+          "link": "/rijschool-blaricum"
+        }
+      ]
+    },
+    {
+      "slug": "eemnes",
+      "naam": "Eemnes",
+      "in_naam": "Eemnes",
+      "in_naam_en": "Eemnes",
+      "title": "Rijschool Eemnes | Rijles automaat & schakel | WegMaster",
+      "meta": "Rijles in Eemnes bij WegMaster. Wij halen je thuis op. Automaat of schakel. Examen bij CBR Eemnes, in je eigen dorp. Hoog slagingspercentage.",
+      "geo": [
+        52.2536,
+        5.2575
+      ],
+      "intro_nl": "Wij geven rijles in Eemnes, in een automaat of een schakelauto. We halen je thuis op. Je praktijkexamen rijd je bij CBR Eemnes, gewoon in je eigen dorp, in dezelfde lesauto waarin je les hebt gehad. Zo oefen je de examenroutes al tijdens je lessen. Meld je vandaag aan en je rijdt binnen 1 à 2 dagen je eerste les.",
+      "intro_en": "We give driving lessons in Eemnes, in an automatic or a manual car. We pick you up at home. You drive your practical exam at CBR Eemnes, right in your own village, in the same lesson car you practised in. So you already practise the exam routes during your lessons. Sign up today and you drive your first lesson within 1 to 2 days.",
+      "faq": [
+        {
+          "q_nl": "Halen jullie mij thuis op in Eemnes?",
+          "a_nl": "Ja. Wij halen je thuis op in Eemnes en brengen je na de les weer terug.",
+          "q_en": "Do you pick me up at home in Eemnes?",
+          "a_en": "Yes. We pick you up at home in Eemnes and bring you back after the lesson."
+        },
+        {
+          "q_nl": "Waar doe ik praktijkexamen als ik in Eemnes woon?",
+          "a_nl": "Bij CBR Eemnes, in je eigen dorp. Je rijdt examen in dezelfde lesauto waarin je les hebt gehad.",
+          "q_en": "Where do I take my practical exam if I live in Eemnes?",
+          "a_en": "At CBR Eemnes, in your own village. You drive your exam in the same lesson car you practised in."
+        },
+        {
+          "q_nl": "Kan ik in Eemnes rijles in een automaat krijgen?",
+          "a_nl": "Ja. Wij hebben meerdere instructeurs die alleen automaatles geven.",
+          "q_en": "Can I take automatic driving lessons in Eemnes?",
+          "a_en": "Yes. We have several instructors who only teach in an automatic car."
+        },
+        {
+          "q_nl": "Hoe lang duurt het voordat ik kan afrijden?",
+          "a_nl": "De meeste leerlingen kunnen na ongeveer 3 maanden afrijden.",
+          "q_en": "How long does it take before I can take my driving test?",
+          "a_en": "Most students are ready for their test after about 3 months."
+        }
+      ],
+      "buren": [
+        [
+          "Laren",
+          "/rijschool-laren"
+        ],
+        [
+          "Blaricum",
+          "/rijschool-blaricum"
+        ],
+        [
+          "Huizen",
+          "/rijschool-huizen"
+        ],
+        [
+          "Gooi regio",
+          "/rijschool-gooi"
+        ]
+      ],
+      "footer_plaatsen": [
+        "Hilversum",
+        "Huizen",
+        "Bussum",
+        "Naarden",
+        "Laren",
+        "Blaricum",
+        "Eemnes"
+      ],
+      "vervang": [
+        [
+          "We hebben meerdere instructeurs en geven les in Amersfoort, Soest en de plaatsen eromheen, zoals Hoogland, Leusden, Soesterberg, Baarn en Nijkerk.",
+          "We hebben meerdere instructeurs en geven les in Eemnes en de rest van het Gooi."
+        ],
+        [
+          "We have several instructors and teach in Amersfoort, Soest and the surrounding towns, such as Hoogland, Leusden, Soesterberg, Baarn and Nijkerk.",
+          "We have several instructors and teach in Eemnes and the rest of the Gooi."
+        ],
+        [
+          "in Amersfoort, Soest en omgeving",
+          "in het Gooi"
+        ],
+        [
+          "in Soest, Amersfoort en omgeving",
+          "in het Gooi"
+        ],
+        [
+          "in Amersfoort, Soest and nearby",
+          "in the Gooi"
+        ],
+        [
+          "in Soest, Amersfoort and surroundings",
+          "in the Gooi and surroundings"
+        ],
+        [
+          "Soest, Amersfoort en omgeving",
+          "Het Gooi en omgeving"
+        ],
+        [
+          "Soest, Amersfoort and surroundings",
+          "The Gooi and surroundings"
+        ]
+      ],
+      "kort_naam": "Eemnes",
+      "kort_naam_en": "Eemnes",
+      "dorpen": [
+        {
+          "id": "eemnes",
+          "naam": "Eemnes",
+          "link": "/rijschool-eemnes",
+          "nl": "We halen je thuis op in Eemnes.",
+          "en": "We pick you up at home in Eemnes."
+        }
+      ]
+    },
+    {
+      "slug": "blaricum",
+      "naam": "Blaricum",
+      "in_naam": "Blaricum",
+      "in_naam_en": "Blaricum",
+      "title": "Rijschool Blaricum | Rijles automaat & schakel | WegMaster",
+      "meta": "Rijles in Blaricum bij WegMaster. Wij halen je thuis op. Automaat of schakel. Examen bij CBR Eemnes, vlak naast Blaricum. Hoog slagingspercentage.",
+      "geo": [
+        52.2722,
+        5.2425
+      ],
+      "intro_nl": "Wij geven rijles in Blaricum, in een automaat of een schakelauto. We halen je thuis op. Je praktijkexamen rijd je bij CBR Eemnes, vlak naast Blaricum, in dezelfde lesauto waarin je les hebt gehad. Zo oefen je de examenroutes al tijdens je lessen. Meld je vandaag aan en je rijdt binnen 1 à 2 dagen je eerste les.",
+      "intro_en": "We give driving lessons in Blaricum, in an automatic or a manual car. We pick you up at home. You drive your practical exam at CBR Eemnes, right next to Blaricum, in the same lesson car you practised in. So you already practise the exam routes during your lessons. Sign up today and you drive your first lesson within 1 to 2 days.",
+      "faq": [
+        {
+          "q_nl": "Halen jullie mij thuis op in Blaricum?",
+          "a_nl": "Ja. Wij halen je thuis op in Blaricum en brengen je na de les weer terug.",
+          "q_en": "Do you pick me up at home in Blaricum?",
+          "a_en": "Yes. We pick you up at home in Blaricum and bring you back after the lesson."
+        },
+        {
+          "q_nl": "Waar doe ik praktijkexamen als ik in Blaricum woon?",
+          "a_nl": "Bij CBR Eemnes, vlak naast Blaricum. Je rijdt examen in dezelfde lesauto waarin je les hebt gehad.",
+          "q_en": "Where do I take my practical exam if I live in Blaricum?",
+          "a_en": "At CBR Eemnes, right next to Blaricum. You drive your exam in the same lesson car you practised in."
+        },
+        {
+          "q_nl": "Kan ik in Blaricum rijles in een automaat krijgen?",
+          "a_nl": "Ja. Wij hebben meerdere instructeurs die alleen automaatles geven.",
+          "q_en": "Can I take automatic driving lessons in Blaricum?",
+          "a_en": "Yes. We have several instructors who only teach in an automatic car."
+        },
+        {
+          "q_nl": "Hoe lang duurt het voordat ik kan afrijden?",
+          "a_nl": "De meeste leerlingen kunnen na ongeveer 3 maanden afrijden.",
+          "q_en": "How long does it take before I can take my driving test?",
+          "a_en": "Most students are ready for their test after about 3 months."
+        }
+      ],
+      "buren": [
+        [
+          "Huizen",
+          "/rijschool-huizen"
+        ],
+        [
+          "Laren",
+          "/rijschool-laren"
+        ],
+        [
+          "Gooi regio",
+          "/rijschool-gooi"
+        ]
+      ],
+      "footer_plaatsen": [
+        "Hilversum",
+        "Huizen",
+        "Bussum",
+        "Naarden",
+        "Laren",
+        "Blaricum",
+        "Eemnes"
+      ],
+      "vervang": [
+        [
+          "We hebben meerdere instructeurs en geven les in Amersfoort, Soest en de plaatsen eromheen, zoals Hoogland, Leusden, Soesterberg, Baarn en Nijkerk.",
+          "We hebben meerdere instructeurs en geven les in Blaricum en de rest van het Gooi."
+        ],
+        [
+          "We have several instructors and teach in Amersfoort, Soest and the surrounding towns, such as Hoogland, Leusden, Soesterberg, Baarn and Nijkerk.",
+          "We have several instructors and teach in Blaricum and the rest of the Gooi."
+        ],
+        [
+          "in Amersfoort, Soest en omgeving",
+          "in het Gooi"
+        ],
+        [
+          "in Soest, Amersfoort en omgeving",
+          "in het Gooi"
+        ],
+        [
+          "in Amersfoort, Soest and nearby",
+          "in the Gooi"
+        ],
+        [
+          "in Soest, Amersfoort and surroundings",
+          "in the Gooi and surroundings"
+        ],
+        [
+          "Soest, Amersfoort en omgeving",
+          "Het Gooi en omgeving"
+        ],
+        [
+          "Soest, Amersfoort and surroundings",
+          "The Gooi and surroundings"
+        ]
+      ],
+      "kort_naam": "Blaricum",
+      "kort_naam_en": "Blaricum",
+      "dorpen": [
+        {
+          "id": "blaricum",
+          "naam": "Blaricum",
+          "link": "/rijschool-blaricum",
+          "nl": "We halen je thuis op in Blaricum.",
+          "en": "We pick you up at home in Blaricum."
+        }
+      ]
+    },
+    {
+      "slug": "laren",
+      "naam": "Laren",
+      "in_naam": "Laren",
+      "in_naam_en": "Laren",
+      "title": "Rijschool Laren | Rijles automaat & schakel | WegMaster",
+      "meta": "Rijles in Laren bij WegMaster. Wij halen je thuis op. Automaat of schakel. Examen bij CBR Eemnes, vlak naast Laren. Hoog slagingspercentage.",
+      "geo": [
+        52.2567,
+        5.2286
+      ],
+      "intro_nl": "Wij geven rijles in Laren, in een automaat of een schakelauto. We halen je thuis op. Je praktijkexamen rijd je bij CBR Eemnes, vlak naast Laren, in dezelfde lesauto waarin je les hebt gehad. Zo oefen je de examenroutes al tijdens je lessen. Meld je vandaag aan en je rijdt binnen 1 à 2 dagen je eerste les.",
+      "intro_en": "We give driving lessons in Laren, in an automatic or a manual car. We pick you up at home. You drive your practical exam at CBR Eemnes, right next to Laren, in the same lesson car you practised in. So you already practise the exam routes during your lessons. Sign up today and you drive your first lesson within 1 to 2 days.",
+      "faq": [
+        {
+          "q_nl": "Halen jullie mij thuis op in Laren?",
+          "a_nl": "Ja. Wij halen je thuis op in Laren en brengen je na de les weer terug.",
+          "q_en": "Do you pick me up at home in Laren?",
+          "a_en": "Yes. We pick you up at home in Laren and bring you back after the lesson."
+        },
+        {
+          "q_nl": "Waar doe ik praktijkexamen als ik in Laren woon?",
+          "a_nl": "Bij CBR Eemnes, vlak naast Laren. Je rijdt examen in dezelfde lesauto waarin je les hebt gehad.",
+          "q_en": "Where do I take my practical exam if I live in Laren?",
+          "a_en": "At CBR Eemnes, right next to Laren. You drive your exam in the same lesson car you practised in."
+        },
+        {
+          "q_nl": "Kan ik in Laren rijles in een automaat krijgen?",
+          "a_nl": "Ja. Wij hebben meerdere instructeurs die alleen automaatles geven.",
+          "q_en": "Can I take automatic driving lessons in Laren?",
+          "a_en": "Yes. We have several instructors who only teach in an automatic car."
+        },
+        {
+          "q_nl": "Hoe lang duurt het voordat ik kan afrijden?",
+          "a_nl": "De meeste leerlingen kunnen na ongeveer 3 maanden afrijden.",
+          "q_en": "How long does it take before I can take my driving test?",
+          "a_en": "Most students are ready for their test after about 3 months."
+        }
+      ],
+      "buren": [
+        [
+          "Blaricum",
+          "/rijschool-blaricum"
+        ],
+        [
+          "Hilversum",
+          "/rijschool-hilversum"
+        ],
+        [
+          "Gooi regio",
+          "/rijschool-gooi"
+        ]
+      ],
+      "footer_plaatsen": [
+        "Hilversum",
+        "Huizen",
+        "Bussum",
+        "Naarden",
+        "Laren",
+        "Blaricum",
+        "Eemnes"
+      ],
+      "vervang": [
+        [
+          "We hebben meerdere instructeurs en geven les in Amersfoort, Soest en de plaatsen eromheen, zoals Hoogland, Leusden, Soesterberg, Baarn en Nijkerk.",
+          "We hebben meerdere instructeurs en geven les in Laren en de rest van het Gooi."
+        ],
+        [
+          "We have several instructors and teach in Amersfoort, Soest and the surrounding towns, such as Hoogland, Leusden, Soesterberg, Baarn and Nijkerk.",
+          "We have several instructors and teach in Laren and the rest of the Gooi."
+        ],
+        [
+          "in Amersfoort, Soest en omgeving",
+          "in het Gooi"
+        ],
+        [
+          "in Soest, Amersfoort en omgeving",
+          "in het Gooi"
+        ],
+        [
+          "in Amersfoort, Soest and nearby",
+          "in the Gooi"
+        ],
+        [
+          "in Soest, Amersfoort and surroundings",
+          "in the Gooi and surroundings"
+        ],
+        [
+          "Soest, Amersfoort en omgeving",
+          "Het Gooi en omgeving"
+        ],
+        [
+          "Soest, Amersfoort and surroundings",
+          "The Gooi and surroundings"
+        ]
+      ],
+      "kort_naam": "Laren",
+      "kort_naam_en": "Laren",
+      "dorpen": [
+        {
+          "id": "laren",
+          "naam": "Laren",
+          "link": "/rijschool-laren",
+          "nl": "We halen je thuis op in Laren.",
+          "en": "We pick you up at home in Laren."
+        }
+      ]
+    },
+    {
+      "slug": "almere",
+      "naam": "Almere",
+      "in_naam": "Almere",
+      "in_naam_en": "Almere",
+      "title": "Rijschool Almere | Rijles automaat & schakel | WegMaster",
+      "meta": "Rijles in Almere bij WegMaster. Wij halen je thuis op of bij het station. Automaat of schakel. Examen bij CBR Eemnes. Hoog slagingspercentage.",
+      "geo": [
+        52.3508,
+        5.2647
+      ],
+      "intro_nl": "Wij geven rijles in Almere, in een automaat of een schakelauto. We halen je thuis op, of je stapt in bij station Almere Centrum. Je praktijkexamen rijd je bij CBR Eemnes, in dezelfde lesauto waarin je les hebt gehad. Meld je vandaag aan en je rijdt binnen 1 à 2 dagen je eerste les.",
+      "intro_en": "We give driving lessons in Almere, in an automatic or a manual car. We pick you up at home, or you get in at Almere Centrum station. You drive your practical exam at CBR Eemnes, in the same lesson car you practised in. Sign up today and you drive your first lesson within 1 to 2 days.",
+      "faq": [
+        {
+          "q_nl": "Halen jullie mij thuis op in Almere?",
+          "a_nl": "Ja. Wij halen je thuis op in Almere, of je stapt in bij station Almere Centrum. Na de les brengen we je weer terug.",
+          "q_en": "Do you pick me up at home in Almere?",
+          "a_en": "Yes. We pick you up at home in Almere, or you get in at Almere Centrum station. After the lesson we bring you back."
+        },
+        {
+          "q_nl": "Waar doe ik praktijkexamen als ik in Almere woon?",
+          "a_nl": "Bij CBR Eemnes. Je rijdt examen in dezelfde lesauto waarin je les hebt gehad.",
+          "q_en": "Where do I take my practical exam if I live in Almere?",
+          "a_en": "At CBR Eemnes. You drive your exam in the same lesson car you practised in."
+        },
+        {
+          "q_nl": "Kan ik in Almere rijles in een automaat krijgen?",
+          "a_nl": "Ja. Wij hebben meerdere instructeurs die alleen automaatles geven.",
+          "q_en": "Can I take automatic driving lessons in Almere?",
+          "a_en": "Yes. We have several instructors who only teach in an automatic car."
+        },
+        {
+          "q_nl": "Hoe lang duurt het voordat ik kan afrijden?",
+          "a_nl": "De meeste leerlingen kunnen na ongeveer 3 maanden afrijden.",
+          "q_en": "How long does it take before I can take my driving test?",
+          "a_en": "Most students are ready for their test after about 3 months."
+        }
+      ],
+      "buren": [
+        [
+          "Huizen",
+          "/rijschool-huizen"
+        ],
+        [
+          "Eemnes",
+          "/rijschool-eemnes"
+        ],
+        [
+          "Gooi regio",
+          "/rijschool-gooi"
+        ]
+      ],
+      "footer_plaatsen": [
+        "Almere",
+        "Hilversum",
+        "Huizen",
+        "Bussum",
+        "Naarden",
+        "Laren",
+        "Blaricum",
+        "Eemnes"
+      ],
+      "vervang": [
+        [
+          "We hebben meerdere instructeurs en geven les in Amersfoort, Soest en de plaatsen eromheen, zoals Hoogland, Leusden, Soesterberg, Baarn en Nijkerk.",
+          "We hebben meerdere instructeurs en geven les in Almere en het Gooi."
+        ],
+        [
+          "We have several instructors and teach in Amersfoort, Soest and the surrounding towns, such as Hoogland, Leusden, Soesterberg, Baarn and Nijkerk.",
+          "We have several instructors and teach in Almere and the Gooi."
+        ],
+        [
+          "in Amersfoort, Soest en omgeving",
+          "in Almere en het Gooi"
+        ],
+        [
+          "in Soest, Amersfoort en omgeving",
+          "in Almere en het Gooi"
+        ],
+        [
+          "in Amersfoort, Soest and nearby",
+          "in Almere and the Gooi"
+        ],
+        [
+          "in Soest, Amersfoort and surroundings",
+          "in Almere and the Gooi"
+        ],
+        [
+          "Soest, Amersfoort en omgeving",
+          "Almere en het Gooi"
+        ],
+        [
+          "Soest, Amersfoort and surroundings",
+          "Almere and the Gooi"
+        ]
+      ],
+      "kort_naam": "Almere",
+      "kort_naam_en": "Almere",
+      "dorpen": [
+        {
+          "id": "almere",
+          "naam": "Almere",
+          "link": "/rijschool-almere",
+          "nl": "We halen je thuis op in Almere, of je stapt in bij station Almere Centrum.",
+          "en": "We pick you up at home in Almere, or you get in at Almere Centrum station."
         }
       ]
     },

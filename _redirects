@@ -1,16 +1,12 @@
 # Verre steden zonder echte lessen: doorsturen naar home
-# (Gooi: Hilversum, Bussum en Huizen hebben een eigen pagina; Naarden -> Bussum, Blaricum -> Huizen, rest -> /rijschool-gooi)
+# (Gooi: Hilversum, Bussum, Huizen, Blaricum, Laren en Eemnes hebben een eigen pagina; Naarden -> Bussum, rest -> /rijschool-gooi)
 # (Nieuwegein en Houten gaan naar /rijschool-utrecht)
 /rijschool-nieuwegein   /rijschool-utrecht   301!
 /rijschool-nieuwegein.html   /rijschool-utrecht   301!
 /rijschool-houten   /rijschool-utrecht   301!
 /rijschool-houten.html   /rijschool-utrecht   301!
-/rijschool-almere        /   301!
-/rijschool-almere.html   /   301!
-/rijschool-almere-stad        /   301!
-/rijschool-almere-stad.html   /   301!
-/rijschool-blaricum   /rijschool-huizen   301!
-/rijschool-blaricum.html   /rijschool-huizen   301!
+/rijschool-almere-stad        /rijschool-almere   301!
+/rijschool-almere-stad.html   /rijschool-almere   301!
 /rijschool-diemen        /   301!
 /rijschool-diemen.html   /   301!
 /rijschool-driebergen        /   301!
@@ -21,8 +17,6 @@
 /rijschool-harderwijk.html   /   301!
 /rijschool-ijsselstein        /   301!
 /rijschool-ijsselstein.html   /   301!
-/rijschool-laren   /rijschool-gooi   301!
-/rijschool-laren.html   /rijschool-gooi   301!
 /rijschool-lelystad        /   301!
 /rijschool-lelystad.html   /   301!
 /rijschool-maarssen        /   301!
@@ -45,13 +39,11 @@
 /rijschool-zeewolde.html   /   301!
 
 
-# Hoogland en Hooglanderveen horen bij Amersfoort; Eemnes valt onder de Gooi-pagina
+# Hoogland en Hooglanderveen horen bij Amersfoort
 /rijschool-hoogland              /rijschool-amersfoort   301!
 /rijschool-hoogland.html         /rijschool-amersfoort   301!
 /rijschool-hooglanderveen        /rijschool-amersfoort   301!
 /rijschool-hooglanderveen.html   /rijschool-amersfoort   301!
-/rijschool-eemnes   /rijschool-gooi   301!
-/rijschool-eemnes.html   /rijschool-gooi   301!
 
 # Oude spoedpagina -> nieuwe spoedcursus-pagina Amersfoort
 /spoed-rijlessen-amersfoort        /spoedcursus-amersfoort   301!
