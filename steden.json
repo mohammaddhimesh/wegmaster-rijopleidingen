@@ -1000,33 +1000,33 @@
     {
       "slug": "huizen",
       "naam": "Huizen",
-      "in_naam": "Huizen en Blaricum",
-      "in_naam_en": "Huizen and Blaricum",
+      "in_naam": "Huizen",
+      "in_naam_en": "Huizen",
       "title": "Rijschool Huizen | Rijles automaat & schakel | WegMaster",
-      "meta": "Rijles in Huizen en Blaricum bij WegMaster. Wij halen je thuis op. Automaat of schakel. Examen bij CBR Eemnes. Hoog slagingspercentage.",
+      "meta": "Rijles in Huizen bij WegMaster. Wij halen je thuis op. Automaat of schakel. Examen bij CBR Eemnes. Hoog slagingspercentage.",
       "geo": [
         52.2993,
         5.2414
       ],
-      "intro_nl": "Wij geven rijles in Huizen en Blaricum, in een automaat of een schakelauto. We halen je thuis op. Je praktijkexamen rijd je bij CBR Eemnes, vlakbij, in dezelfde lesauto waarin je les hebt gehad. Meld je vandaag aan en je rijdt binnen 1 à 2 dagen je eerste les.",
-      "intro_en": "We give driving lessons in Huizen and Blaricum, in an automatic or a manual car. We pick you up at home. You drive your practical exam at nearby CBR Eemnes, in the same lesson car you practised in. Sign up today and you drive your first lesson within 1 to 2 days.",
+      "intro_nl": "Wij geven rijles in Huizen, in een automaat of een schakelauto. We halen je thuis op. Je praktijkexamen rijd je bij CBR Eemnes, vlakbij, in dezelfde lesauto waarin je les hebt gehad. Meld je vandaag aan en je rijdt binnen 1 à 2 dagen je eerste les.",
+      "intro_en": "We give driving lessons in Huizen, in an automatic or a manual car. We pick you up at home. You drive your practical exam at nearby CBR Eemnes, in the same lesson car you practised in. Sign up today and you drive your first lesson within 1 to 2 days.",
       "faq": [
         {
-          "q_nl": "Halen jullie mij thuis op in Huizen en Blaricum?",
-          "a_nl": "Ja. Wij halen je thuis op in Huizen en Blaricum en brengen je na de les weer terug.",
-          "q_en": "Do you pick me up at home in Huizen and Blaricum?",
-          "a_en": "Yes. We pick you up at home in Huizen and Blaricum and bring you back after the lesson."
+          "q_nl": "Halen jullie mij thuis op in Huizen?",
+          "a_nl": "Ja. Wij halen je thuis op in Huizen en brengen je na de les weer terug.",
+          "q_en": "Do you pick me up at home in Huizen?",
+          "a_en": "Yes. We pick you up at home in Huizen and bring you back after the lesson."
         },
         {
-          "q_nl": "Waar doe ik praktijkexamen als ik in Huizen en Blaricum woon?",
+          "q_nl": "Waar doe ik praktijkexamen als ik in Huizen woon?",
           "a_nl": "Bij CBR Eemnes. Je rijdt examen in dezelfde lesauto waarin je les hebt gehad.",
-          "q_en": "Where do I take my practical exam if I live in Huizen and Blaricum?",
+          "q_en": "Where do I take my practical exam if I live in Huizen?",
           "a_en": "At CBR Eemnes. You drive your exam in the same lesson car you practised in."
         },
         {
-          "q_nl": "Kan ik in Huizen en Blaricum rijles in een automaat krijgen?",
+          "q_nl": "Kan ik in Huizen rijles in een automaat krijgen?",
           "a_nl": "Ja. Wij hebben meerdere instructeurs die alleen automaatles geven.",
-          "q_en": "Can I take automatic driving lessons in Huizen and Blaricum?",
+          "q_en": "Can I take automatic driving lessons in Huizen?",
           "a_en": "Yes. We have several instructors who only teach in an automatic car."
         },
         {
@@ -1062,11 +1062,11 @@
       "vervang": [
         [
           "We hebben meerdere instructeurs en geven les in Amersfoort, Soest en de plaatsen eromheen, zoals Hoogland, Leusden, Soesterberg, Baarn en Nijkerk.",
-          "We hebben meerdere instructeurs en geven les in Huizen en Blaricum en de rest van het Gooi."
+          "We hebben meerdere instructeurs en geven les in Huizen en de rest van het Gooi."
         ],
         [
           "We have several instructors and teach in Amersfoort, Soest and the surrounding towns, such as Hoogland, Leusden, Soesterberg, Baarn and Nijkerk.",
-          "We have several instructors and teach in Huizen and Blaricum and the rest of the Gooi."
+          "We have several instructors and teach in Huizen and the rest of the Gooi."
         ],
         [
           "in Amersfoort, Soest en omgeving",
