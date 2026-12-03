@@ -53,7 +53,7 @@
 /rijschool-eemnes   /rijschool-gooi   301!
 /rijschool-eemnes.html   /rijschool-gooi   301!
 
-# Spoedpagina verwijderd (spoedcursus is nu een optie bij elk pakket)
-/spoed-rijlessen-amersfoort        /   301!
-/spoed-rijlessen-amersfoort.html   /   301!
+# Oude spoedpagina -> nieuwe spoedcursus-pagina Amersfoort
+/spoed-rijlessen-amersfoort        /spoedcursus-amersfoort   301!
+/spoed-rijlessen-amersfoort.html   /spoedcursus-amersfoort   301!
 
