@@ -602,7 +602,7 @@ AUTOMAAT = [
 ]
 REGIO_CBR = {"CBR Leusden": "amersfoort", "CBR Eemnes": "gooi", "CBR Utrecht": "utrecht"}
 REGIOS = {
-    "amersfoort": {"n": "regio Amersfoort", "en": "the Amersfoort area", "cbr": "CBR Leusden"},
+    "amersfoort": {"n": "Amersfoort", "en": "Amersfoort", "cbr": "CBR Leusden"},
     "gooi": {"n": "het Gooi", "en": "the Gooi", "cbr": "CBR Eemnes"},
     "utrecht": {"n": "Utrecht", "en": "Utrecht", "cbr": "CBR Utrecht"},
 }
