@@ -489,11 +489,6 @@ def bouw_stad(bron, s, img_dir):
 # De URL blijft gelijk (Google en links blijven werken).
 #   start = welke sectie je ziet als je de pagina opent (home = homepage, spoedcursus = spoed-sectie)
 DIENSTEN = [
-    {"bestand": "automaat-rijles-amersfoort", "start": "home",
-     "title": "Automaat rijles Amersfoort | WegMaster Rijopleidingen",
-     "kort": "Automaat rijles Amersfoort",
-     "meta": "Automaat rijles in Amersfoort, Soest en omgeving. Wij halen je thuis op. "
-             "95% geslaagd, 5.0 op Google. Plan je proefles bij WegMaster Rijopleidingen."},
     # Eigen pagina voor de verkeersregelaar-opleiding (opent direct op #verkeersregelaar).
     {"bestand": "verkeersregelaar-opleiding", "start": "verkeersregelaar",
      "title": "Opleiding Verkeersregelaar in 1 dag | €700 | WegMaster",
@@ -590,6 +585,186 @@ def bouw_home(bron, img_dir):
     return (doel, len(h.encode("utf-8"))), aantal_img
 
 
+# ---------- automaat-pagina's (één per regio) ----------
+# /automaat-rijles-amersfoort              -> "regio Amersfoort", CBR Leusden
+# /automaat-rijles-gooi                    -> "het Gooi", CBR Eemnes
+# ...?stad=soest                           -> "Soest" (alleen plaatsen uit die regio; voor Google Ads per zoekwoord)
+# Standaardtekst staat vast in de HTML (Google ziet die); ?stad= wordt in de browser ingevuld (.wm-pl).
+AUTOMAAT = [
+    {"bestand": "automaat-rijles-amersfoort", "regio": "amersfoort",
+     "title": "Automaat rijles Amersfoort | Rijbewijs in een automaat | WegMaster",
+     "meta": "Automaat rijles in Amersfoort, Soest, Leusden en omgeving. Wij halen je thuis op. "
+             "Examen bij CBR Leusden. 95% geslaagd, 5.0 op Google. Plan je gratis proefles."},
+    {"bestand": "automaat-rijles-gooi", "regio": "gooi",
+     "title": "Automaat rijles Gooi & Hilversum | Rijbewijs in een automaat | WegMaster",
+     "meta": "Automaat rijles in Hilversum, Bussum, Huizen en het hele Gooi. Wij halen je thuis op. "
+             "Examen bij CBR Eemnes. 95% geslaagd, 5.0 op Google. Plan je gratis proefles."},
+]
+REGIO_CBR = {"CBR Leusden": "amersfoort", "CBR Eemnes": "gooi", "CBR Utrecht": "utrecht"}
+REGIOS = {
+    "amersfoort": {"n": "Amersfoort", "en": "Amersfoort", "cbr": "CBR Leusden"},
+    "gooi": {"n": "het Gooi", "en": "the Gooi", "cbr": "CBR Eemnes"},
+    "utrecht": {"n": "Utrecht", "en": "Utrecht", "cbr": "CBR Utrecht"},
+}
+
+
+def automaat_plaatsen(steden):
+    """slug -> {n, cbr, regio} voor ?stad=..."""
+    pl = {}
+    for s in steden:
+        m = re.search(r"CBR (Leusden|Eemnes|Utrecht)", s["intro_nl"])
+        if not m:
+            raise BuildFout(f"automaat-rijles: geen CBR gevonden in intro van {s['slug']}")
+        cbr = m.group(0)
+        if s["slug"] != "gooi":
+            pl[s["slug"]] = {"n": s["naam"], "cbr": cbr, "regio": REGIO_CBR[cbr]}
+        for d in s.get("dorpen") or []:
+            pl.setdefault(d["id"], {"n": d["naam"], "cbr": cbr, "regio": REGIO_CBR[cbr]})
+    pl.setdefault("hoogland", {"n": "Hoogland", "cbr": "CBR Leusden", "regio": "amersfoort"})
+    return pl
+
+
+def pl(nl, en):
+    """data-nl/data-en + zichtbare tekst met een invulbare plaatsnaam."""
+    return (f"<span class='wm-pl'>{nl}</span>", f"<span class='wm-pl'>{en}</span>")
+
+
+def automaatblok(R, plaatsen):
+    P, PE = pl(R["n"], R["en"])
+    C = CE = R["cbr"]
+    def t(tag, nl, en, attrs=""):
+        return f'<{tag}{attrs} data-nl="{nl}" data-en="{en}">{nl}</{tag}>'
+    voordelen = [
+        ("Geen koppeling, geen schakelen: jij let alleen op het verkeer",
+         "No clutch, no gears: you only focus on the traffic"),
+        ("Vaak minder lessen nodig dan in een schakelauto",
+         "Often fewer lessons needed than in a manual car"),
+        ("Rustiger leren rijden, vooral in de stad en in de file",
+         "Calmer learning, especially in town and in traffic jams"),
+        ("Meerdere instructeurs die alleen automaatles geven",
+         "Several instructors who only teach in an automatic"),
+        (f"Examen bij {C}, in dezelfde lesauto", f"Exam at {CE}, in the same lesson car"),
+    ]
+    ul = "".join(f'<li data-nl="✅ {nl}" data-en="✅ {en}">✅ {nl}</li>' for nl, en in voordelen)
+    faq = [
+        ("Wat is het verschil tussen een automaat- en een schakelrijbewijs?",
+         "Haal je je rijbewijs in een automaat, dan krijg je code 78 op je rijbewijs. Je mag dan alleen in een automaat rijden. Bijna alle nieuwe auto's zijn tegenwoordig automaat.",
+         "What is the difference between an automatic and a manual licence?",
+         "If you pass in an automatic, your licence gets code 78. You may then only drive automatic cars. Almost all new cars are automatic nowadays."),
+        ("Leer ik sneller rijden in een automaat?",
+         "Meestal wel. Je hoeft niet te leren schakelen en koppelen, dus je kunt je volledig richten op het verkeer. Veel leerlingen hebben daardoor minder lessen nodig.",
+         "Do I learn to drive faster in an automatic?",
+         "Usually, yes. You don't have to learn gears and clutch, so you can focus fully on the traffic. Many students therefore need fewer lessons."),
+        (f"Waar doe ik mijn praktijkexamen?",
+         f"Bij {C}. Je rijdt examen in dezelfde automaat waarin je les hebt gehad, dus niets is nieuw op de grote dag.",
+         "Where do I take my practical exam?",
+         f"At {CE}. You drive your exam in the same automatic you practised in, so nothing is new on the big day."),
+        (f"Halen jullie mij op in {P}?",
+         "Ja. Wij halen je thuis op, of je stapt in bij het station. Je hoeft dus niet naar een leslocatie te reizen.",
+         f"Do you pick me up in {PE}?",
+         "Yes. We pick you up at home, or you get in at the station. So you don't have to travel to a lesson location."),
+        ("Kan ik later alsnog een schakelrijbewijs halen?",
+         "Ja. Dan doe je later een praktijkexamen in een schakelauto. Daar helpen we je ook graag bij.",
+         "Can I get a manual licence later?",
+         "Yes. You then take a practical exam in a manual car later. We are happy to help you with that too."),
+    ]
+    faqh = "".join(
+        f'<details><summary data-nl="{q}" data-en="{qe}">{q}</summary><p data-nl="{a}" data-en="{ae}">{a}</p></details>'
+        for q, a, qe, ae in faq)
+    return (
+        '<section class="city-sec" id="automaat-rijles-info"><div class="container">\n'
+        + t("h2", f"Automaat rijles in {P}", f"Automatic driving lessons in {PE}", ' class="city-title"') + "\n"
+        + t("p", f"📍 Wij halen je thuis op in {P}", f"📍 We pick you up at home in {PE}", ' class="city-pickup"') + "\n"
+        + t("p", f"Leer rijden in een automaat bij WegMaster. Je praktijkexamen doe je bij {C}, in dezelfde lesauto "
+                 "waarin je les hebt gehad. Meld je vandaag aan en je rijdt binnen 1 à 2 dagen je eerste les. "
+                 "95% van onze leerlingen slaagt bij het CBR.",
+            f"Learn to drive in an automatic with WegMaster. You take your practical exam at {CE}, in the same lesson car "
+            "you practised in. Sign up today and you drive your first lesson within 1 to 2 days. 95% of our students pass at the CBR.",
+            ' class="city-lead"') + "\n"
+        + f'<ul class="auto-voordelen">{ul}</ul>\n'
+        + '<p class="auto-plaatsen" data-nl="Wij geven automaatles in: ' + ", ".join(plaatsen) + '" data-en="We teach automatic lessons in: '
+        + ", ".join(plaatsen) + '">Wij geven automaatles in: ' + ", ".join(plaatsen) + '</p>\n'
+        + f'<div class="city-faq">{faqh}</div>\n'
+        + '</div></section>\n'
+    )
+
+
+AUTOMAAT_CSS = """<style>
+.auto-voordelen{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:8px;max-width:760px}
+.auto-plaatsen{max-width:760px;margin:0 0 18px;font-size:15px;line-height:1.55;color:#17354d}
+.auto-voordelen li{background:#fff;border:1px solid #cddae5;border-radius:12px;padding:10px 14px;font-weight:600;color:#17354d;line-height:1.45}
+</style>"""
+
+
+def automaat_js(plaatsen, regio):
+    eigen = {k: v["n"] for k, v in plaatsen.items() if v["regio"] == regio}
+    data = json.dumps(eigen, ensure_ascii=False, separators=(",", ":"))
+    return """<script>
+/* automaat-rijles: plaatsnaam uit ?stad= invullen (alleen plaatsen uit deze regio) */
+(function(){var D=%s;
+var st=(new URLSearchParams(location.search).get('stad')||'').toLowerCase().trim(),n=D[st];
+if(!n)return;
+function run(){document.querySelectorAll('[data-nl*="wm-pl"]').forEach(function(el){['data-nl','data-en'].forEach(function(a){
+  var v=el.getAttribute(a);if(v)el.setAttribute(a,v.replace(/(<span class='wm-pl'>)[^<]*(<\\/span>)/g,'$1'+n+'$2'));});});
+  document.querySelectorAll('.wm-pl').forEach(function(s){s.textContent=n;});
+  document.title='Automaat rijles '+n+' | WegMaster';}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+})();
+</script>""" % data
+
+
+def bouw_automaat(bron, steden, d, img_dir):
+    naam, url = d["bestand"], f"{SITE}/{d['bestand']}"
+    R = REGIOS[d["regio"]]
+    P, PE = pl(R["n"], R["en"])
+    alle = automaat_plaatsen(steden)
+    namen = [v["n"] for v in alle.values() if v["regio"] == d["regio"]]
+    h = bron
+    h = vervang_regex(h, r"<title>.*?</title>", f"<title>{e(d['title'])}</title>", "<title>", re.S)
+    h = vervang_regex(h, r'<meta name="description" content="[^"]*">',
+                      f'<meta name="description" content="{e(d["meta"])}">', "meta description")
+    h = vervang_regex(h, r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="{url}">', "canonical")
+    h = vervang_regex(h, r'<meta property="og:url" content="[^"]*">', f'<meta property="og:url" content="{url}">', "og:url")
+    for tag in ('property="og:title"', 'name="twitter:title"'):
+        h = vervang_regex(h, rf'<meta {tag} content="[^"]*">', f'<meta {tag} content="{e(d["title"])}">', tag)
+    for tag in ('property="og:description"', 'name="twitter:description"'):
+        h = vervang_regex(h, rf'<meta {tag} content="[^"]*">', f'<meta {tag} content="{e(d["meta"])}">', tag)
+
+    h = vervang_een(h, ANCHOR_OFFER,
+                    f'data-nl="Automaat rijles in {P}, morgen al rijden" '
+                    f'data-en="Automatic lessons in {PE}, drive tomorrow">Automaat rijles in {P}, morgen al rijden</h3>',
+                    "kop aanmeldkaart", aantal=2)
+    h = vervang_een(h, ANCHOR_PAKKETTEN,
+                    f'<h2 class="hero-national" data-nl="Lespakketten automaat in {P}" '
+                    f'data-en="Automatic lesson packages in {PE}">Lespakketten automaat in {P}</h2>', "kop pakketten")
+    h = vervang_een(h, ANCHOR_HERO_H2,
+                    f'<h1 class="stp-kicker" data-nl="Automaat rijles in {P}" data-en="Automatic driving lessons in {PE}">'
+                    f'Automaat rijles in {P}</h1>\n        ' + ANCHOR_HERO_H2, "kop in hero")
+    h = vervang_een(h, ANCHOR_NA_REVIEWS, automaatblok(R, namen) + ANCHOR_NA_REVIEWS, "sectie na reviews")
+
+    h = zonder_verkeersregelaar(h, naam)
+    h = eigen_pagina_links(h, naam)
+    h = vervang_een(h, ANCHOR_BRON,
+                    f"'Google advertentie – Automaat {R['n']}' : 'Website – Automaat {R['n']}'", "bron (EmailJS)")
+    h = vervang_een(h, '<script src="consent.js"></script>', '<script src="/consent.js"></script>', "consent.js")
+    h = h.replace("'geslaagden/", "'/geslaagden/")
+    h = h.replace("</head>", CSS + "\n" + AUTOMAAT_CSS + "\n" + automaat_js(alle, d["regio"]) + "\n</head>", 1)
+
+    h, aantal_img = extraheer_afbeeldingen(h, img_dir)
+    h = re.sub(r'<img(?![^>]*fetchpriority)([^>]*loading="lazy")', r'<img fetchpriority="low"\1', h)
+    h = optimaliseer_hero(h, naam)
+    h = gebruik_varianten(h, naam)
+
+    for t in TRACKING:
+        if t not in h:
+            raise BuildFout(f"Tracking ontbreekt op {naam}: {t}")
+    if len(re.findall(r"<h1[\s>]", h.split('id="page-home"', 1)[1].split("</main>", 1)[0])) != 1:
+        raise BuildFout(f"{naam}: homepage-deel moet precies 1 <h1> hebben")
+    with open(os.path.join(ROOT, f"{naam}.html"), "w", encoding="utf-8") as f:
+        f.write(h)
+    return len(h.encode("utf-8")), aantal_img
+
+
 # ---------- sitemap.xml ----------
 def redirect_bronnen():
     """Paden die in _redirects worden doorgestuurd (horen niet in de sitemap)."""
@@ -621,10 +796,11 @@ def schrijf_sitemap(steden):
     import datetime
     vandaag = datetime.date.today().isoformat()
     weg = redirect_bronnen()
-    gebouwd = {f"rijschool-{s['slug']}.html" for s in steden} | {f"{d['bestand']}.html" for d in DIENSTEN}
+    gebouwd = {f"rijschool-{s['slug']}.html" for s in steden} | {f"{d['bestand']}.html" for d in DIENSTEN} | {a["bestand"] + ".html" for a in AUTOMAAT}
     urls = [(SITE + "/", vandaag, "1.0")]
     urls += [(f"{SITE}/rijschool-{s['slug']}", vandaag, "0.8") for s in steden]
     urls += [(f"{SITE}/{d['bestand']}", vandaag, "0.7") for d in DIENSTEN]
+    urls += [(f"{SITE}/{a['bestand']}", vandaag, "0.8") for a in AUTOMAAT]
     overig = sorted(f for f in os.listdir(ROOT)
                     if f.endswith(".html") and f not in gebouwd and f not in ("index.html", "index.build.html")
                     and not f.startswith("google") and "/" + f[:-5] not in weg)
@@ -652,6 +828,9 @@ def main():
         print(f"  ✓ rijschool-{s['slug']}.html  {grootte/1024:.0f} KB  ({n_img} afbeeldingen in /img/)")
     for d in DIENSTEN:
         grootte, n_img = bouw_dienst(bron, d, img_dir)
+        print(f"  ✓ {d['bestand']}.html  {grootte/1024:.0f} KB  ({n_img} afbeeldingen in /img/)")
+    for d in AUTOMAAT:
+        grootte, n_img = bouw_automaat(bron, steden, d, img_dir)
         print(f"  ✓ {d['bestand']}.html  {grootte/1024:.0f} KB  ({n_img} afbeeldingen in /img/)")
     res, n_img = bouw_home(bron, img_dir)
     if res:
