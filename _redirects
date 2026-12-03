@@ -57,6 +57,3 @@
 /spoed-rijlessen-amersfoort        /   301!
 /spoed-rijlessen-amersfoort.html   /   301!
 
-# Automaat: één pagina voor alle regio's (plaats via ?regio= of ?stad=)
-/automaat-rijles-amersfoort        /automaat-rijles?regio=amersfoort   301!
-/automaat-rijles-amersfoort.html   /automaat-rijles?regio=amersfoort   301!
