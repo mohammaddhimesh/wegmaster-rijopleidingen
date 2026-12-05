@@ -2976,6 +2976,20 @@ const EMAILJS_CONFIG = {
 };
 const emailConfigured = !EMAILJS_CONFIG.publicKey.startsWith('YOUR_');
 let emailjsReady = false;
+/* Geblokkeerde aanmelders (spam / herhaalde aanmeldingen). Zij zien gewoon "bedankt",
+   maar er gaat GEEN e-mail uit, GEEN Google Ads-conversie en GEEN Sheet-log.
+   Toevoegen: e-mail (kleine letters) en/of telefoonnummer (laatste 9 cijfers). */
+var WM_BLOCKLIST = {
+  emails: ['woutervanderlee1990@hotmail.nl'],
+  phones: ['683372095']
+};
+function wmIsBlocked(email, phone){
+  try{
+    var e = String(email||'').trim().toLowerCase();
+    var d = String(phone||'').replace(/[^0-9]/g,'').slice(-9);
+    return (e && WM_BLOCKLIST.emails.indexOf(e) !== -1) || (d.length === 9 && WM_BLOCKLIST.phones.indexOf(d) !== -1);
+  }catch(err){ return false; }
+}
 function wmInitEmailjs(){ if(!emailjsReady && emailConfigured && window.emailjs){ emailjs.init({ publicKey: EMAILJS_CONFIG.publicKey }); emailjsReady = true; } return emailjsReady; }
 
 /* Leads-sheet: na een gelukte aanmelding schrijft de site ook een regel in een Google Sheet
@@ -3473,6 +3487,13 @@ function handleRegisterSubmit(e){
 
   const categorieLabel = CATS[categorie] ? CATS[categorie][lang].title : categorie;
   const pakketLabel = pakket === 'tbd' ? STR[lang].pkgTbd : `${pakket} ${STR[lang].lessonsLabel}`;
+
+  if(wmIsBlocked(email, telefoon)){
+    form.dataset.submissionState = 'sent';
+    showRegisterResult('success');
+    form.reset();
+    return;
+  }
 
   const submissionId = form.dataset.submissionId || ('wm-' + (window.crypto && typeof window.crypto.randomUUID === 'function'
     ? window.crypto.randomUUID()
@@ -4301,6 +4322,12 @@ if (FAME_PHOTOS.length){
     var n=qf.qf_naam.value.trim(), t=qf.qf_tel.value.trim(), pc=qf.qf_pc.value.trim(), em=qf.qf_email.value.trim();
     if(!n||!t||!pc||!em||!qf.qf_email.checkValidity()){ (!n?qf.qf_naam:!t?qf.qf_tel:!pc?qf.qf_pc:qf.qf_email).focus(); qf.reportValidity&&qf.reportValidity(); return; }
     if(t.replace(/[^0-9]/g,'').length<9){ qf.qf_tel.setCustomValidity(en()?'Please enter a valid phone number':'Vul een geldig telefoonnummer in'); qf.qf_tel.reportValidity(); qf.qf_tel.addEventListener('input',function(){ qf.qf_tel.setCustomValidity(''); },{once:true}); return; }
+    if(wmIsBlocked(em, t)){
+      qf.dataset.state='sent'; msg(true);
+      qf.querySelectorAll('input').forEach(function(el){ el.disabled=true; });
+      if(btn){ btn.disabled=true; btn.textContent=en()?'Sent ✓':'Verstuurd ✓'; }
+      return;
+    }
     var id='wm-'+((window.crypto&&typeof crypto.randomUUID==='function')?crypto.randomUUID():Date.now().toString(36)+'-'+Math.random().toString(36).slice(2));
     var gclid=(window.wmGetGclid?window.wmGetGclid():'');
     var p={
