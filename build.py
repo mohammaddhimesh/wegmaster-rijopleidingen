@@ -620,12 +620,14 @@ SOORTEN = {
     "automaat": {
         "id": "automaat-rijles-info", "js": "Automaat rijles",
         "kop": ("Automaat rijles in {P}", "Automatic driving lessons in {PE}"),
+        "sectie_kop": ("Rijschool automaat in {P}", "Automatic driving school in {PE}"),
+        "badge": ("Automaat rijschool", "Automatic driving school"),
         "kaart": ("Automaat rijles in {P}, morgen al rijden", "Automatic lessons in {PE}, drive tomorrow"),
         "pakketten": ("Lespakketten automaat in {P}", "Automatic lesson packages in {PE}"),
-        "lead": ("Leer rijden in een automaat bij WegMaster. Je praktijkexamen doe je bij {C}, in dezelfde lesauto "
+        "lead": ("Je rijbewijs automaat halen bij dé automaat rijschool van {P}? Leer rijden in een automaat bij WegMaster. Je praktijkexamen doe je bij {C}, in dezelfde lesauto "
                  "waarin je les hebt gehad. Meld je vandaag aan en je rijdt binnen 1 à 2 dagen je eerste les. "
                  "95% van onze leerlingen slaagt bij het CBR.",
-                 "Learn to drive in an automatic with WegMaster. You take your practical exam at {C}, in the same lesson car "
+                 "Getting your automatic licence at the automatic driving school of {PE}? Learn to drive in an automatic with WegMaster. You take your practical exam at {C}, in the same lesson car "
                  "you practised in. Sign up today and you drive your first lesson within 1 to 2 days. 95% of our students pass at the CBR."),
         "plaatsen": ("Wij geven automaatles in: ", "We teach automatic lessons in: "),
         "voordelen": [
@@ -636,6 +638,10 @@ SOORTEN = {
             ("Examen bij {C}, in dezelfde lesauto", "Exam at {C}, in the same lesson car"),
         ],
         "faq": [
+            ("Wat kost een rijbewijs automaat in {P}?",
+             "Dat hangt af van hoeveel lessen je nodig hebt. Je kiest een lespakket, bijvoorbeeld 15 rijlessen voor €795, en je kunt zonder rente in termijnen betalen. Het praktijkexamen bij het CBR betaal je apart. Begin met een proefles, dan weet je wat bij jou past.",
+             "How much does an automatic licence cost in {PE}?",
+             "That depends on how many lessons you need. You choose a lesson package, for example 15 lessons for €795, and you can pay in instalments without interest. You pay the CBR practical exam separately. Start with a trial lesson to see what suits you."),
             ("Wat is het verschil tussen een automaat- en een schakelrijbewijs?",
              "Haal je je rijbewijs in een automaat, dan krijg je code 78 op je rijbewijs. Je mag dan alleen in een automaat rijden. Bijna alle nieuwe auto's zijn tegenwoordig automaat.",
              "What is the difference between an automatic and a manual licence?",
@@ -736,7 +742,8 @@ def regioblok(S, R, plaatsen):
     lijst = ", ".join(plaatsen)
     return (
         f'<section class="city-sec" id="{S["id"]}"><div class="container">\n'
-        + t("h2", S["kop"], ' class="city-title"') + "\n"
+        + (t("span", S["badge"], ' class="auto-badge"') if S.get("badge") else "")
+        + t("h2", S.get("sectie_kop", S["kop"]), ' class="city-title"') + "\n"
         + t("p", ("📍 Wij halen je thuis op in {P}", "📍 We pick you up at home in {PE}"), ' class="city-pickup"') + "\n"
         + t("p", S["lead"], ' class="city-lead"') + "\n"
         + f'<ul class="auto-voordelen">{ul}</ul>\n'
@@ -747,6 +754,7 @@ def regioblok(S, R, plaatsen):
 
 
 REGIO_CSS = """<style>
+.auto-badge{float:right;width:92px;height:92px;margin:0 0 8px 12px;border-radius:50%;background:#fff;border:2px solid #b74c09;color:#b74c09;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:14px;line-height:1.15;padding:8px}
 .auto-voordelen{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:8px;max-width:760px}
 .auto-plaatsen{max-width:760px;margin:0 0 18px;font-size:15px;line-height:1.55;color:#17354d}
 .auto-voordelen li{background:#fff;border:1px solid #cddae5;border-radius:12px;padding:10px 14px;font-weight:600;color:#17354d;line-height:1.45}
