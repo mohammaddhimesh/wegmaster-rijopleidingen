@@ -4401,7 +4401,7 @@ if (FAME_PHOTOS.length){
     if(window.innerWidth>600){ per.style.removeProperty('top'); per.style.removeProperty('bottom'); return; } /* 08-12-2026: alleen telefoon; tablet/desktop via CSS */
     var pb=ph.getBoundingClientRect(), cb=c.getBoundingClientRect(), h=per.getBoundingClientRect().height;
     if(!h) return;
-    var top=(cb.bottom-pb.top)-12-h;
+    var top=(cb.bottom-pb.top)-12-h-30; /* 08-12-2026: 30px hoger, onderkant blijft achter het blok */
     per.style.setProperty('top', Math.round(top)+'px','important');
     per.style.setProperty('bottom','auto','important');
   }
