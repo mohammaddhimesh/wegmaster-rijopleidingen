@@ -50,8 +50,7 @@ ANCHOR_OFFER = ('data-nl="Vandaag aanmelden, morgen al rijden" '
 ANCHOR_PAKKETTEN = ('<h1 class="hero-national" data-nl="Auto lespakketten" '
                     'data-en="Car lesson packages">Auto lespakketten</h1>')
 ANCHOR_GESLAAGDEN = '<section class="section--tight gl-sec" id="geslaagden">'
-ANCHOR_NA_REVIEWS = ('<section class="section--tight">\n    <div class="container">\n'
-                     '      <div class="transmission-band">')   # eerste sectie na de reviews
+ANCHOR_NA_REVIEWS = '<!-- na-reviews -->'   # plek direct na de reviews (08-12-2026: blokken automaat/flexibel verwijderd)
 ANCHOR_BRON = "'Google advertentie' : 'Website (geen advertentie)'"
 ANCHOR_HERO_H2 = ('<h2 data-nl="Wij maken het <span class=\'accent\'>makkelijk</span>"')
 
