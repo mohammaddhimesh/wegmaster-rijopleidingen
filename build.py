@@ -817,9 +817,6 @@ def bouw_regiopagina(bron, steden, d, img_dir):
     h = vervang_een(h, '<script src="consent.js"></script>', '<script src="/consent.js"></script>', "consent.js")
     h = h.replace("'geslaagden/", "'/geslaagden/")
     h = h.replace("</head>", CSS + "\n" + REGIO_CSS + "\n" + regio_js(alle, d["regio"], S["js"]) + "\n</head>", 1)
-    if d["soort"] == "spoed":
-        # 08-12-2026: geen "Bel 06 ..."-regel in de aanmeldkaart op de spoedcursus-pagina's
-        h = h.replace("</head>", "<style>#zowerkt .qf-call{display:none!important}</style>\n</head>", 1)
 
     h, aantal_img = extraheer_afbeeldingen(h, img_dir)
     h = re.sub(r'<img(?![^>]*fetchpriority)([^>]*loading="lazy")', r'<img fetchpriority="low"\1', h)
