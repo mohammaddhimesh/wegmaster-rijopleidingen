@@ -2064,6 +2064,12 @@ html.is-admin.kb-open .admin-toggle{display:none!important;}
 @media(max-width:600px){#zowerkt .stp-photo img.stp-person{display:block!important;position:absolute!important;inset:auto!important;top:74vw;bottom:auto!important;right:-29vw!important;width:auto!important;height:98vw!important;max-width:none!important;object-fit:contain!important;z-index:1!important;-webkit-mask-image:none!important;mask-image:none!important;}#zowerkt .stp-closer{position:relative;z-index:2;margin-right:calc(50% - 50vw)!important;border-top-right-radius:0!important;border-bottom-right-radius:0!important;}}
 @media(min-width:601px) and (max-width:1024px){#zowerkt .stp-photo img.stp-person{display:block!important;position:absolute!important;inset:auto!important;top:20vw!important;bottom:auto!important;right:-8vw!important;width:auto!important;height:72vw!important;max-width:none!important;object-fit:contain!important;z-index:1!important;-webkit-mask-image:none!important;mask-image:none!important;}}
 </style>
+<style id="wm-count-style">
+.wm-count{flex-shrink:0;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:62px;height:44px;padding:0 8px;border-radius:12px;background:#FDEEE1;border:2px solid #F3801E;line-height:1;font-family:var(--font-display);}
+.wm-count__num{font-size:16px;font-weight:800;color:#0E1C2F;letter-spacing:-.01em;font-variant-numeric:tabular-nums;min-width:4.2ch;text-align:center;}
+.wm-count__lbl{margin-top:3px;font-size:9.5px;font-weight:700;color:#F3801E;text-transform:uppercase;letter-spacing:.06em;}
+@media(max-width:600px){.wm-count{min-width:56px;height:40px;padding:0 6px;}.wm-count__num{font-size:14px;}.wm-count__lbl{font-size:8.5px;}}
+</style>
 </head>
 <body>
 <div class="wm-topbar" role="note"><div class="wm-tb-track"><div class="wm-tb-set"><span data-nl="🚀 Direct starten" data-en="🚀 Start right away">🚀 Direct starten</span><span>⭐ 5.0 Google</span><span data-nl="✅ 95% geslaagd CBR" data-en="✅ 95% CBR pass rate">✅ 95% geslaagd CBR</span><span data-nl="💳 Betaal in termijnen (zonder rente)" data-en="💳 Pay in instalments (interest-free)">💳 Betaal in termijnen (zonder rente)</span></div><div class="wm-tb-set" aria-hidden="true"><span data-nl="🚀 Direct starten" data-en="🚀 Start right away">🚀 Direct starten</span><span>⭐ 5.0 Google</span><span data-nl="✅ 95% geslaagd CBR" data-en="✅ 95% CBR pass rate">✅ 95% geslaagd CBR</span><span data-nl="💳 Betaal in termijnen (zonder rente)" data-en="💳 Pay in instalments (interest-free)">💳 Betaal in termijnen (zonder rente)</span></div></div></div>
@@ -2099,8 +2105,9 @@ html.is-admin.kb-open .admin-toggle{display:none!important;}
 <svg class="menu-close-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
 </button>
     <a href="#home" data-route="home" class="brand">
-      <span class="brand__mark">
-        <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M18 32 26.5 40.5" stroke="#0E1C2F" stroke-width="7" stroke-linecap="round"/><path d="M26.5 40.5 45.5 21.5" stroke="#F3801E" stroke-width="7" stroke-linecap="round"/></svg>
+      <span class="wm-count" title="Meer dan 3.000 geslaagde leerlingen" aria-label="Meer dan 3.000 geslaagde leerlingen">
+        <b class="wm-count__num" id="wmCountNum" aria-hidden="true">3.000+</b>
+        <small class="wm-count__lbl" aria-hidden="true" data-nl="geslaagd" data-en="passed">geslaagd</small>
       </span>
       <span>WegMaster Rijopleidingen</span>
     </a>
@@ -4364,6 +4371,14 @@ if (FAME_PHOTOS.length){
   if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fix);
   if(window.ResizeObserver){ document.addEventListener('DOMContentLoaded',function(){ var z=document.getElementById('zowerkt'); if(z) new ResizeObserver(fix).observe(z.querySelector('.container')||z); }); }
 })();
+</script>
+<script>
+(function(){var el=document.getElementById('wmCountNum');if(!el)return;var END=3000,DUR=1600;
+function fmt(n){return n.toLocaleString('nl-NL');}
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=fmt(END)+'+';return;}
+el.textContent='0';var t0=null;
+function step(t){if(!t0)t0=t;var p=Math.min((t-t0)/DUR,1),e=1-Math.pow(1-p,3);el.textContent=fmt(Math.round(END*e))+(p>=1?'+':'');if(p<1)requestAnimationFrame(step);}
+requestAnimationFrame(step);})();
 </script>
 </body>
 </html>
