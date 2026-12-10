@@ -2062,7 +2062,9 @@ html.is-admin.kb-open .admin-toggle{display:none!important;}
 /* 09-12-2026: foto van Mohammad weer uit de hero (alle schermen) — terugzetten: deze regel verwijderen en de 08-12-regels uit git terughalen */
 #zowerkt .stp-photo img.stp-person{display:none!important;}
 /* 10-12-2026: nieuwe hero-foto op telefoon/tablet ingezoomd op gebouw + motor (rechts) */
-@media(max-width:1024px){#zowerkt .stp-photo img.stp-city{object-position:97% 40%!important;}}
+/* mobiel: foto onder de kop, auto's goed zichtbaar, kaart eronder */
+@media(max-width:600px){#zowerkt{--wm-city-h:84.5vw;}#zowerkt .stp-photo img.stp-city{top:150px!important;height:84.5vw!important;object-position:50% 50%!important;}#zowerkt .stp-photo::after{top:calc(150px + 84.5vw - 120px)!important;}#zowerkt>.container>.stp-grid,#zowerkt .stp-grid{margin-top:calc(84.5vw - 60px)!important;}}
+@media(min-width:601px) and (max-width:1024px){#zowerkt .stp-photo img.stp-city{object-position:97% 40%!important;}}
 </style>
 <style id="wm-count-style">
 #zowerkt .wm-count{position:absolute;top:84px;right:9%;z-index:5;pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:center;width:104px;height:104px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#2fb866,#16873f 70%);border:3px solid #0f6b31;box-shadow:0 6px 18px rgba(0,0,0,.25);color:#fff;line-height:1;font-family:var(--font-display);transform:rotate(-12deg);}
@@ -2079,7 +2081,7 @@ html.is-admin.kb-open .admin-toggle{display:none!important;}
 #gevoel .gv-4{font-size:17px;font-weight:800;color:#F3801E;line-height:1.4;margin:0;}
 </style>
 <script>if(location.hash==='#verkeersregelaar')location.replace('/verkeersregelaar-opleiding');</script>
-<link rel="preload" as="image" href="/img/71806489f06f.webp" media="(max-width:1024px)" fetchpriority="high">
+<link rel="preload" as="image" href="/img/f6f6b136915a.webp" media="(max-width:1024px)" fetchpriority="high">
 <link rel="preload" as="image" href="/img/71806489f06f.webp" media="(min-width:1025px)" fetchpriority="high">
 <style>.hero.wm-bg::before{background:linear-gradient(180deg, rgba(253,247,239,.86), rgba(253,247,239,.92)), url('/img/0542e4673935.jpg') center/cover no-repeat;}</style><style>@media(max-width:900px){.hero.wm-bg::before{background:linear-gradient(180deg, rgba(253,247,239,.86), rgba(253,247,239,.92)), url('/img-v/0542e4673935-800.webp') center/cover no-repeat;}}</style>
 </head>
@@ -2180,7 +2182,7 @@ html.is-admin.kb-open .admin-toggle{display:none!important;}
 
 <!-- ========== JOURNEY ANIMATIE (proefles -> aanmelden -> rijlessen -> rijbewijs) ========== -->
   <section class="section--tight stp" id="zowerkt">
-    <div class="stp-photo" aria-hidden="true"><picture style="display:contents"><source media="(max-width:1024px)" srcset="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%271%27%20height=%271%27/%3E"><img fetchpriority="high" class="stp-clean" width="1672" height="941" decoding="async" src="/img/71806489f06f.webp" alt=""></picture><picture style="display:contents"><source media="(min-width:1025px)" srcset="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%271%27%20height=%271%27/%3E"><img fetchpriority="high" class="stp-city" width="1672" height="941" decoding="async" src="/img/71806489f06f.webp" alt=""></picture><img class="stp-person" width="1000" height="1000" decoding="async" src="/img/dfa9f6c40598.webp" alt=""></div>
+    <div class="stp-photo" aria-hidden="true"><picture style="display:contents"><source media="(max-width:1024px)" srcset="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%271%27%20height=%271%27/%3E"><img fetchpriority="high" class="stp-clean" width="1672" height="941" decoding="async" src="/img/71806489f06f.webp" alt=""></picture><picture style="display:contents"><source media="(min-width:1025px)" srcset="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%271%27%20height=%271%27/%3E"><img fetchpriority="high" class="stp-city" width="972" height="821" decoding="async" src="/img/f6f6b136915a.webp" alt=""></picture><img class="stp-person" width="1000" height="1000" decoding="async" src="/img/dfa9f6c40598.webp" alt=""></div>
     <div class="stp-corner"><span class="stp-corner__top" data-nl="Jouw landelijke rijschool" data-en="Your national driving school">Jouw landelijke rijschool</span><span class="stp-corner__sub" data-nl="in jouw buurt" data-en="in your neighbourhood">in jouw buurt</span></div>
     <div class="wm-count" title="Meer dan 3.000 geslaagde leerlingen" aria-label="Meer dan 3.000 geslaagde leerlingen"><b class="wm-count__num" id="wmCountNum" aria-hidden="true">3.000+</b><small class="wm-count__lbl" aria-hidden="true" data-nl="geslaagd" data-en="passed">geslaagd</small></div>
     <div class="container">
