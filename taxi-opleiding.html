@@ -2059,9 +2059,25 @@ html.is-admin.kb-open .admin-toggle{display:none!important;}
 <style id="hero-foto-terug">
 /* 08-12-2026: geen "Bel 06 ..."-regel in de aanmeldkaart (alle pagina's) */
 #zowerkt .qf-call{display:none!important;}
-/* 08-12-2026: foto van Mohammad terug in de hero (alle schermen), wijst naar het aanmeldformulier */
-@media(max-width:600px){#zowerkt .stp-photo img.stp-person{display:block!important;position:absolute!important;inset:auto!important;top:74vw;bottom:auto!important;right:-29vw!important;width:auto!important;height:98vw!important;max-width:none!important;object-fit:contain!important;z-index:1!important;-webkit-mask-image:none!important;mask-image:none!important;}#zowerkt .stp-closer{position:relative;z-index:2;margin-right:calc(50% - 50vw)!important;border-top-right-radius:0!important;border-bottom-right-radius:0!important;}}
-@media(min-width:601px) and (max-width:1024px){#zowerkt .stp-photo img.stp-person{display:block!important;position:absolute!important;inset:auto!important;top:20vw!important;bottom:auto!important;right:-8vw!important;width:auto!important;height:72vw!important;max-width:none!important;object-fit:contain!important;z-index:1!important;-webkit-mask-image:none!important;mask-image:none!important;}}
+/* 09-12-2026: foto van Mohammad weer uit de hero (alle schermen) — terugzetten: deze regel verwijderen en de 08-12-regels uit git terughalen */
+#zowerkt .stp-photo img.stp-person{display:none!important;}
+/* 10-12-2026: nieuwe hero-foto op telefoon/tablet ingezoomd op gebouw + motor (rechts) */
+/* 11-12-2026 mobiel: staande foto (auto + motor rechts naast de kleinere aanmeldkaart) */
+@media(max-width:600px){#zowerkt{--wm-city-h:177.7vw;}
+#zowerkt .stp-photo img.stp-city{top:0!important;left:0!important;right:auto!important;width:104vw!important;max-width:none!important;height:184.8vw!important;object-position:0 0!important;}
+#zowerkt .stp-photo::after{top:calc(177.7vw - 120px)!important;}
+#zowerkt>.container>.stp-grid,#zowerkt .stp-grid{width:54%!important;max-width:54%!important;}
+#zowerkt .stp-grid>.stp-offer{width:100%!important;padding:12px 11px!important;}
+#zowerkt .stp-grid>.stp-offer h3{font-size:16px!important;line-height:1.2!important;margin-bottom:6px!important;}
+#zowerkt .stp-grid>.stp-offer .wm-proof{gap:4px!important;flex-wrap:wrap!important;}
+#zowerkt .stp-grid>.stp-offer .wm-proof .g{font-size:10.5px!important;padding:3px 7px!important;}
+#zowerkt .stp-grid>.stp-offer ul{margin:6px 0!important;}
+#zowerkt .stp-grid>.stp-offer ul li{font-size:12px!important;line-height:1.3!important;margin:3px 0!important;}
+#zowerkt .stp-grid>.stp-offer ul li svg{width:13px!important;height:13px!important;}
+#zowerkt .stp-grid>.stp-offer .qf input{padding:8px 6px!important;}
+#zowerkt .stp-grid>.stp-offer .qf-row{gap:6px!important;}
+#zowerkt .stp-grid>.stp-offer .qf button{font-size:13px!important;padding:10px 8px!important;}}
+@media(min-width:601px) and (max-width:1024px){#zowerkt .stp-photo img.stp-city{object-position:50% 55%!important;}}
 </style>
 <style id="wm-count-style">
 #zowerkt .wm-count{position:absolute;top:84px;right:9%;z-index:5;pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:center;width:104px;height:104px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#2fb866,#16873f 70%);border:3px solid #0f6b31;box-shadow:0 6px 18px rgba(0,0,0,.25);color:#fff;line-height:1;font-family:var(--font-display);transform:rotate(-12deg);}
@@ -2070,10 +2086,16 @@ html.is-admin.kb-open .admin-toggle{display:none!important;}
 #zowerkt .wm-count__lbl{position:relative;margin-top:4px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;}
 @media (max-width:700px){#zowerkt .wm-count{top:62px;right:12%;width:78px;height:78px;border-width:2px;}#zowerkt .wm-count::before{inset:3.5px;border-width:1.5px;}#zowerkt .wm-count__num{font-size:17px;}#zowerkt .wm-count__lbl{font-size:8.5px;margin-top:3px;}}
 </style>
+<style id="gevoel-css">
+#gevoel .container{max-width:720px;text-align:center;}
+#gevoel p{margin:0 0 8px;font-size:16px;line-height:1.55;color:#33465a;}
+#gevoel .gv-1{font-size:19px;font-weight:800;color:#0B1B2E;line-height:1.35;margin-bottom:10px;}
+#gevoel .gv-3{margin-bottom:12px;}
+#gevoel .gv-4{font-size:17px;font-weight:800;color:#F3801E;line-height:1.4;margin:0;}
+</style>
 <script>if(location.hash==='#verkeersregelaar')location.replace('/verkeersregelaar-opleiding');</script>
-<link rel="preload" as="image" href="/img-v/8fd27de31baf-m.webp" imagesrcset="/img-v/8fd27de31baf-m-720.webp 720w, /img-v/8fd27de31baf-m.webp 855w" imagesizes="100vw" media="(max-width:600px)" fetchpriority="high">
-<link rel="preload" as="image" href="/img/8fd27de31baf.webp" media="(min-width:601px) and (max-width:1024px)" fetchpriority="high">
-<link rel="preload" as="image" href="/img/8fd27de31baf.webp" media="(min-width:1025px)" fetchpriority="high">
+<link rel="preload" as="image" href="/img/99904c5c1024.webp" media="(max-width:1024px)" fetchpriority="high">
+<link rel="preload" as="image" href="/img/ce0657b16637.webp" media="(min-width:1025px)" fetchpriority="high">
 <style>.hero.wm-bg::before{background:linear-gradient(180deg, rgba(253,247,239,.86), rgba(253,247,239,.92)), url('/img/0542e4673935.jpg') center/cover no-repeat;}</style><style>@media(max-width:900px){.hero.wm-bg::before{background:linear-gradient(180deg, rgba(253,247,239,.86), rgba(253,247,239,.92)), url('/img-v/0542e4673935-800.webp') center/cover no-repeat;}}</style>
 </head>
 <body>
@@ -2173,7 +2195,7 @@ html.is-admin.kb-open .admin-toggle{display:none!important;}
 
 <!-- ========== JOURNEY ANIMATIE (proefles -> aanmelden -> rijlessen -> rijbewijs) ========== -->
   <section class="section--tight stp" id="zowerkt">
-    <div class="stp-photo" aria-hidden="true"><picture style="display:contents"><source media="(max-width:1024px)" srcset="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%271%27%20height=%271%27/%3E"><img fetchpriority="high" class="stp-clean" width="1672" height="941" decoding="async" src="/img/8fd27de31baf.webp" alt=""></picture><picture style="display:contents"><source media="(min-width:1025px)" srcset="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%271%27%20height=%271%27/%3E"><source media="(max-width:600px)" srcset="/img-v/8fd27de31baf-m-720.webp 720w, /img-v/8fd27de31baf-m.webp 855w" sizes="100vw"><img fetchpriority="high" class="stp-city" width="1672" height="941" decoding="async" src="/img/8fd27de31baf.webp" alt=""></picture><img class="stp-person" width="1000" height="1000" decoding="async" src="/img/dfa9f6c40598.webp" alt=""></div>
+    <div class="stp-photo" aria-hidden="true"><picture style="display:contents"><source media="(max-width:1024px)" srcset="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%271%27%20height=%271%27/%3E"><img fetchpriority="high" class="stp-clean" width="1672" height="941" decoding="async" src="/img/ce0657b16637.webp" alt=""></picture><picture style="display:contents"><source media="(min-width:1025px)" srcset="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%271%27%20height=%271%27/%3E"><img fetchpriority="high" class="stp-city" width="941" height="1672" decoding="async" src="/img/99904c5c1024.webp" alt=""></picture><img class="stp-person" width="1000" height="1000" decoding="async" src="/img/dfa9f6c40598.webp" alt=""></div>
     <div class="stp-corner"><span class="stp-corner__top" data-nl="Jouw landelijke rijschool" data-en="Your national driving school">Jouw landelijke rijschool</span><span class="stp-corner__sub" data-nl="in jouw buurt" data-en="in your neighbourhood">in jouw buurt</span></div>
     <div class="wm-count" title="Meer dan 3.000 geslaagde leerlingen" aria-label="Meer dan 3.000 geslaagde leerlingen"><b class="wm-count__num" id="wmCountNum" aria-hidden="true">3.000+</b><small class="wm-count__lbl" aria-hidden="true" data-nl="geslaagd" data-en="passed">geslaagd</small></div>
     <div class="container">
@@ -2299,6 +2321,16 @@ html.is-admin.kb-open .admin-toggle{display:none!important;}
     </div>
   </section>
 
+  <!-- ========== GEVOEL-TEKST (09-12-2026) ========== -->
+  <section class="section--tight wm-gevoel" id="gevoel">
+    <div class="container">
+      <p class="gv-1" data-nl="Stel je voor: jij achter het stuur, muziek aan, op weg naar waar jij wilt." data-en="Imagine: you behind the wheel, music on, heading wherever you want.">Stel je voor: jij achter het stuur, muziek aan, op weg naar waar jij wilt.</p>
+      <p class="gv-2" data-nl="Vind je autorijden nog spannend? Helemaal niet erg, je hoeft niet alles meteen te kunnen." data-en="Does driving still feel nerve-racking? That's completely fine, you don't have to master everything right away.">Vind je autorijden nog spannend? Helemaal niet erg, je hoeft niet alles meteen te kunnen.</p>
+      <p class="gv-3" data-nl="Onze instructeurs blijven rustig, hebben geduld en geloven in jou. Met langere lessen leer je op je gemak rijden, in Amersfoort, het Gooi en Utrecht." data-en="Our instructors stay calm, are patient and believe in you. With longer lessons you learn to drive at ease, in Amersfoort, het Gooi and Utrecht.">Onze instructeurs blijven rustig, hebben geduld en geloven in jou. Met langere lessen leer je op je gemak rijden, in Amersfoort, het Gooi en Utrecht.</p>
+      <p class="gv-4" data-nl="Want de dag dat jij je rijbewijs haalt, vieren wij met je mee. 🎉" data-en="Because the day you get your licence, we celebrate with you. 🎉">Want de dag dat jij je rijbewijs haalt, vieren wij met je mee. 🎉</p>
+    </div>
+  </section>
+
   <!-- ========== GESLAAGDE LEERLINGEN (echte foto's) ========== -->
   <section class="section--tight gl-sec" id="geslaagden">
     <div class="container">
@@ -2308,9 +2340,10 @@ html.is-admin.kb-open .admin-toggle{display:none!important;}
         <p data-nl="Elke week nieuwe geslaagden bij WegMaster — met hun eigen auto en instructeur. Jij bent de volgende!" data-en="New students pass every week at WegMaster — with their own car and instructor. You are next!">Elke week nieuwe geslaagden bij WegMaster — met hun eigen auto en instructeur. Jij bent de volgende!</p>
       </div>
       <div class="gl-track">
+        <div class="gl-card"><span class="gl-badge"><svg viewBox="0 0 24 24" fill="none" width="13" height="13"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Geslaagd</span><img fetchpriority="low" src="/img/55582084a293.jpg" alt="Geslaagde leerling bij WegMaster Rijopleidingen" loading="lazy" width="200" height="250"></div>
+        <div class="gl-card"><span class="gl-badge"><svg viewBox="0 0 24 24" fill="none" width="13" height="13"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Geslaagd</span><img fetchpriority="low" src="/img/fd95bf42bad3.jpg" alt="Geslaagde leerling bij WegMaster Rijopleidingen" loading="lazy" width="200" height="250"></div>
         <div class="gl-card"><span class="gl-badge"><svg viewBox="0 0 24 24" fill="none" width="13" height="13"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Geslaagd</span><img fetchpriority="low" src="/img-v/ef02c2ac618c-400.webp" srcset="/img-v/ef02c2ac618c-400.webp 400w, /img/ef02c2ac618c.jpg 480w" sizes="220px" alt="Geslaagde leerling bij WegMaster Rijopleidingen" loading="lazy" width="200" height="250"></div>
         <div class="gl-card"><span class="gl-badge"><svg viewBox="0 0 24 24" fill="none" width="13" height="13"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Geslaagd</span><img fetchpriority="low" src="/img-v/22d5cd3bb168-400.webp" srcset="/img-v/22d5cd3bb168-400.webp 400w, /img/22d5cd3bb168.jpg 480w" sizes="220px" alt="Geslaagde leerling bij WegMaster Rijopleidingen" loading="lazy" width="200" height="250"></div>
-        <div class="gl-card"><span class="gl-badge"><svg viewBox="0 0 24 24" fill="none" width="13" height="13"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Geslaagd</span><img fetchpriority="low" src="/img-v/52ca900be11f-400.webp" srcset="/img-v/52ca900be11f-400.webp 400w, /img/52ca900be11f.jpg 480w" sizes="220px" alt="Geslaagde leerling bij WegMaster Rijopleidingen" loading="lazy" width="200" height="250"></div>
         <div class="gl-card"><span class="gl-badge"><svg viewBox="0 0 24 24" fill="none" width="13" height="13"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Geslaagd</span><img fetchpriority="low" src="/img-v/1a9bce50a8ed-400.webp" srcset="/img-v/1a9bce50a8ed-400.webp 400w, /img/1a9bce50a8ed.jpg 480w" sizes="220px" alt="Geslaagde leerling bij WegMaster Rijopleidingen" loading="lazy" width="200" height="250"></div>
         <div class="gl-card"><span class="gl-badge"><svg viewBox="0 0 24 24" fill="none" width="13" height="13"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Geslaagd</span><img fetchpriority="low" src="/img-v/eff35c35c53d-400.webp" srcset="/img-v/eff35c35c53d-400.webp 400w, /img/eff35c35c53d.jpg 480w" sizes="220px" alt="Geslaagde leerling bij WegMaster Rijopleidingen" loading="lazy" width="200" height="250"></div>
         <div class="gl-card"><span class="gl-badge"><svg viewBox="0 0 24 24" fill="none" width="13" height="13"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Geslaagd</span><img fetchpriority="low" src="/img-v/ef26529e99e9-400.webp" srcset="/img-v/ef26529e99e9-400.webp 400w, /img/ef26529e99e9.jpg 480w" sizes="220px" alt="Geslaagde leerling bij WegMaster Rijopleidingen" loading="lazy" width="200" height="250"></div>
@@ -2319,7 +2352,6 @@ html.is-admin.kb-open .admin-toggle{display:none!important;}
         <div class="gl-card"><span class="gl-badge"><svg viewBox="0 0 24 24" fill="none" width="13" height="13"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Geslaagd</span><img fetchpriority="low" src="/img-v/ba808d825ad0-400.webp" srcset="/img-v/ba808d825ad0-400.webp 400w, /img/ba808d825ad0.jpg 480w" sizes="220px" alt="Geslaagde leerling bij WegMaster Rijopleidingen" loading="lazy" width="200" height="250"></div>
         <div class="gl-card"><span class="gl-badge"><svg viewBox="0 0 24 24" fill="none" width="13" height="13"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Geslaagd</span><img fetchpriority="low" src="/img-v/dec9dff6cdb5-400.webp" srcset="/img-v/dec9dff6cdb5-400.webp 400w, /img/dec9dff6cdb5.jpg 480w" sizes="220px" alt="Geslaagde leerling bij WegMaster Rijopleidingen" loading="lazy" width="200" height="250"></div>
         <div class="gl-card"><span class="gl-badge"><svg viewBox="0 0 24 24" fill="none" width="13" height="13"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Geslaagd</span><img fetchpriority="low" src="/img-v/b85b8cfd7b69-400.webp" srcset="/img-v/b85b8cfd7b69-400.webp 400w, /img/b85b8cfd7b69.jpg 480w" sizes="220px" alt="Geslaagde leerling bij WegMaster Rijopleidingen" loading="lazy" width="200" height="250"></div>
-        <div class="gl-card"><span class="gl-badge"><svg viewBox="0 0 24 24" fill="none" width="13" height="13"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Geslaagd</span><img fetchpriority="low" src="/img-v/9a8267df9d5b-400.webp" srcset="/img-v/9a8267df9d5b-400.webp 400w, /img/9a8267df9d5b.jpg 480w" sizes="220px" alt="Geslaagde leerling bij WegMaster Rijopleidingen" loading="lazy" width="200" height="250"></div>
         <div class="gl-card"><span class="gl-badge"><svg viewBox="0 0 24 24" fill="none" width="13" height="13"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Geslaagd</span><img fetchpriority="low" src="/img-v/31ca91d124d0-400.webp" srcset="/img-v/31ca91d124d0-400.webp 400w, /img/31ca91d124d0.jpg 480w" sizes="220px" alt="Geslaagde leerling bij WegMaster Rijopleidingen" loading="lazy" width="200" height="250"></div>
         <div class="gl-card"><span class="gl-badge"><svg viewBox="0 0 24 24" fill="none" width="13" height="13"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Geslaagd</span><img fetchpriority="low" src="/img-v/200e7c1ef818-400.webp" srcset="/img-v/200e7c1ef818-400.webp 400w, /img/200e7c1ef818.jpg 480w" sizes="220px" alt="Geslaagde leerling bij WegMaster Rijopleidingen" loading="lazy" width="200" height="250"></div>
         <div class="gl-card"><span class="gl-badge"><svg viewBox="0 0 24 24" fill="none" width="13" height="13"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Geslaagd</span><img fetchpriority="low" src="/img-v/0c4f58af09db-400.webp" srcset="/img-v/0c4f58af09db-400.webp 400w, /img/0c4f58af09db.jpg 480w" sizes="220px" alt="Geslaagde leerling bij WegMaster Rijopleidingen" loading="lazy" width="200" height="250"></div>
