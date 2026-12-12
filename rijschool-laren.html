@@ -2181,6 +2181,24 @@ html.is-admin.kb-open .admin-toggle{display:none!important;}
 <!-- Editable data: prices/lessons and success-story photos live here so the
      admin panel can update them and bake the changes into a downloadable copy
      of this file (this is a static site — there's no backend/database). -->
+<script>
+/* Pakketnamen + "Voor wie" (12-12-2026) */
+var WM_PAKKET_NAMEN = {
+  15:{naam:'Opfris',   nl:'Je hebt al rijervaring, een buitenlands rijbewijs of je wilt je klaarmaken voor een herexamen.', en:'You already have driving experience, a foreign licence or you are preparing for a retake.'},
+  20:{naam:'Basis',    nl:'Je hebt al eerder les gehad en wilt het afmaken.', en:'You have had lessons before and want to finish.'},
+  25:{naam:'Plus',     nl:'Je kunt al een beetje rijden, maar wilt nog flink oefenen.', en:'You can already drive a bit, but want plenty of practice.'},
+  30:{naam:'Compleet', nl:'Je hebt een klein beetje ervaring en wilt alles goed onder de knie krijgen.', en:'You have a little experience and want to master everything.'},
+  40:{naam:'Starter',  top:true, nl:'Je begint helemaal vanaf nul. Ons meest gekozen pakket voor beginners.', en:'You are starting from scratch. Our most chosen package for beginners.'},
+  45:{naam:'Zeker',    nl:'Je begint vanaf nul en wilt rustig, in je eigen tempo, leren rijden.', en:'You are starting from scratch and want to learn calmly, at your own pace.'},
+  50:{naam:'Zorgeloos',nl:'Je vindt autorijden spannend of wilt zeker zijn dat je in één keer slaagt.', en:'You find driving nerve-racking or want to be sure you pass first time.'}
+};
+</script>
+<style id="pakket-namen-css">
+.auto-package-card .pkg-name{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--orange-500,#f28a1e);display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:2px;}
+.auto-package-card .pkg-top{font-size:10.5px;letter-spacing:.03em;background:#16873f;color:#fff;padding:3px 8px;border-radius:999px;}
+.auto-package-card .pkg-voorwie{margin:6px 0 10px;font-size:13.5px;line-height:1.45;color:#5b5147;background:#f7f2ea;border-radius:10px;padding:8px 10px;}
+.auto-package-card .pkg-voorwie b{color:#1d1a16;}
+</style>
 <script type="application/json" id="package-data">
 {"auto":[{"lessons":15,"price":795,"originalPrice":900},{"lessons":20,"price":1060,"originalPrice":1200},{"lessons":25,"price":1325,"originalPrice":1500},{"lessons":30,"price":1590,"originalPrice":1800},{"lessons":40,"price":2120,"originalPrice":2400},{"lessons":45,"price":2385,"originalPrice":2700},{"lessons":50,"price":2650,"originalPrice":3000}],"taxi":[{"lessons":4,"price":950,"ownCarDiscount":150},{"lessons":6,"price":1100,"ownCarDiscount":150}],"vrachtwagen":[{"lessons":15,"price":900},{"lessons":20,"price":1200},{"lessons":25,"price":1500},{"lessons":30,"price":1800},{"lessons":40,"price":2400},{"lessons":45,"price":2700},{"lessons":50,"price":3000}]}
 </script>
@@ -3105,10 +3123,13 @@ function applyDataAttrText(){
 
 function renderAutoPackageCard(p, headingTag){
   const en = lang === 'en';
+  const PN = (typeof WM_PAKKET_NAMEN!=='undefined' && WM_PAKKET_NAMEN[p.lessons]) || null;
   const perLesson = '€' + (p.price / p.lessons).toLocaleString(en ? 'en-IE' : 'nl-NL', {minimumFractionDigits:2, maximumFractionDigits:2});
   return `<article class="home-auto-package auto-package-card">
     <div class="pkg-badges"><span>${en?'Manual':'Schakel'}</span><span>${en?'Automatic':'Automaat'}</span><span class="pkg-badge--spoed">${en?'Intensive':'Spoed'}</span></div>
+    ${PN?`<div class="pkg-name">${PN.naam}${PN.top?`<span class="pkg-top">${en?'Most chosen':'Meest gekozen'}</span>`:''}</div>`:''}
     <${headingTag}>${p.lessons} ${en?'lessons':'lessen'}</${headingTag}>
+    ${PN?`<p class="pkg-voorwie"><b>${en?'For whom:':'Voor wie:'}</b> ${en?PN.en:PN.nl}</p>`:''}
     <div class="package-lesson-count">${ICONS.check}<span>${STR[lang].autoFeatureLessons.replace('{lessons}',p.lessons)}</span></div>
     <div class="package-lesson-count package-retake">${ICONS.check}<span>${en?'Retake guarantee worth €350':'Herexamengarantie t.w.v. €350'}</span></div>
     <div class="package-lesson-count">${ICONS.check}<span>${en?'Multiple lessons per week':'Meerdere rijlessen per week'}</span></div>
@@ -3165,7 +3186,9 @@ function renderSpoedPackages(){
     const perLesson = '€' + (p.price / p.lessons).toLocaleString(en ? 'en-IE' : 'nl-NL', {minimumFractionDigits:2, maximumFractionDigits:2});
     return `<article class="home-auto-package auto-package-card">
     <span class="spoed-card-tag">${en?'Intensive':'Spoed'}</span>
+    ${(typeof WM_PAKKET_NAMEN!=='undefined' && WM_PAKKET_NAMEN[p.lessons])?`<div class="pkg-name">${WM_PAKKET_NAMEN[p.lessons].naam}</div>`:''}
     <h3>${p.lessons} ${en?'lessons':'lessen'}</h3>
+    ${(typeof WM_PAKKET_NAMEN!=='undefined' && WM_PAKKET_NAMEN[p.lessons])?`<p class="pkg-voorwie"><b>${en?'For whom:':'Voor wie:'}</b> ${en?WM_PAKKET_NAMEN[p.lessons].en:WM_PAKKET_NAMEN[p.lessons].nl}</p>`:''}
     <div class="package-lesson-count">${ICONS.check}<span>${STR[lang].autoFeatureLessons.replace('{lessons}',p.lessons)}</span></div>
     <div class="package-lesson-count package-retake">${ICONS.check}<span>${en?'Retake guarantee worth €350':'Herexamengarantie t.w.v. €350'}</span></div>
     <div class="package-lesson-count">${ICONS.check}<span>${en?'Multiple lessons per week':'Meerdere rijlessen per week'}</span></div>
