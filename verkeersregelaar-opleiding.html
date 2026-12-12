@@ -2123,6 +2123,26 @@ var WM_PAKKET_NAMEN = {
 .auto-package-card .pkg-top{font-size:10.5px;letter-spacing:.03em;background:#16873f;color:#fff;padding:3px 8px;border-radius:999px;}
 .auto-package-card .pkg-voorwie{margin:6px 0 10px;font-size:13.5px;line-height:1.45;color:#5b5147;background:#f7f2ea;border-radius:10px;padding:8px 10px;}
 .auto-package-card .pkg-voorwie b{color:#1d1a16;}
+/* compacte pakketkaarten op telefoon (12-12-2026) */
+@media(max-width:600px){
+ .home-auto-package.auto-package-card{padding:13px 14px 14px!important;}
+ .auto-package-card .pkg-badges{margin:-4px -6px 4px 0;gap:4px;}
+ .auto-package-card .pkg-badges span{font-size:9.5px;padding:3px 7px;}
+ .auto-package-card .pkg-name{font-size:11.5px;}
+ .auto-package-card .pkg-top{font-size:9.5px;padding:2px 7px;}
+ .auto-package-card h2,.auto-package-card h3{font-size:19px!important;margin:0 0 6px!important;}
+ .auto-package-card .pkg-voorwie{font-size:12px;line-height:1.38;padding:6px 8px;margin:2px 0 8px;}
+ .auto-package-card .pkg-voorwie + .package-lesson-count{display:none;}
+ .auto-package-card .package-lesson-count{font-size:12.5px;line-height:1.35;gap:6px;margin:1px 0;}
+ .auto-package-card .package-lesson-count svg{width:13px;height:13px;}
+ .auto-package-card .klarna-badge{width:18px;height:18px;}
+ .auto-package-card .pkg-actie{font-size:12.5px;padding:6px 8px;margin:8px 0 2px;}
+ .auto-package-card .pkg-actie small{font-size:10.5px;}
+ .auto-package-card hr{margin:8px 0 8px!important;}
+ .auto-package-card .offer-old{font-size:12.5px;}
+ .auto-package-card .offer-price{font-size:28px!important;margin:2px 0 4px!important;}
+ .auto-package-card .offer-saving{font-size:12.5px;}
+}
 </style>
 <script type="application/json" id="package-data">
 {"auto":[{"lessons":15,"price":795,"originalPrice":900},{"lessons":20,"price":1060,"originalPrice":1200},{"lessons":25,"price":1325,"originalPrice":1500},{"lessons":30,"price":1590,"originalPrice":1800},{"lessons":40,"price":2120,"originalPrice":2400},{"lessons":45,"price":2385,"originalPrice":2700},{"lessons":50,"price":2650,"originalPrice":3000}],"taxi":[{"lessons":4,"price":950,"ownCarDiscount":150},{"lessons":6,"price":1100,"ownCarDiscount":150}],"vrachtwagen":[{"lessons":15,"price":900},{"lessons":20,"price":1200},{"lessons":25,"price":1500},{"lessons":30,"price":1800},{"lessons":40,"price":2400},{"lessons":45,"price":2700},{"lessons":50,"price":3000}]}
