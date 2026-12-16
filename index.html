@@ -4455,5 +4455,68 @@ el.textContent='0';var t0=null;
 function step(t){if(!t0)t0=t;var p=Math.min((t-t0)/DUR,1),e=1-Math.pow(1-p,3);el.textContent=fmt(Math.round(END*e))+(p>=1?'+':'');if(p<1)requestAnimationFrame(step);}
 requestAnimationFrame(step);})();
 </script>
+<!-- ===== Lespakketten v2 (16-12-2026): 3 hoofdpakketten + "Meer pakketten", termijnen per pakket ===== -->
+<style id="wm-pakketten-v2">
+#homeAutoPackages.pv{display:grid!important;grid-template-columns:1fr;gap:14px;overflow:visible!important;padding:0 16px!important}
+@media(min-width:900px){#homeAutoPackages.pv{grid-template-columns:repeat(3,1fr);align-items:stretch}}
+#homeAutoPackages.pv>.pv-card{max-width:none!important;flex:none!important}
+.home-package-nav.pv-hide{display:none!important}
+.pv-badges{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 16px 14px}
+.pv-badges span{font-size:13px;background:#FDEBD8;color:#7A3A06;padding:5px 11px;border-radius:999px}
+.pv-sub{text-align:center;font-size:14px;color:#5b6573;margin:0 16px 8px}
+.pv-card{background:#fff;border:1px solid #eadfce;border-radius:16px;padding:18px;display:flex;flex-direction:column}
+.pv-card.pv-top{border:2px solid #F3801E}
+.pv-pill{align-self:flex-start;background:#F3801E;color:#fff;font-size:12px;padding:3px 10px;border-radius:999px;margin-bottom:6px}
+.pv-name{font-size:19px;font-weight:700;color:#16293B;margin:0;line-height:1.3}
+.pv-vw{font-size:14px;color:#5b6573;margin:4px 0 12px}
+.pv-price{font-size:28px;font-weight:800;color:#16293B}
+.pv-term{font-size:14px;color:#5b6573;margin:2px 0 10px}
+.pv-li{font-size:14px;color:#16293B;margin:3px 0}
+.pv-li b{color:#F3801E;margin-right:6px}
+.pv-btn{display:block;text-align:center;margin-top:14px;padding:12px;border-radius:10px;font-weight:700;text-decoration:none;border:2px solid #F3801E;color:#F3801E}
+.pv-top .pv-btn{background:#F3801E;color:#fff}
+.pv-more{grid-column:1/-1;background:none;border:1px solid #cbbfae;border-radius:10px;padding:12px;font-size:15px;color:#16293B;cursor:pointer}
+.pv-extra{grid-column:1/-1;display:none;gap:14px;grid-template-columns:1fr}
+@media(min-width:900px){.pv-extra{grid-template-columns:repeat(2,1fr)}}
+.pv-extra.open{display:grid}
+.pv-note{grid-column:1/-1;font-size:13px;color:#5b6573;margin:0}
+</style>
+<script id="wm-pakketten-v2-js">
+(function(){
+const N={15:['Opfris','Je hebt al rijervaring of je wilt je rijbewijs opfrissen.','You already have driving experience or want a refresher.'],
+20:['Basis','Je hebt al wat rijervaring en wilt het afmaken.','You have some driving experience and want to finish.'],
+25:['Plus','Je kunt al een beetje rijden en wilt meer zekerheid.','You can drive a little and want more confidence.'],
+30:['Compleet','Je leert snel en begint bijna bij nul.','You learn fast and are almost starting from zero.'],
+40:['Starter','Je begint bij nul en wilt in één keer slagen.','You start from zero and want to pass first time.'],
+45:['Zeker','Je begint bij nul en wilt wat extra ruimte.','You start from zero and want some extra room.'],
+50:['Zorgeloos','Je vindt rijden spannend en wilt alle tijd om zeker te worden.','Driving makes you nervous and you want time to feel sure.']};
+const T={15:2,20:2,25:2,30:3,40:4,45:4,50:4};
+function render(){
+ const t=document.getElementById('homeAutoPackages'); if(!t) return;
+ const en=(typeof lang!=='undefined'&&lang==='en');
+ const P={}; ((typeof CATS!=='undefined'&&CATS.auto&&CATS.auto.packages)||[]).forEach(p=>P[p.lessons]=p.price);
+ const eur=n=>'€'+n.toLocaleString(en?'en-IE':'nl-NL',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
+ const card=(l,top)=>!P[l]?'':`<article class="pv-card${top?' pv-top':''}">${top?`<span class="pv-pill">${en?'Most chosen':'Meest gekozen'}</span>`:''}
+<h2 class="pv-name">${N[l][0]} · ${l} ${en?'lessons':'lessen'}</h2><p class="pv-vw">${en?N[l][2]:N[l][1]}</p>
+<div class="pv-price">${eur(P[l])}</div><div class="pv-term">${en?'or':'of'} ${T[l]}× ${eur(P[l]/T[l])} ${en?'interest-free':'zonder rente'}</div>
+<div class="pv-li"><b>✓</b>${en?'Retake guarantee':'Herexamengarantie'}*</div><div class="pv-li"><b>✓</b>${en?'Picked up at home · exam in your own lesson car':'Thuis opgehaald · examen in je eigen lesauto'}</div>
+<a class="pv-btn" href="#register" data-register data-register-cat="auto" data-register-pkg="${l}">${en?'Book your free trial lesson':'Plan je gratis proefles'} →</a></article>`;
+ t.classList.add('pv');
+ t.innerHTML=card(20)+card(40,true)+card(50)
+ +`<button class="pv-more" type="button" onclick="this.nextElementSibling.classList.toggle('open')">${en?'More packages':'Meer pakketten'} (15 · 25 · 30 · 45 ${en?'lessons':'lessen'}) ▾</button>`
+ +`<div class="pv-extra">${card(15)+card(25)+card(30)+card(45)}</div>`
+ +`<p class="pv-note">* ${en?'Fail? Then we pay for your retake (worth €350), if your instructor said you were ready.':'Zak je? Dan betalen wij je herexamen (t.w.v. €350), als je instructeur zei dat je klaar was.'}<br>${en?'CBR practical exam: €350, booked separately.':'Praktijkexamen CBR: €350, los te boeken.'}</p>`;
+ const nav=document.querySelector('.home-package-nav'); if(nav) nav.classList.add('pv-hide');
+ const slider=document.querySelector('.home-package-slider');
+ const old=document.getElementById('pv-intro'); if(old) old.remove();
+ if(slider){
+  const spoed=/spoed/.test(location.pathname)||/spoed/.test(location.hash);
+  slider.insertAdjacentHTML('beforebegin',`<div id="pv-intro">${spoed?'':`<p class="pv-sub">${en?'Usually ready for the exam in ±3 months':'Meestal binnen ±3 maanden rijklaar'}</p>`}<div class="pv-badges"><span>€ ${en?'Pay in instalments, interest-free':'Betaal in termijnen, zonder rente'}</span></div></div>`);
+ }
+}
+window.renderHomeAutoPackages=render;
+if(document.readyState!=='loading') render(); else document.addEventListener('DOMContentLoaded',render);
+})();
+</script>
 </body>
 </html>
