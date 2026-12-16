@@ -2807,7 +2807,7 @@ const STR = {
       {t:'Volg je lessen', d:'Vaste lesmomenten op tijden die jou passen — wij houden ons aan de planning.'},
       {t:'Naar het examen', d:''}
     ],
-    packagesT:'Lespakketten', packagesSub:'De actieprijs geldt zolang de campagne actief staat.',
+    packagesT:'Lespakketten', packagesSub:'',
     lessonsLabel:'lessen', choosePkg:'Proefles inplannen', saveLabel:'Bespaar', priceLabel:'Prijs (€)',
     lessonsLabelCap:'Lessen', priceLabelCap:'Prijs', tapRowNote:'Tik op een pakket om je aan te melden.',
     pkgLetterTitle:'Pakket', taxiFeatureBook:'Inclusief theorieboek', taxiFeatureSupport:'Begeleiding bij vragen over de theorie',
@@ -2889,7 +2889,7 @@ const STR = {
       {t:'Take your lessons', d:'Fixed lesson times that work for you — we stick to the schedule.'},
       {t:'Toward the exam', d:''}
     ],
-    packagesT:'Lesson packages', packagesSub:'The discount applies while the campaign is active.',
+    packagesT:'Lesson packages', packagesSub:'',
     lessonsLabel:'lessons', choosePkg:'Book a trial lesson', saveLabel:'Save', priceLabel:'Price (€)',
     lessonsLabelCap:'Lessons', priceLabelCap:'Price', tapRowNote:'Tap a package to register.',
     pkgLetterTitle:'Package', taxiFeatureBook:'Theory book included', taxiFeatureSupport:'Support for theory questions',
@@ -3844,7 +3844,7 @@ function renderCategory(key){
       <div class="container">
         <div class="section-head" style="max-width:680px;">
           <h2 style="color:var(--ink);">${S.packagesT}</h2>
-          <p style="color:var(--ink-soft);">${S.packagesSub}</p>
+          ${S.packagesSub?`<p style="color:var(--ink-soft);">${S.packagesSub}</p>`:''}
         </div>
         ${isAuto ? '<div class="hero-trust cat-trust">' + ((document.querySelector('#page-home .hero-trust')||{}).innerHTML || '') + '</div>' : ''}
         
@@ -4501,15 +4501,15 @@ function cards(){
  const card=(l,top)=>!P[l]?'':`<article class="pv-card${top?' pv-top':''}">${top?`<span class="pv-pill">${en?'Most chosen':'Meest gekozen'}</span>`:''}
 <h2 class="pv-name">${N[l][0]} · ${l} ${en?'lessons':'lessen'}</h2><p class="pv-vw">${en?N[l][2]:N[l][1]}</p>
 <div class="pv-price">${eur(P[l])}</div><div class="pv-term">${en?'or':'of'} ${T[l]}× ${eur(P[l]/T[l])} ${en?'interest-free':'zonder rente'}</div>
-<div class="pv-li"><b>✓</b>${en?'Fail? Then we pay for your retake':'Zak je? Dan betalen wij je herexamen'}*</div>
-<div class="pv-li"><b>✓</b>${en?'You only pay for lessons':'Je betaalt alleen voor lessen'}</div>
+<div class="pv-li"><b>✓</b>${en?'You only pay for your lessons':'Je betaalt alleen voor je lessen'}</div>
+<div class="pv-li"><b>✓</b>${en?'Fail? Your retake is free':'Zak je? Je herexamen is gratis'}*</div>
 <div class="pv-li"><b>✓</b>${en?'Picked up at home · exam in your own lesson car':'Thuis opgehaald · examen in je eigen lesauto'}</div>
 <a class="pv-btn" href="#register" data-register data-register-cat="auto" data-register-pkg="${l}">${en?'Book your free trial lesson':'Plan je gratis proefles'} →</a></article>`;
  return ORDER.map(l=>card(l,l===40)).join('');
 }
 function note(id,noExam){
  const en=isEn();
- return `<p class="pv-note" id="${id}">* ${en?'Worth €350, if your instructor said you were ready for the exam.':'T.w.v. €350, als je instructeur zei dat je klaar was voor het examen.'}${noExam?'':`<br>${en?'CBR practical exam: €350, booked separately.':'Praktijkexamen CBR: €350, los te boeken.'}`}</p>`;
+ return `<p class="pv-note" id="${id}">* ${en?'Free retake (worth €350) if your instructor said you were ready.':'Gratis herexamen (t.w.v. €350) als je instructeur zei dat je klaar was.'}${noExam?'':`<br>${en?'Your first CBR practical exam (€350) is booked separately.':'Je eerste praktijkexamen CBR (€350) boek je los.'}`}</p>`;
 }
 function bindScroll(t,prev,next){
  const step=()=>{const c=t.querySelector('.pv-card'); return (c?c.getBoundingClientRect().width:280)+14;};
