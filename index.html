@@ -4502,14 +4502,14 @@ function cards(){
 <h2 class="pv-name">${N[l][0]} · ${l} ${en?'lessons':'lessen'}</h2><p class="pv-vw">${en?N[l][2]:N[l][1]}</p>
 <div class="pv-price">${eur(P[l])}</div><div class="pv-term">${en?'or':'of'} ${T[l]}× ${eur(P[l]/T[l])} ${en?'interest-free':'zonder rente'}</div>
 <div class="pv-li"><b>✓</b>${en?'You only pay for your lessons':'Je betaalt alleen voor je lessen'}</div>
-<div class="pv-li"><b>✓</b>${en?'Fail? Your retake is free':'Zak je? Je herexamen is gratis'}*</div>
+<div class="pv-li"><b>✓</b>${en?'Not passed yet? Free retake':'Nog niet geslaagd? Herexamen gratis'}*</div>
 <div class="pv-li"><b>✓</b>${en?'Picked up at home · exam in your own lesson car':'Thuis opgehaald · examen in je eigen lesauto'}</div>
 <a class="pv-btn" href="#register" data-register data-register-cat="auto" data-register-pkg="${l}">${en?'Book your free trial lesson':'Plan je gratis proefles'} →</a></article>`;
  return ORDER.map(l=>card(l,l===40)).join('');
 }
-function note(id,noExam){
+function note(id){
  const en=isEn();
- return `<p class="pv-note" id="${id}">* ${en?'Free retake (worth €350) if your instructor said you were ready.':'Gratis herexamen (t.w.v. €350) als je instructeur zei dat je klaar was.'}${noExam?'':`<br>${en?'Your first CBR practical exam (€350) is booked separately.':'Je eerste praktijkexamen CBR (€350) boek je los.'}`}</p>`;
+ return `<p class="pv-note" id="${id}">* ${en?'You only pay for the CBR practical exam (€350) once we book your exam.':'Het CBR-praktijkexamen (€350) betaal je pas als we je examen reserveren.'}<br>${en?'Not passed yet? Then we pay for your retake, you only pay for your lessons.':'Nog niet geslaagd? Dan betalen wij de kosten van je herexamen, jij betaalt alleen je lessen.'}</p>`;
 }
 function bindScroll(t,prev,next){
  const step=()=>{const c=t.querySelector('.pv-card'); return (c?c.getBoundingClientRect().width:280)+14;};
@@ -4537,7 +4537,7 @@ function fixCat(){
   if(!t.querySelector('.auto-package-card')&&!t.querySelector('.pv-card')) return;
   t.classList.add('pv-cat'); t.innerHTML=cards(); t.scrollLeft=0;
   const o=t.parentNode.querySelector('.pv-note-cat'); if(o) o.remove();
-  t.insertAdjacentHTML('afterend',note('',true).replace('class="pv-note"','class="pv-note pv-note-cat"').replace(' id=""',''));
+  t.insertAdjacentHTML('afterend',note('').replace('class="pv-note"','class="pv-note pv-note-cat"').replace(' id=""',''));
  });
 }
 window.renderHomeAutoPackages=render;
