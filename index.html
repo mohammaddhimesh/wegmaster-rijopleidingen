@@ -2318,7 +2318,7 @@ var WM_PAKKET_NAMEN = {
     <div class="container hero__inner">
       <h1 class="hero-national" data-nl="Auto lespakketten" data-en="Car lesson packages">Auto lespakketten</h1>
       <div class="hero-trust">
-        <span class="hero-trust__item hero-trust__item--hl">
+        <span class="hero-trust__item">
           <svg class="wm-chk" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" fill="#1E9E55"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <span data-nl="Hoog slagingspercentage" data-en="High pass rate">Hoog slagingspercentage</span>
         </span>
@@ -2338,7 +2338,7 @@ var WM_PAKKET_NAMEN = {
           <svg class="wm-chk" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" fill="#1E9E55"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <span data-nl="7 dagen per week" data-en="7 days a week">7 dagen per week</span>
         </span>
-        <span class="hero-trust__item hero-trust__item--hl">
+        <span class="hero-trust__item">
           <svg class="wm-chk" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" fill="#1E9E55"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <span data-nl="Géén inschrijfkosten" data-en="No registration fee">Géén inschrijfkosten</span>
         </span>
@@ -4459,7 +4459,7 @@ requestAnimationFrame(step);})();
 <!-- ===== Lespakketten v2 (16-12-2026): 3 hoofdpakketten + "Meer pakketten", termijnen per pakket ===== -->
 <style id="wm-pakketten-v2">
 #homeAutoPackages.pv{gap:14px;padding:4px 16px 8px!important;scroll-padding-inline:16px;align-items:stretch}
-#homeAutoPackages.pv>.pv-card{flex:0 0 82%!important;max-width:320px!important;scroll-snap-align:center}
+#homeAutoPackages.pv>.pv-card{flex:0 0 82%!important;max-width:320px!important;scroll-snap-align:start}
 @media(min-width:900px){#homeAutoPackages.pv>.pv-card{flex:0 0 31%!important;max-width:360px!important}}
 .pv-badges{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 16px 14px}
 .pv-badges span{font-size:13px;background:#FDEBD8;color:#7A3A06;padding:5px 11px;border-radius:999px}
@@ -4499,7 +4499,7 @@ function render(){
 <div class="pv-li"><b>✓</b>${en?'Retake guarantee':'Herexamengarantie'}*</div><div class="pv-li"><b>✓</b>${en?'Picked up at home · exam in your own lesson car':'Thuis opgehaald · examen in je eigen lesauto'}</div>
 <a class="pv-btn" href="#register" data-register data-register-cat="auto" data-register-pkg="${l}">${en?'Book your free trial lesson':'Plan je gratis proefles'} →</a></article>`;
  t.classList.add('pv');
- t.innerHTML=[15,20,25,30,40,45,50].map(l=>card(l,l===40)).join('');
+ t.innerHTML=[40,50,45,30,25,20,15].map(l=>card(l,l===40)).join('');
  const slider=document.querySelector('.home-package-slider');
  ['pv-intro','pv-note'].forEach(id=>{const o=document.getElementById(id); if(o) o.remove();});
  if(slider){
@@ -4513,7 +4513,7 @@ function render(){
  if(prev) prev.onclick=()=>t.scrollBy({left:-step(),behavior:'smooth'});
  if(next) next.onclick=()=>t.scrollBy({left:step(),behavior:'smooth'});
  t.onscroll=upd;
- requestAnimationFrame(()=>{ const s=t.querySelector('.pv-top'); if(s) t.scrollLeft=s.offsetLeft-(t.clientWidth-s.offsetWidth)/2; upd(); });
+ t.scrollLeft=0; requestAnimationFrame(upd);
 }
 window.renderHomeAutoPackages=render;
 if(document.readyState!=='loading') render(); else document.addEventListener('DOMContentLoaded',render);
