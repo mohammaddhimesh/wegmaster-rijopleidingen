@@ -4509,7 +4509,7 @@ function cards(){
 }
 function note(id){
  const en=isEn();
- return `<p class="pv-note" id="${id}">* ${en?'You only pay for the CBR practical exam (€350) once we book your exam.':'Het CBR-praktijkexamen (€350) betaal je pas als we je examen reserveren.'}<br>${en?'Not passed yet? Then we pay for your retake, you only pay for your lessons.':'Nog niet geslaagd? Dan betalen wij de kosten van je herexamen, jij betaalt alleen je lessen.'}</p>`;
+ return `<p class="pv-note" id="${id}">* ${en?'You only pay for the CBR practical exam (€350) once we book your exam.':'Het CBR-praktijkexamen (€350) betaal je pas als we je examen reserveren.'}<br>* ${en?'Not passed yet? Then we pay for your retake, you only pay for your lessons.':'Nog niet geslaagd? Dan betalen wij de kosten van je herexamen, jij betaalt alleen je lessen.'}</p>`;
 }
 function bindScroll(t,prev,next){
  const step=()=>{const c=t.querySelector('.pv-card'); return (c?c.getBoundingClientRect().width:280)+14;};
