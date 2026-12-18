@@ -3858,12 +3858,28 @@ function renderCategory(key){
    before they reach our hashchange listener, which silently
    breaks navigation. Handling the click ourselves avoids that.)
    ========================================================= */
+// Direct (niet 'smooth') naar boven bij het wisselen van pagina. Met
+// html{scroll-behavior:smooth} bleef de bezoeker na een klik op
+// "Plan je gratis proefles" onder de korte #register-pagina hangen:
+// eerst de footer, daarna een wit scherm (vooral in de Google-app).
+function wmJumpTop(){
+  var rootEl = document.documentElement;
+  rootEl.style.scrollBehavior = 'auto';
+  try{ window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); }
+  catch(e){ window.scrollTo(0, 0); }
+  rootEl.scrollTop = 0;
+  if(document.body) document.body.scrollTop = 0;
+  requestAnimationFrame(function(){ rootEl.style.scrollBehavior = ''; });
+}
+
 function showPageRoute(route){
   const homePage = document.getElementById('page-home');
   const catPage = document.getElementById('page-category');
   const regPage = document.getElementById('page-register');
 
   let scrollTarget = null;
+  // Eerst direct naar boven, vóórdat de (vaak kortere) nieuwe pagina verschijnt.
+  wmJumpTop();
   const vrPage = document.getElementById('page-verkeersregelaar');
   const faqPage = document.getElementById('page-faq');
   if(vrPage) vrPage.hidden = true;
@@ -3911,13 +3927,7 @@ function showPageRoute(route){
       if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
     }, 80);
   } else {
-    // Direct (niet 'smooth') naar boven: anders blijft de bezoeker na het wisselen
-    // naar een korte pagina (bv. #register) onder de inhoud hangen = wit scherm
-    // (vooral in de Google-app / in-app browsers op mobiel).
-    var rootEl = document.documentElement;
-    rootEl.style.scrollBehavior = 'auto';
-    window.scrollTo(0, 0);
-    rootEl.style.scrollBehavior = '';
+    wmJumpTop();
   }
   return route;
 }
