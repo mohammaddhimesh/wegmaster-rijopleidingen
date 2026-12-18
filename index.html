@@ -3911,7 +3911,13 @@ function showPageRoute(route){
       if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
     }, 80);
   } else {
-    window.scrollTo(0,0);
+    // Direct (niet 'smooth') naar boven: anders blijft de bezoeker na het wisselen
+    // naar een korte pagina (bv. #register) onder de inhoud hangen = wit scherm
+    // (vooral in de Google-app / in-app browsers op mobiel).
+    var rootEl = document.documentElement;
+    rootEl.style.scrollBehavior = 'auto';
+    window.scrollTo(0, 0);
+    rootEl.style.scrollBehavior = '';
   }
   return route;
 }
