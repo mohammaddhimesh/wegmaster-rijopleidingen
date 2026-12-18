@@ -493,7 +493,7 @@ DIENSTEN = [
      "title": "Opleiding Verkeersregelaar in 1 dag | €700 | WegMaster",
      "kort": "Verkeersregelaar",
      "meta": "Word in één dag beroepsverkeersregelaar. Theorie, praktijk en beide examens op dezelfde dag, "
-             "€700 all-in. WegMaster is SVNL-opleidingsinstituut. Meld je aan via WhatsApp."},
+             "€700 all-in. WegMaster is SVNL-opleidingsinstituut. Meld je aan via het formulier of WhatsApp."},
     # Eigen pagina voor de taxi-opleiding (opent direct op #taxi).
     {"bestand": "taxi-opleiding", "start": "taxi",
      "title": "Taxi opleiding & taxi-examen | Chauffeurskaart | WegMaster",

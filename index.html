@@ -83,7 +83,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   // Voor 'call' (tel:-links) wachten we tot de conversie is verstuurd
   // VOORDAT we de telefoon-app openen — anders gaat de meting verloren op mobiel.
   function wmTrackConversion(type, url, userData, transactionId, formType){
-    try{ if(window.wmMeta){ if(type === 'lead') window.wmMeta('Lead'); else if(type === 'call') window.wmMeta('Contact'); } }catch(e){}
+    // Verkeersregelaar-pagina = eigen events (wm_call_vr), los van rijles; geen Meta.
+    var wmVr = false;
+    try{ wmVr = formType === 'verkeersregelaar' || /verkeersregelaar/i.test(location.pathname + location.hash); }catch(e){}
+    try{ if(window.wmMeta && !wmVr){ if(type === 'lead') window.wmMeta('Lead'); else if(type === 'call') window.wmMeta('Contact'); } }catch(e){}
     var navigated = false;
     var go = function(){
       if(navigated) return;
@@ -103,7 +106,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         // Persoonsgegevens niet laten hangen voor volgende events
         try{ window.dataLayer.push({ email: undefined, phone: undefined, transaction_id: undefined }); }catch(e){}
       } else if(type === 'call'){
-        wmPush({ event:'wm_call' }, go);
+        wmPush(wmVr ? { event:'wm_call_vr' } : { event:'wm_call' }, go);
       }
     }catch(e){ if(type === 'call'){ go(); } }
 
@@ -147,21 +150,24 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   // tot de meting is verstuurd VOORDAT de pagina naar de WhatsApp-app springt,
   // anders gaat de conversie verloren (zelfde aanpak als de Bellen-knop).
   function wmOpenWhatsApp(url){
-    try{ if(window.wmMeta) window.wmMeta('Contact'); }catch(e){}
+    // Verkeersregelaar (link-tekst of pagina) = eigen event 'wm_whatsapp_vr', los van rijles; geen Meta Contact.
+    var wmVr = false;
+    try{ wmVr = /verkeersregelaar/i.test(String(url||'')) || /verkeersregelaar/i.test(location.pathname + location.hash); }catch(e){}
+    try{ if(window.wmMeta && !wmVr) window.wmMeta('Contact'); }catch(e){}
     url = wmWaUrlWithSource(url);
     var ua = navigator.userAgent || '';
     var isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
 
     if(!isMobile){
       // Desktop: opent in nieuw tabblad, de pagina blijft leven dus de ping voltooit.
-      wmPush({ event:'wm_whatsapp' });
+      wmPush(wmVr ? { event:'wm_whatsapp_vr' } : { event:'wm_whatsapp' });
       window.open(url, '_blank', 'noopener');
       return;
     }
     // Mobiel: wacht tot GTM klaar is, open daarna WhatsApp.
     var opened = false;
     var go = function(){ if(opened) return; opened = true; window.location.href = url; };
-    wmPush({ event:'wm_whatsapp' }, go);
+    wmPush(wmVr ? { event:'wm_whatsapp_vr' } : { event:'wm_whatsapp' }, go);
     setTimeout(go, 800); // vangnet: open WhatsApp sowieso, ook als de callback uitblijft
   }
 </script>
@@ -2087,6 +2093,27 @@ html.is-admin.kb-open .admin-toggle{display:none!important;}
 #gevoel .gv-3{margin-bottom:12px;}
 #gevoel .gv-4{font-size:17px;font-weight:800;color:#F3801E;line-height:1.4;margin:0;}
 </style>
+<style id="vrf-css">
+.vrf{display:grid;gap:8px;background:#fff;border-radius:14px;padding:14px;color:#17354d;}
+.vrf-title{font-weight:800;font-size:16px;margin:0 0 2px;}
+.vrf-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.vrf input{width:100%;box-sizing:border-box;border:1px solid #cfd9e3;border-radius:10px;padding:11px 12px;font:inherit;font-size:16px;color:#17354d;background:#fff;}
+.vrf input:focus{outline:2px solid #f3801e;outline-offset:0;border-color:transparent;}
+.vrf-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;}.vrf-btns>*{min-width:0;}
+.vrf button{border:0;border-radius:10px;background:#f3801e;color:#fff;font:inherit;font-weight:800;font-size:16px;padding:13px 14px;cursor:pointer;}
+.vrf button:hover{filter:brightness(.95);}
+.vrf button:disabled{opacity:.75;cursor:default;}
+.vrf .vr-btn-wa{justify-content:center;border-radius:10px;padding:13px 14px;font-weight:800;font-size:15px;text-decoration:none;}
+.vrf-note{font-size:12.5px;color:#5b7083;margin:0;text-align:center;}
+.vrf-call{display:block;text-align:center;font-size:13.5px;font-weight:700;color:#f3801e;text-decoration:none;}
+.vrf-result{margin:2px 0 0;font-size:14px;font-weight:700;line-height:1.4;text-align:center;}
+.vrf-result--ok{color:#245b36;}.vrf-result--err{color:#b3261e;}
+.vr-cta__btns{display:flex;gap:10px;flex-wrap:wrap;}
+.vr-btn-form{background:#f3801e!important;color:#fff!important;font-weight:800;}
+.vrf button{white-space:nowrap;}
+@media (max-width:420px){.vrf-row{grid-template-columns:1fr;}.vrf button{font-size:15px;padding:13px 10px;}.vrf .vr-btn-wa{padding:13px 12px;font-size:14.5px;}}
+@media (max-width:760px){.vr-cta__btns .btn{flex:1 1 auto;justify-content:center;}}
+</style>
 </head>
 <body>
 <div class="wm-topbar" role="note"><div class="wm-tb-track"><div class="wm-tb-set"><span data-nl="🚀 Direct starten" data-en="🚀 Start right away">🚀 Direct starten</span><span>⭐ 5.0 Google</span><span data-nl="✅ 95% geslaagd CBR" data-en="✅ 95% CBR pass rate">✅ 95% geslaagd CBR</span><span data-nl="💳 Betaal in termijnen (zonder rente)" data-en="💳 Pay in instalments (interest-free)">💳 Betaal in termijnen (zonder rente)</span></div><div class="wm-tb-set" aria-hidden="true"><span data-nl="🚀 Direct starten" data-en="🚀 Start right away">🚀 Direct starten</span><span>⭐ 5.0 Google</span><span data-nl="✅ 95% geslaagd CBR" data-en="✅ 95% CBR pass rate">✅ 95% geslaagd CBR</span><span data-nl="💳 Betaal in termijnen (zonder rente)" data-en="💳 Pay in instalments (interest-free)">💳 Betaal in termijnen (zonder rente)</span></div></div></div>
@@ -2507,10 +2534,23 @@ var WM_PAKKET_NAMEN = {
         <li><svg viewBox="0 0 24 24" fill="none"><path d="m5 12.5 4.2 4.2L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-nl="Praktijkexamen via SVNL, met de politie als co-examinator" data-en="Practical exam via SVNL, with the police as co-examiner">Praktijkexamen via SVNL, met de politie als co-examinator</span></li>
         <li><svg viewBox="0 0 24 24" fill="none"><path d="m5 12.5 4.2 4.2L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-nl="Hulp bij het aanvragen van je aanstelling" data-en="Help applying for your appointment">Hulp bij het aanvragen van je aanstelling</span></li>
       </ul>
-      <div class="vr-actions">
-        <a href="https://wa.me/31612452088?text=Hoi%20WegMaster%21%20Ik%20heb%20interesse%20in%20de%20opleiding%20verkeersregelaar%20%28%E2%82%AC700%29." class="btn vr-btn-wa" data-wa target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5a9.5 9.5 0 0 0-8.1 14.4L2.5 21.5l4.7-1.4A9.5 9.5 0 1 0 12 2.5Zm0 17.3a7.8 7.8 0 0 1-4-1.1l-.3-.2-2.6.8.8-2.5-.2-.3a7.8 7.8 0 1 1 6.3 3.3Zm4.3-5.8c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1-.2.2-.6.8-.8 1-.1.1-.3.2-.5.1-1.5-.6-2.5-1.4-3.3-2.8-.1-.2-.1-.4.1-.5.2-.2.4-.5.6-.7.2-.2.2-.4.1-.6-.1-.2-.6-1.4-.8-1.9-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.5.1-.7.4-.3.3-1 1-1 2.3 0 1.4 1 2.7 1.1 2.9.1.2 1.8 2.9 4.5 4 2.6 1 2.6.7 3.1.6.5 0 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2-.1-.1-.3-.2-.5-.3Z"/></svg><span data-nl="Aanmelden via WhatsApp" data-en="Sign up via WhatsApp">Aanmelden via WhatsApp</span></a>
-        <a href="tel:+31612452088" class="btn vr-btn-call" onclick="return wmTrackConversion('call', this.href)" data-nl="Bel 06 12 45 20 88" data-en="Call 06 12 45 20 88">Bel 06 12 45 20 88</a>
-      </div>
+      <form class="vrf" id="vr-aanmelden" novalidate>
+        <div class="vrf-title" data-nl="Meld je aan voor de cursusdag" data-en="Sign up for the course day">Meld je aan voor de cursusdag</div>
+        <div class="vrf-row">
+          <input name="vr_voornaam" type="text" autocomplete="given-name" required placeholder="Voornaam" data-ph-nl="Voornaam" data-ph-en="First name">
+          <input name="vr_achternaam" type="text" autocomplete="family-name" required placeholder="Achternaam" data-ph-nl="Achternaam" data-ph-en="Last name">
+        </div>
+        <div class="vrf-row">
+          <input name="vr_tel" type="tel" autocomplete="tel" inputmode="tel" required placeholder="Telefoon" data-ph-nl="Telefoon" data-ph-en="Phone">
+          <input name="vr_email" type="email" autocomplete="email" required placeholder="E-mail" data-ph-nl="E-mail" data-ph-en="E-mail">
+        </div>
+        <div class="vrf-btns">
+          <button type="submit" data-nl="Aanmelden" data-en="Sign up">Aanmelden</button>
+          <a href="https://wa.me/31612452088?text=Hoi%20WegMaster%21%20Ik%20heb%20interesse%20in%20de%20opleiding%20verkeersregelaar%20%28%E2%82%AC700%29." class="btn vr-btn-wa" data-wa target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5a9.5 9.5 0 0 0-8.1 14.4L2.5 21.5l4.7-1.4A9.5 9.5 0 1 0 12 2.5Zm0 17.3a7.8 7.8 0 0 1-4-1.1l-.3-.2-2.6.8.8-2.5-.2-.3a7.8 7.8 0 1 1 6.3 3.3Zm4.3-5.8c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1-.2.2-.6.8-.8 1-.1.1-.3.2-.5.1-1.5-.6-2.5-1.4-3.3-2.8-.1-.2-.1-.4.1-.5.2-.2.4-.5.6-.7.2-.2.2-.4.1-.6-.1-.2-.6-1.4-.8-1.9-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.5.1-.7.4-.3.3-1 1-1 2.3 0 1.4 1 2.7 1.1 2.9.1.2 1.8 2.9 4.5 4 2.6 1 2.6.7 3.1.6.5 0 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2-.1-.1-.3-.2-.5-.3Z"/></svg><span>WhatsApp</span></a>
+        </div>
+        <p class="vrf-note" data-nl="We bellen je en laten je weten wanneer de volgende cursusdag is." data-en="We will call you and let you know when the next course day is.">We bellen je en laten je weten wanneer de volgende cursusdag is.</p>
+        <a href="tel:+31612452088" class="vrf-call" onclick="return wmTrackConversion('call', this.href)" data-nl="Of bel 06 12 45 20 88" data-en="Or call 06 12 45 20 88">Of bel 06 12 45 20 88</a>
+      </form>
     </aside>
   </div>
 
@@ -2545,8 +2585,11 @@ var WM_PAKKET_NAMEN = {
   </div>
 
   <div class="vr-cta">
-    <div><h2 data-nl="In één dag verkeersregelaar?" data-en="Traffic controller in one day?">In één dag verkeersregelaar?</h2><p data-nl="Stuur ons een WhatsApp-bericht met je naam en woonplaats. We laten je weten wanneer de volgende cursusdag is." data-en="Send us a WhatsApp message with your name and town. We will let you know when the next course day is.">Stuur ons een WhatsApp-bericht met je naam en woonplaats. We laten je weten wanneer de volgende cursusdag is.</p></div>
-    <a href="https://wa.me/31612452088?text=Hoi%20WegMaster%21%20Ik%20heb%20interesse%20in%20de%20opleiding%20verkeersregelaar%20%28%E2%82%AC700%29." class="btn vr-btn-wa" data-wa target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5a9.5 9.5 0 0 0-8.1 14.4L2.5 21.5l4.7-1.4A9.5 9.5 0 1 0 12 2.5Zm0 17.3a7.8 7.8 0 0 1-4-1.1l-.3-.2-2.6.8.8-2.5-.2-.3a7.8 7.8 0 1 1 6.3 3.3Zm4.3-5.8c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1-.2.2-.6.8-.8 1-.1.1-.3.2-.5.1-1.5-.6-2.5-1.4-3.3-2.8-.1-.2-.1-.4.1-.5.2-.2.4-.5.6-.7.2-.2.2-.4.1-.6-.1-.2-.6-1.4-.8-1.9-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.5.1-.7.4-.3.3-1 1-1 2.3 0 1.4 1 2.7 1.1 2.9.1.2 1.8 2.9 4.5 4 2.6 1 2.6.7 3.1.6.5 0 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2-.1-.1-.3-.2-.5-.3Z"/></svg><span data-nl="Aanmelden – €700" data-en="Sign up – €700">Aanmelden – €700</span></a>
+    <div><h2 data-nl="In één dag verkeersregelaar?" data-en="Traffic controller in one day?">In één dag verkeersregelaar?</h2><p data-nl="Meld je aan met het formulier of stuur ons een WhatsApp-bericht. We laten je weten wanneer de volgende cursusdag is." data-en="Sign up with the form or send us a WhatsApp message. We will let you know when the next course day is.">Meld je aan met het formulier of stuur ons een WhatsApp-bericht. We laten je weten wanneer de volgende cursusdag is.</p></div>
+    <div class="vr-cta__btns">
+      <a href="#vr-aanmelden" class="btn vr-btn-form" data-vr-form data-nl="Aanmelden – €700" data-en="Sign up – €700">Aanmelden – €700</a>
+      <a href="https://wa.me/31612452088?text=Hoi%20WegMaster%21%20Ik%20heb%20interesse%20in%20de%20opleiding%20verkeersregelaar%20%28%E2%82%AC700%29." class="btn vr-btn-wa" data-wa target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5a9.5 9.5 0 0 0-8.1 14.4L2.5 21.5l4.7-1.4A9.5 9.5 0 1 0 12 2.5Zm0 17.3a7.8 7.8 0 0 1-4-1.1l-.3-.2-2.6.8.8-2.5-.2-.3a7.8 7.8 0 1 1 6.3 3.3Zm4.3-5.8c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1-.2.2-.6.8-.8 1-.1.1-.3.2-.5.1-1.5-.6-2.5-1.4-3.3-2.8-.1-.2-.1-.4.1-.5.2-.2.4-.5.6-.7.2-.2.2-.4.1-.6-.1-.2-.6-1.4-.8-1.9-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.5.1-.7.4-.3.3-1 1-1 2.3 0 1.4 1 2.7 1.1 2.9.1.2 1.8 2.9 4.5 4 2.6 1 2.6.7 3.1.6.5 0 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2-.1-.1-.3-.2-.5-.3Z"/></svg><span>WhatsApp</span></a>
+    </div>
   </div>
 </div></section></main>
 
@@ -4554,6 +4597,70 @@ if(typeof renderCategory==='function'){
 }
 const go=()=>{render(); fixCat();};
 if(document.readyState!=='loading') go(); else document.addEventListener('DOMContentLoaded',go);
+})();
+</script>
+<script>
+/* Aanmeldformulier verkeersregelaar (los van het rijles-formulier).
+   Alleen mail naar WegMaster (EmailJS, categorie Verkeersregelaar) + GTM-event 'wm_lead_vr'.
+   Los van rijles: geen 'wm_lead', geen Sheet-log, geen Meta Lead, geen bevestigingsmail. */
+(function(){
+  var f=document.getElementById('vr-aanmelden'); if(!f) return;
+  function en(){ return (typeof lang!=='undefined'&&lang==='en'); }
+  function ph(){ var e=en(); f.querySelectorAll('[data-ph-nl]').forEach(function(el){ el.placeholder=el.getAttribute(e?'data-ph-en':'data-ph-nl'); }); }
+  ph(); ['langNlBtn','langEnBtn'].forEach(function(id){ var b=document.getElementById(id); if(b) b.addEventListener('click',function(){ setTimeout(ph,0); }); });
+  document.querySelectorAll('[data-vr-form]').forEach(function(a){ a.addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); f.scrollIntoView({behavior:'smooth',block:'center'}); setTimeout(function(){ try{ f.vr_voornaam.focus({preventScroll:true}); }catch(err){} },500); }); });
+  var btn=f.querySelector('button[type="submit"]');
+  function msg(ok){
+    var box=f.querySelector('.vrf-result');
+    if(!box){ box=document.createElement('p'); box.className='vrf-result'; box.setAttribute('role','status'); f.appendChild(box); }
+    box.className='vrf-result '+(ok?'vrf-result--ok':'vrf-result--err');
+    box.textContent = ok
+      ? (en()?'✅ Thank you! We will contact you about the next course day.':'✅ Bedankt! We nemen contact met je op over de volgende cursusdag.')
+      : (en()?'Sending failed. Please try again or send us a WhatsApp.':'Versturen lukte niet. Probeer het opnieuw of stuur ons een WhatsApp.');
+  }
+  f.addEventListener('submit',function(e){
+    e.preventDefault(); e.stopPropagation();
+    if(f.dataset.state==='sending'||f.dataset.state==='sent') return;
+    var vn=f.vr_voornaam.value.trim(), an=f.vr_achternaam.value.trim(), n=(vn+' '+an).trim(), t=f.vr_tel.value.trim(), em=f.vr_email.value.trim();
+    if(!vn||!an||!t||!em||!f.vr_email.checkValidity()){ (!vn?f.vr_voornaam:!an?f.vr_achternaam:!t?f.vr_tel:f.vr_email).focus(); f.reportValidity&&f.reportValidity(); return; }
+    if(t.replace(/[^0-9]/g,'').length<9){ f.vr_tel.setCustomValidity(en()?'Please enter a valid phone number':'Vul een geldig telefoonnummer in'); f.vr_tel.reportValidity(); f.vr_tel.addEventListener('input',function(){ f.vr_tel.setCustomValidity(''); },{once:true}); return; }
+    if(typeof wmIsBlocked==='function' && wmIsBlocked(em, t)){
+      f.dataset.state='sent'; msg(true);
+      f.querySelectorAll('input').forEach(function(el){ el.disabled=true; });
+      if(btn){ btn.disabled=true; btn.textContent=en()?'Sent ✓':'Verstuurd ✓'; }
+      return;
+    }
+    var id='wm-vr-'+((window.crypto&&typeof crypto.randomUUID==='function')?crypto.randomUUID():Date.now().toString(36)+'-'+Math.random().toString(36).slice(2));
+    var gclid=(window.wmGetGclid?window.wmGetGclid():'');
+    var p={
+      submission_id:id, from_name:n, phone:t,
+      reply_to:em, student_email:em,
+      city:'-', category:'Verkeersregelaar', package:'Opleiding verkeersregelaar (€700)',
+      remarks:'Aanmelding opleiding verkeersregelaar',
+      admin_email:EMAILJS_CONFIG.adminEmail,
+      submitted_at:new Date().toLocaleString('nl-NL'),
+      gclid:gclid,
+      bron:(window.wmBron?window.wmBron():(gclid?'Google advertentie':'Website (geen advertentie)')),
+      klik_datum:(function(){ try{ var x=localStorage.getItem('wm_gclid_ts'); return x?new Date(+x).toLocaleString('nl-NL'):'-'; }catch(err){ return '-'; } })()
+    };
+    if(!wmInitEmailjs()){ msg(false); return; }
+    f.dataset.state='sending';
+    var label=btn?btn.innerHTML:'';
+    if(btn){ btn.disabled=true; btn.textContent=en()?'Sending…':'Versturen…'; }
+    emailjs.send(EMAILJS_CONFIG.serviceId, EMAILJS_CONFIG.adminTemplateId, p).then(function(){
+      f.dataset.state='sent';
+      /* Eigen event, NIET 'wm_lead': telt dus niet als rijles-conversie 'Aanmelding formulier'.
+         Geen Sheet-log (Leerling overzicht / Betaalde leerling) en geen Meta Lead. */
+      try{ window.dataLayer=window.dataLayer||[]; window.dataLayer.push({ event:'wm_lead_vr', transaction_id:id, form_type:'verkeersregelaar', pagina:location.pathname }); window.dataLayer.push({ transaction_id: undefined }); }catch(err){}
+      msg(true);
+      f.querySelectorAll('input').forEach(function(el){ el.disabled=true; });
+      if(btn){ btn.textContent=en()?'Sent ✓':'Verstuurd ✓'; }
+    }).catch(function(){
+      f.dataset.state='idle';
+      if(btn){ btn.disabled=false; btn.innerHTML=label; }
+      msg(false);
+    });
+  }, true);
 })();
 </script>
 </body>
