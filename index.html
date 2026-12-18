@@ -2112,6 +2112,7 @@ html.is-admin.kb-open .admin-toggle{display:none!important;}
 .vr-notice{background:#fff1e3;border-left:4px solid #f3801e;border-radius:12px;padding:14px 16px;margin:18px 0 0;color:#17354d;display:grid;gap:6px;}
 .vr-notice p{margin:0;font-size:15px;line-height:1.4;}
 .vr-notice b{font-weight:800;}
+#dag,#voor-wie,#verschil,#vr-aanmelden{scroll-margin-top:90px;}
 .vr-btn-form{background:#f3801e!important;color:#fff!important;font-weight:800;}
 .vrf button{white-space:nowrap;}
 @media (max-width:420px){.vrf-row{grid-template-columns:1fr;}.vrf button{font-size:15px;padding:13px 10px;}.vrf .vr-btn-wa{padding:13px 12px;font-size:14.5px;}}
@@ -2567,7 +2568,7 @@ var WM_PAKKET_NAMEN = {
     <p data-nl="Een beroepsverkeersregelaar regelt het verkeer bij tijdelijke verkeersmaatregelen, zoals wegwerkzaamheden, bouwplaatsen en bijzondere transporten. Met officiële gebaren geef je aanwijzingen die weggebruikers moeten opvolgen. Daarom is het een beschermd beroep: je mag het pas doen na de opleiding, twee examens en een officiële aanstelling." data-en="A professional traffic controller directs traffic during temporary traffic measures, such as roadworks, construction sites and special transports. Using official hand signals, you give instructions that road users must follow. That is why it is a regulated job: you may only do it after the course, two exams and an official appointment.">Een beroepsverkeersregelaar regelt het verkeer bij tijdelijke verkeersmaatregelen, zoals wegwerkzaamheden, bouwplaatsen en bijzondere transporten. Met officiële gebaren geef je aanwijzingen die weggebruikers moeten opvolgen. Daarom is het een beschermd beroep: je mag het pas doen na de opleiding, twee examens en een officiële aanstelling.</p>
   </div>
 
-  <div class="vr-section">
+  <div class="vr-section" id="dag">
     <h2 data-nl="Zo verloopt je cursusdag" data-en="How your course day works">Zo verloopt je cursusdag</h2>
     <p data-nl="Stap 1 tot en met 4 doe je allemaal op dezelfde dag." data-en="Steps 1 to 4 all take place on the same day.">Stap 1 tot en met 4 doe je allemaal op dezelfde dag.</p>
     <ol class="vr-steps">
@@ -2579,12 +2580,12 @@ var WM_PAKKET_NAMEN = {
     </ol>
   </div>
 
-  <div class="vr-section">
+  <div class="vr-section" id="voor-wie">
     <h2 data-nl="Voor wie is deze opleiding?" data-en="Who is this course for?">Voor wie is deze opleiding?</h2>
     <p data-nl="Voor iedereen vanaf 18 jaar die als verkeersregelaar wil werken: in loondienst, via een uitzendbureau of als zzp’er in de bouw, de infra of bij transportbegeleiding. Het is ook een goede bijbaan naast studie of ander werk." data-en="For anyone aged 18 or over who wants to work as a traffic controller: employed, through an agency or self-employed in construction, infrastructure or transport escort. It also works well as a side job alongside study or other work.">Voor iedereen vanaf 18 jaar die als verkeersregelaar wil werken: in loondienst, via een uitzendbureau of als zzp’er in de bouw, de infra of bij transportbegeleiding. Het is ook een goede bijbaan naast studie of ander werk.</p>
   </div>
 
-  <div class="vr-section">
+  <div class="vr-section" id="verschil">
     <h2 data-nl="Beroeps of evenementen: wat is het verschil?" data-en="Professional or events: what is the difference?">Beroeps of evenementen: wat is het verschil?</h2>
     <div class="vr-compare">
       <div class="is-ours"><h3 data-nl="Beroepsverkeersregelaar (deze opleiding)" data-en="Professional traffic controller (this course)">Beroepsverkeersregelaar (deze opleiding)</h3><p data-nl="Vanaf 18 jaar. Regelt verkeer bij tijdelijke verkeersmaatregelen zoals wegwerkzaamheden. Opleiding met theorie- en praktijkexamen, daarna een aanstellingspas die 5 jaar geldig is." data-en="Aged 18+. Directs traffic during temporary traffic measures such as roadworks. Course with a theory and a practical exam, then an appointment card valid for 5 years.">Vanaf 18 jaar. Regelt verkeer bij tijdelijke verkeersmaatregelen zoals wegwerkzaamheden. Opleiding met theorie- en praktijkexamen, daarna een aanstellingspas die 5 jaar geldig is.</p></div>
@@ -3951,8 +3952,17 @@ function showPageRoute(route){
     regPage.hidden = false;
     renderRegisterPage();
   } else {
-    route = 'home';
-    homePage.hidden = false;
+    // Anker binnen de verkeersregelaar-pagina (bv. #dag, #voor-wie, #vr-aanmelden uit Google Ads sitelinks):
+    // toon die pagina en scroll naar het blok, i.p.v. terugvallen op home.
+    const vrAnchor = route && /^[a-z][a-z0-9-]*$/i.test(route) ? document.getElementById(route) : null;
+    if(vrAnchor && vrPage && vrPage.contains(vrAnchor)){
+      vrPage.hidden = false;
+      scrollTarget = route;
+      route = 'verkeersregelaar';
+    } else {
+      route = 'home';
+      homePage.hidden = false;
+    }
   }
 
   document.querySelectorAll('[data-route]').forEach(el=>{
