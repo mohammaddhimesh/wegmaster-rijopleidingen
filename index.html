@@ -2109,6 +2109,9 @@ html.is-admin.kb-open .admin-toggle{display:none!important;}
 .vrf-result{margin:2px 0 0;font-size:14px;font-weight:700;line-height:1.4;text-align:center;}
 .vrf-result--ok{color:#245b36;}.vrf-result--err{color:#b3261e;}
 .vr-cta__btns{display:flex;gap:10px;flex-wrap:wrap;}
+.vr-notice{background:#fff1e3;border-left:4px solid #f3801e;border-radius:12px;padding:14px 16px;margin:18px 0 0;color:#17354d;display:grid;gap:6px;}
+.vr-notice p{margin:0;font-size:15px;line-height:1.4;}
+.vr-notice b{font-weight:800;}
 .vr-btn-form{background:#f3801e!important;color:#fff!important;font-weight:800;}
 .vrf button{white-space:nowrap;}
 @media (max-width:420px){.vrf-row{grid-template-columns:1fr;}.vrf button{font-size:15px;padding:13px 10px;}.vrf .vr-btn-wa{padding:13px 12px;font-size:14.5px;}}
@@ -2521,6 +2524,11 @@ var WM_PAKKET_NAMEN = {
         <div class="vr-fact"><b>18+</b><span data-nl="min. leeftijd" data-en="min. age">min. leeftijd</span></div>
         <div class="vr-fact"><b><span class="vr-fact__big" data-nl="1 dag" data-en="1 day">1 dag</span></b><span data-nl="incl. examens" data-en="incl. exams">incl. examens</span></div>
         <div class="vr-fact"><b><span class="vr-fact__big" data-nl="5 jaar" data-en="5 years">5 jaar</span></b><span data-nl="geldige pas" data-en="valid card">geldige pas</span></div>
+      </div>
+      <div class="vr-notice">
+        <p><b data-nl="Om op de examenlijst te komen, betaal je direct €300." data-en="To get on the exam list, you pay €300 straight away.">Om op de examenlijst te komen, betaal je direct €300.</b></p>
+        <p><b data-nl="Het theorie-examen is een eenvoudig intern examen, op hetzelfde kruispunt." data-en="The theory exam is a simple internal exam, at the same crossing.">Het theorie-examen is een eenvoudig intern examen, op hetzelfde kruispunt.</b></p>
+        <p><b data-nl="Het praktijkexamen doe je op het kruispunt, met een examinator van de politie erbij." data-en="You take the practical exam at the crossing, with a police examiner present.">Het praktijkexamen doe je op het kruispunt, met een examinator van de politie erbij.</b></p>
       </div>
     </div>
     <aside class="vr-price" aria-label="Prijs">
@@ -4609,6 +4617,22 @@ if(document.readyState!=='loading') go(); else document.addEventListener('DOMCon
   function ph(){ var e=en(); f.querySelectorAll('[data-ph-nl]').forEach(function(el){ el.placeholder=el.getAttribute(e?'data-ph-en':'data-ph-nl'); }); }
   ph(); ['langNlBtn','langEnBtn'].forEach(function(id){ var b=document.getElementById(id); if(b) b.addEventListener('click',function(){ setTimeout(ph,0); }); });
   document.querySelectorAll('[data-vr-form]').forEach(function(a){ a.addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); f.scrollIntoView({behavior:'smooth',block:'center'}); setTimeout(function(){ try{ f.vr_voornaam.focus({preventScroll:true}); }catch(err){} },500); }); });
+  /* Sticky balk onderaan: op de verkeersregelaar-pagina geen proefles, maar aanmelden voor deze cursus. */
+  var bar=document.querySelector('.mobile-action-bar a.cta');
+  if(bar){
+    var orig={href:bar.getAttribute('href'), nl:bar.getAttribute('data-nl'), en:bar.getAttribute('data-en')};
+    var isVr=function(){ return /verkeersregelaar/i.test(location.pathname+location.hash); };
+    var setBar=function(){
+      var vr=isVr(), nl=vr?'Aanmelden verkeersregelaar &rarr;':orig.nl, enT=vr?'Sign up: traffic controller &rarr;':orig.en;
+      bar.setAttribute('href', vr?'#vr-aanmelden':orig.href);
+      bar.setAttribute('data-nl', nl); bar.setAttribute('data-en', enT);
+      bar.innerHTML = en()?enT:nl;
+      if(vr) bar.removeAttribute('data-register'); else bar.setAttribute('data-register','');
+    };
+    setBar(); window.addEventListener('hashchange', setBar);
+    ['langNlBtn','langEnBtn'].forEach(function(id){ var b=document.getElementById(id); if(b) b.addEventListener('click',function(){ setTimeout(setBar,0); }); });
+    bar.addEventListener('click',function(e){ if(!isVr()) return; e.preventDefault(); e.stopPropagation(); f.scrollIntoView({behavior:'smooth',block:'center'}); setTimeout(function(){ try{ f.vr_voornaam.focus({preventScroll:true}); }catch(err){} },500); }, true);
+  }
   var btn=f.querySelector('button[type="submit"]');
   function msg(ok){
     var box=f.querySelector('.vrf-result');
