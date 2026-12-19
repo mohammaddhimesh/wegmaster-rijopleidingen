@@ -1,10 +1,6 @@
 # Verre steden zonder echte lessen: doorsturen naar home
 # (Gooi: Hilversum, Bussum, Huizen, Blaricum, Laren en Eemnes hebben een eigen pagina; Naarden -> Bussum, rest -> /rijschool-gooi)
-# (Nieuwegein en Houten gaan naar /rijschool-utrecht)
-/rijschool-nieuwegein   /rijschool-utrecht   301!
-/rijschool-nieuwegein.html   /rijschool-utrecht   301!
-/rijschool-houten   /rijschool-utrecht   301!
-/rijschool-houten.html   /rijschool-utrecht   301!
+# (Nieuwegein, Houten, IJsselstein en Maarssen hebben sinds 20-12-2026 een eigen pagina)
 /rijschool-almere-stad        /rijschool-almere   301!
 /rijschool-almere-stad.html   /rijschool-almere   301!
 /rijschool-diemen        /   301!
@@ -15,12 +11,8 @@
 /rijschool-ermelo.html   /   301!
 /rijschool-harderwijk        /   301!
 /rijschool-harderwijk.html   /   301!
-/rijschool-ijsselstein        /   301!
-/rijschool-ijsselstein.html   /   301!
 /rijschool-lelystad        /   301!
 /rijschool-lelystad.html   /   301!
-/rijschool-maarssen        /   301!
-/rijschool-maarssen.html   /   301!
 /rijschool-naarden   /rijschool-bussum   301!
 /rijschool-naarden.html   /rijschool-bussum   301!
 /rijschool-nunspeet        /   301!

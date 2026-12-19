@@ -413,17 +413,25 @@ def bouw_stad(bron, s, img_dir):
     for tag in ('property="og:description"', 'name="twitter:description"'):
         h = vervang_regex(h, rf'<meta {tag} content="[^"]*">', f'<meta {tag} content="{e(s["meta"])}">', tag)
 
+    # dynamisch (steden.json "dynamisch": true): ?stad=<dorp-id> zet die plaatsnaam in de kop
+    # (voor Google Ads: elk zoekwoord krijgt een final URL met ?stad=...). Zonder ?stad= blijft alles gelijk.
+    if s.get("dynamisch"):
+        W = lambda x: f"<span class='wm-pl'>{e(x)}</span>"
+        nk_h, nke_h, n_h = W(nk), W(nke), W(n)
+    else:
+        nk_h, nke_h, n_h = e(nk), e(nke), e(n)
+
     # zichtbare teksten
     h = vervang_een(h, ANCHOR_OFFER,
-                    f'data-nl="Rijles in {e(nk)}, morgen al rijden" data-en="Lessons in {e(nke)}, drive tomorrow">'
-                    f'Rijles in {e(nk)}, morgen al rijden</h3>', "kop aanmeldkaart", aantal=2)
+                    f'data-nl="Rijles in {nk_h}, morgen al rijden" data-en="Lessons in {nke_h}, drive tomorrow">'
+                    f'Rijles in {nk_h}, morgen al rijden</h3>', "kop aanmeldkaart", aantal=2)
     h = vervang_een(h, ANCHOR_PAKKETTEN,
                     f'<h2 class="hero-national" data-nl="Auto lespakketten in {e(ni)}" '
                     f'data-en="Car lesson packages in {e(ne)}">Auto lespakketten in {e(ni)}</h2>', "kop pakketten")
     # stadsnaam bovenaan in de hero, als <h1> (de h1 in het stadsblok wordt een h2)
     h = vervang_een(h, ANCHOR_HERO_H2,
-                    f'<h1 class="stp-kicker" data-nl="Rijschool {e(n)}" data-en="Driving school {e(n)}">'
-                    f'Rijschool {e(n)}</h1>\n        ' + ANCHOR_HERO_H2, "stadsnaam in hero")
+                    f'<h1 class="stp-kicker" data-nl="Rijschool {n_h}" data-en="Driving school {n_h}">'
+                    f'Rijschool {n_h}</h1>\n        ' + ANCHOR_HERO_H2, "stadsnaam in hero")
     # volgorde: pakketten > geslaagden (foto's) > reviews > stadsblok > rest
     h = vervang_een(h, ANCHOR_NA_REVIEWS, stadsblok(s) + ANCHOR_NA_REVIEWS, "sectie na reviews")
 
@@ -458,6 +466,9 @@ def bouw_stad(bron, s, img_dir):
 
     # CSS
     h = h.replace("</head>", CSS + "\n</head>", 1)
+    if s.get("dynamisch"):
+        eigen = {d["id"]: {"n": d["naam"], "cbr": "", "regio": slug} for d in s.get("dorpen") or []}
+        h = h.replace("</head>", regio_js(eigen, slug, "Rijschool") + "\n</head>", 1)
 
     # afbeeldingen naar /img/
     h, aantal_img = extraheer_afbeeldingen(h, img_dir)
@@ -606,6 +617,14 @@ REGIO_PAGINAS = [
      "title": "Spoedcursus rijbewijs Gooi & Hilversum | Binnen 30-45 dagen | WegMaster",
      "meta": "Spoedcursus rijbewijs in Hilversum, Bussum, Huizen en het hele Gooi. 3 tot 5 lessen per week, "
              "examen bij CBR Eemnes. 95% geslaagd, 5.0 op Google. Plan je gratis proefles."},
+    {"bestand": "automaat-rijles-utrecht", "soort": "automaat", "regio": "utrecht",
+     "title": "Automaat rijles Utrecht | Rijbewijs in een automaat | WegMaster",
+     "meta": "Automaat rijles in Utrecht, Nieuwegein, Houten, IJsselstein en Maarssen. Wij halen je thuis op. "
+             "Examen bij CBR Utrecht. 95% geslaagd, 5.0 op Google. Plan je gratis proefles."},
+    {"bestand": "spoedcursus-utrecht", "soort": "spoed", "regio": "utrecht",
+     "title": "Spoedcursus rijbewijs Utrecht | Binnen 30-45 dagen | WegMaster",
+     "meta": "Spoedcursus rijbewijs in Utrecht, Nieuwegein, Houten, IJsselstein en Maarssen. 3 tot 5 lessen per week, "
+             "examen bij CBR Utrecht. 95% geslaagd, 5.0 op Google. Plan je gratis proefles."},
 ]
 REGIO_CBR = {"CBR Leusden": "amersfoort", "CBR Eemnes": "gooi", "CBR Utrecht": "utrecht"}
 REGIOS = {

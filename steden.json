@@ -1488,22 +1488,22 @@
     {
       "slug": "utrecht",
       "naam": "Utrecht",
-      "in_naam": "Utrecht, Nieuwegein en Houten",
-      "in_naam_en": "Utrecht, Nieuwegein and Houten",
+      "in_naam": "Utrecht, Nieuwegein, Houten, IJsselstein en Maarssen",
+      "in_naam_en": "Utrecht, Nieuwegein, Houten, IJsselstein and Maarssen",
       "title": "Rijschool Utrecht | Rijles automaat & schakel | WegMaster",
-      "meta": "Rijles in Utrecht, Nieuwegein en Houten. Wij halen je thuis op. Examen bij CBR Utrecht, in je eigen lesauto. Automaat of schakel. 15 lessen €795.",
+      "meta": "Rijles in Utrecht, Overvecht, Leidsche Rijn, Nieuwegein, Houten, IJsselstein en Maarssen. Wij halen je thuis op. Examen bij CBR Utrecht. Automaat of schakel.",
       "geo": [
         52.0907,
         5.1214
       ],
-      "intro_nl": "Wij geven rijles in Utrecht, Nieuwegein en Houten, in een automaat of een schakelauto. Je praktijkexamen rijd je bij CBR Utrecht, in dezelfde lesauto waarin je les hebt gehad. Zo is niets nieuw op de grote dag. Meld je vandaag aan en je rijdt binnen 1 à 2 dagen je eerste les.",
-      "intro_en": "We give driving lessons in Utrecht, Nieuwegein and Houten, in an automatic or a manual car. You drive your practical exam at CBR Utrecht, in the same lesson car you practised in. So nothing is new on the big day. Sign up today and you drive your first lesson within 1 to 2 days.",
+      "intro_nl": "Wij geven rijles in heel Utrecht, ook in Overvecht en Leidsche Rijn, en in Nieuwegein, Houten, IJsselstein en Maarssen. In een automaat of een schakelauto. Je praktijkexamen rijd je bij CBR Utrecht, in dezelfde lesauto waarin je les hebt gehad. Zo is niets nieuw op de grote dag. Meld je vandaag aan en je rijdt binnen 1 à 2 dagen je eerste les.",
+      "intro_en": "We give driving lessons all over Utrecht, including Overvecht and Leidsche Rijn, and in Nieuwegein, Houten, IJsselstein and Maarssen. In an automatic or a manual car. You drive your practical exam at CBR Utrecht, in the same lesson car you practised in. So nothing is new on the big day. Sign up today and you drive your first lesson within 1 to 2 days.",
       "faq": [
         {
           "q_nl": "In welke plaatsen rond Utrecht geven jullie rijles?",
-          "a_nl": "In Utrecht, Nieuwegein en Houten. Wij halen je thuis op.",
+          "a_nl": "In heel Utrecht (ook Overvecht en Leidsche Rijn), Nieuwegein, Houten, IJsselstein en Maarssen. Wij halen je thuis op.",
           "q_en": "Which places around Utrecht do you cover?",
-          "a_en": "Utrecht, Nieuwegein and Houten. We pick you up at home."
+          "a_en": "All of Utrecht (including Overvecht and Leidsche Rijn), Nieuwegein, Houten, IJsselstein and Maarssen. We pick you up at home."
         },
         {
           "q_nl": "Waar doe ik praktijkexamen als ik in Utrecht woon?",
@@ -1524,11 +1524,32 @@
           "a_en": "Most students are ready for their test after about 3 months."
         }
       ],
-      "buren": [],
+      "buren": [
+        [
+          "Nieuwegein",
+          "/rijschool-nieuwegein"
+        ],
+        [
+          "Houten",
+          "/rijschool-houten"
+        ],
+        [
+          "IJsselstein",
+          "/rijschool-ijsselstein"
+        ],
+        [
+          "Maarssen",
+          "/rijschool-maarssen"
+        ]
+      ],
       "footer_plaatsen": [
         "Utrecht",
+        "Overvecht",
+        "Leidsche Rijn",
         "Nieuwegein",
-        "Houten"
+        "Houten",
+        "IJsselstein",
+        "Maarssen"
       ],
       "vervang": [
         [
@@ -1566,16 +1587,437 @@
           "en": "We pick you up at home in Utrecht."
         },
         {
+          "id": "overvecht",
+          "naam": "Overvecht",
+          "nl": "We halen je thuis op in Overvecht.",
+          "en": "We pick you up at home in Overvecht."
+        },
+        {
+          "id": "leidsche-rijn",
+          "naam": "Leidsche Rijn",
+          "nl": "We halen je thuis op in Leidsche Rijn.",
+          "en": "We pick you up at home in Leidsche Rijn."
+        },
+        {
           "id": "nieuwegein",
           "naam": "Nieuwegein",
           "nl": "We halen je thuis op in Nieuwegein.",
-          "en": "We pick you up at home in Nieuwegein."
+          "en": "We pick you up at home in Nieuwegein.",
+          "link": "/rijschool-nieuwegein"
         },
         {
           "id": "houten",
           "naam": "Houten",
           "nl": "We halen je thuis op in Houten.",
+          "en": "We pick you up at home in Houten.",
+          "link": "/rijschool-houten"
+        },
+        {
+          "id": "ijsselstein",
+          "naam": "IJsselstein",
+          "nl": "We halen je thuis op in IJsselstein.",
+          "en": "We pick you up at home in IJsselstein.",
+          "link": "/rijschool-ijsselstein"
+        },
+        {
+          "id": "maarssen",
+          "naam": "Maarssen",
+          "nl": "We halen je thuis op in Maarssen.",
+          "en": "We pick you up at home in Maarssen.",
+          "link": "/rijschool-maarssen"
+        }
+      ],
+      "dynamisch": true
+    },
+    {
+      "slug": "nieuwegein",
+      "naam": "Nieuwegein",
+      "in_naam": "Nieuwegein",
+      "in_naam_en": "Nieuwegein",
+      "title": "Rijschool Nieuwegein | Rijles automaat & schakel | WegMaster",
+      "meta": "Rijles in Nieuwegein. Wij halen je thuis op. Examen bij CBR Utrecht, in je eigen lesauto. Automaat of schakel. 95% geslaagd, 5.0 op Google.",
+      "geo": [
+        52.0291,
+        5.0811
+      ],
+      "intro_nl": "Wij geven rijles in Nieuwegein, in een automaat of een schakelauto. Wij halen je thuis op in Nieuwegein. Je praktijkexamen rijd je bij CBR Utrecht, in dezelfde lesauto waarin je les hebt gehad. Zo is niets nieuw op de grote dag. Meld je vandaag aan en je rijdt binnen 1 à 2 dagen je eerste les.",
+      "intro_en": "We give driving lessons in Nieuwegein, in an automatic or a manual car. We pick you up at home in Nieuwegein. You drive your practical exam at CBR Utrecht, in the same lesson car you practised in. So nothing is new on the big day. Sign up today and you drive your first lesson within 1 to 2 days.",
+      "faq": [
+        {
+          "q_nl": "Halen jullie mij thuis op in Nieuwegein?",
+          "a_nl": "Ja. Wij halen je thuis op in Nieuwegein, of je stapt in bij het station.",
+          "q_en": "Do you pick me up at home in Nieuwegein?",
+          "a_en": "Yes. We pick you up at home in Nieuwegein, or you get in at the station."
+        },
+        {
+          "q_nl": "Waar doe ik praktijkexamen als ik in Nieuwegein woon?",
+          "a_nl": "Bij CBR Utrecht. Je rijdt examen in dezelfde lesauto waarin je les hebt gehad.",
+          "q_en": "Where do I take my practical exam if I live in Nieuwegein?",
+          "a_en": "At CBR Utrecht. You drive your exam in the same lesson car you practised in."
+        },
+        {
+          "q_nl": "Kan ik in Nieuwegein rijles in een automaat krijgen?",
+          "a_nl": "Ja. Je kiest zelf: rijles in een automaat of in een schakelauto.",
+          "q_en": "Can I take automatic driving lessons in Nieuwegein?",
+          "a_en": "Yes. You choose: lessons in an automatic or in a manual car."
+        },
+        {
+          "q_nl": "Hoe lang duurt het voordat ik kan afrijden?",
+          "a_nl": "De meeste leerlingen kunnen na ongeveer 3 maanden afrijden.",
+          "q_en": "How long does it take before I can take my driving test?",
+          "a_en": "Most students are ready for their test after about 3 months."
+        }
+      ],
+      "buren": [
+        [
+          "Utrecht",
+          "/rijschool-utrecht"
+        ],
+        [
+          "Houten",
+          "/rijschool-houten"
+        ],
+        [
+          "IJsselstein",
+          "/rijschool-ijsselstein"
+        ],
+        [
+          "Maarssen",
+          "/rijschool-maarssen"
+        ]
+      ],
+      "footer_plaatsen": [
+        "Nieuwegein",
+        "Utrecht"
+      ],
+      "vervang": [
+        [
+          "in Amersfoort, Soest en omgeving",
+          "in Nieuwegein en omgeving"
+        ],
+        [
+          "in Soest, Amersfoort en omgeving",
+          "in Nieuwegein en omgeving"
+        ],
+        [
+          "in Amersfoort, Soest and nearby",
+          "in Nieuwegein and nearby"
+        ],
+        [
+          "in Soest, Amersfoort and surroundings",
+          "in Nieuwegein and surroundings"
+        ],
+        [
+          "Soest, Amersfoort en omgeving",
+          "Nieuwegein en omgeving"
+        ],
+        [
+          "Soest, Amersfoort and surroundings",
+          "Nieuwegein and surroundings"
+        ]
+      ],
+      "kort_naam": "Nieuwegein",
+      "kort_naam_en": "Nieuwegein",
+      "dorpen": [
+        {
+          "id": "nieuwegein",
+          "naam": "Nieuwegein",
+          "nl": "We halen je thuis op in Nieuwegein.",
+          "en": "We pick you up at home in Nieuwegein."
+        }
+      ]
+    },
+    {
+      "slug": "houten",
+      "naam": "Houten",
+      "in_naam": "Houten",
+      "in_naam_en": "Houten",
+      "title": "Rijschool Houten | Rijles automaat & schakel | WegMaster",
+      "meta": "Rijles in Houten. Wij halen je thuis op. Examen bij CBR Utrecht, in je eigen lesauto. Automaat of schakel. 95% geslaagd, 5.0 op Google.",
+      "geo": [
+        52.0283,
+        5.1686
+      ],
+      "intro_nl": "Wij geven rijles in Houten, in een automaat of een schakelauto. Wij halen je thuis op in Houten. Je praktijkexamen rijd je bij CBR Utrecht, in dezelfde lesauto waarin je les hebt gehad. Zo is niets nieuw op de grote dag. Meld je vandaag aan en je rijdt binnen 1 à 2 dagen je eerste les.",
+      "intro_en": "We give driving lessons in Houten, in an automatic or a manual car. We pick you up at home in Houten. You drive your practical exam at CBR Utrecht, in the same lesson car you practised in. So nothing is new on the big day. Sign up today and you drive your first lesson within 1 to 2 days.",
+      "faq": [
+        {
+          "q_nl": "Halen jullie mij thuis op in Houten?",
+          "a_nl": "Ja. Wij halen je thuis op in Houten, of je stapt in bij het station.",
+          "q_en": "Do you pick me up at home in Houten?",
+          "a_en": "Yes. We pick you up at home in Houten, or you get in at the station."
+        },
+        {
+          "q_nl": "Waar doe ik praktijkexamen als ik in Houten woon?",
+          "a_nl": "Bij CBR Utrecht. Je rijdt examen in dezelfde lesauto waarin je les hebt gehad.",
+          "q_en": "Where do I take my practical exam if I live in Houten?",
+          "a_en": "At CBR Utrecht. You drive your exam in the same lesson car you practised in."
+        },
+        {
+          "q_nl": "Kan ik in Houten rijles in een automaat krijgen?",
+          "a_nl": "Ja. Je kiest zelf: rijles in een automaat of in een schakelauto.",
+          "q_en": "Can I take automatic driving lessons in Houten?",
+          "a_en": "Yes. You choose: lessons in an automatic or in a manual car."
+        },
+        {
+          "q_nl": "Hoe lang duurt het voordat ik kan afrijden?",
+          "a_nl": "De meeste leerlingen kunnen na ongeveer 3 maanden afrijden.",
+          "q_en": "How long does it take before I can take my driving test?",
+          "a_en": "Most students are ready for their test after about 3 months."
+        }
+      ],
+      "buren": [
+        [
+          "Utrecht",
+          "/rijschool-utrecht"
+        ],
+        [
+          "Nieuwegein",
+          "/rijschool-nieuwegein"
+        ],
+        [
+          "IJsselstein",
+          "/rijschool-ijsselstein"
+        ],
+        [
+          "Maarssen",
+          "/rijschool-maarssen"
+        ]
+      ],
+      "footer_plaatsen": [
+        "Houten",
+        "Utrecht"
+      ],
+      "vervang": [
+        [
+          "in Amersfoort, Soest en omgeving",
+          "in Houten en omgeving"
+        ],
+        [
+          "in Soest, Amersfoort en omgeving",
+          "in Houten en omgeving"
+        ],
+        [
+          "in Amersfoort, Soest and nearby",
+          "in Houten and nearby"
+        ],
+        [
+          "in Soest, Amersfoort and surroundings",
+          "in Houten and surroundings"
+        ],
+        [
+          "Soest, Amersfoort en omgeving",
+          "Houten en omgeving"
+        ],
+        [
+          "Soest, Amersfoort and surroundings",
+          "Houten and surroundings"
+        ]
+      ],
+      "kort_naam": "Houten",
+      "kort_naam_en": "Houten",
+      "dorpen": [
+        {
+          "id": "houten",
+          "naam": "Houten",
+          "nl": "We halen je thuis op in Houten.",
           "en": "We pick you up at home in Houten."
+        }
+      ]
+    },
+    {
+      "slug": "ijsselstein",
+      "naam": "IJsselstein",
+      "in_naam": "IJsselstein",
+      "in_naam_en": "IJsselstein",
+      "title": "Rijschool IJsselstein | Rijles automaat & schakel | WegMaster",
+      "meta": "Rijles in IJsselstein. Wij halen je thuis op. Examen bij CBR Utrecht, in je eigen lesauto. Automaat of schakel. 95% geslaagd, 5.0 op Google.",
+      "geo": [
+        52.0198,
+        5.0433
+      ],
+      "intro_nl": "Wij geven rijles in IJsselstein, in een automaat of een schakelauto. Wij halen je thuis op in IJsselstein. Je praktijkexamen rijd je bij CBR Utrecht, in dezelfde lesauto waarin je les hebt gehad. Zo is niets nieuw op de grote dag. Meld je vandaag aan en je rijdt binnen 1 à 2 dagen je eerste les.",
+      "intro_en": "We give driving lessons in IJsselstein, in an automatic or a manual car. We pick you up at home in IJsselstein. You drive your practical exam at CBR Utrecht, in the same lesson car you practised in. So nothing is new on the big day. Sign up today and you drive your first lesson within 1 to 2 days.",
+      "faq": [
+        {
+          "q_nl": "Halen jullie mij thuis op in IJsselstein?",
+          "a_nl": "Ja. Wij halen je thuis op in IJsselstein, of je stapt in bij het station.",
+          "q_en": "Do you pick me up at home in IJsselstein?",
+          "a_en": "Yes. We pick you up at home in IJsselstein, or you get in at the station."
+        },
+        {
+          "q_nl": "Waar doe ik praktijkexamen als ik in IJsselstein woon?",
+          "a_nl": "Bij CBR Utrecht. Je rijdt examen in dezelfde lesauto waarin je les hebt gehad.",
+          "q_en": "Where do I take my practical exam if I live in IJsselstein?",
+          "a_en": "At CBR Utrecht. You drive your exam in the same lesson car you practised in."
+        },
+        {
+          "q_nl": "Kan ik in IJsselstein rijles in een automaat krijgen?",
+          "a_nl": "Ja. Je kiest zelf: rijles in een automaat of in een schakelauto.",
+          "q_en": "Can I take automatic driving lessons in IJsselstein?",
+          "a_en": "Yes. You choose: lessons in an automatic or in a manual car."
+        },
+        {
+          "q_nl": "Hoe lang duurt het voordat ik kan afrijden?",
+          "a_nl": "De meeste leerlingen kunnen na ongeveer 3 maanden afrijden.",
+          "q_en": "How long does it take before I can take my driving test?",
+          "a_en": "Most students are ready for their test after about 3 months."
+        }
+      ],
+      "buren": [
+        [
+          "Utrecht",
+          "/rijschool-utrecht"
+        ],
+        [
+          "Nieuwegein",
+          "/rijschool-nieuwegein"
+        ],
+        [
+          "Houten",
+          "/rijschool-houten"
+        ],
+        [
+          "Maarssen",
+          "/rijschool-maarssen"
+        ]
+      ],
+      "footer_plaatsen": [
+        "IJsselstein",
+        "Utrecht"
+      ],
+      "vervang": [
+        [
+          "in Amersfoort, Soest en omgeving",
+          "in IJsselstein en omgeving"
+        ],
+        [
+          "in Soest, Amersfoort en omgeving",
+          "in IJsselstein en omgeving"
+        ],
+        [
+          "in Amersfoort, Soest and nearby",
+          "in IJsselstein and nearby"
+        ],
+        [
+          "in Soest, Amersfoort and surroundings",
+          "in IJsselstein and surroundings"
+        ],
+        [
+          "Soest, Amersfoort en omgeving",
+          "IJsselstein en omgeving"
+        ],
+        [
+          "Soest, Amersfoort and surroundings",
+          "IJsselstein and surroundings"
+        ]
+      ],
+      "kort_naam": "IJsselstein",
+      "kort_naam_en": "IJsselstein",
+      "dorpen": [
+        {
+          "id": "ijsselstein",
+          "naam": "IJsselstein",
+          "nl": "We halen je thuis op in IJsselstein.",
+          "en": "We pick you up at home in IJsselstein."
+        }
+      ]
+    },
+    {
+      "slug": "maarssen",
+      "naam": "Maarssen",
+      "in_naam": "Maarssen",
+      "in_naam_en": "Maarssen",
+      "title": "Rijschool Maarssen | Rijles automaat & schakel | WegMaster",
+      "meta": "Rijles in Maarssen. Wij halen je thuis op. Examen bij CBR Utrecht, in je eigen lesauto. Automaat of schakel. 95% geslaagd, 5.0 op Google.",
+      "geo": [
+        52.135,
+        5.0414
+      ],
+      "intro_nl": "Wij geven rijles in Maarssen, in een automaat of een schakelauto. Wij halen je thuis op in Maarssen. Je praktijkexamen rijd je bij CBR Utrecht, in dezelfde lesauto waarin je les hebt gehad. Zo is niets nieuw op de grote dag. Meld je vandaag aan en je rijdt binnen 1 à 2 dagen je eerste les.",
+      "intro_en": "We give driving lessons in Maarssen, in an automatic or a manual car. We pick you up at home in Maarssen. You drive your practical exam at CBR Utrecht, in the same lesson car you practised in. So nothing is new on the big day. Sign up today and you drive your first lesson within 1 to 2 days.",
+      "faq": [
+        {
+          "q_nl": "Halen jullie mij thuis op in Maarssen?",
+          "a_nl": "Ja. Wij halen je thuis op in Maarssen, of je stapt in bij het station.",
+          "q_en": "Do you pick me up at home in Maarssen?",
+          "a_en": "Yes. We pick you up at home in Maarssen, or you get in at the station."
+        },
+        {
+          "q_nl": "Waar doe ik praktijkexamen als ik in Maarssen woon?",
+          "a_nl": "Bij CBR Utrecht. Je rijdt examen in dezelfde lesauto waarin je les hebt gehad.",
+          "q_en": "Where do I take my practical exam if I live in Maarssen?",
+          "a_en": "At CBR Utrecht. You drive your exam in the same lesson car you practised in."
+        },
+        {
+          "q_nl": "Kan ik in Maarssen rijles in een automaat krijgen?",
+          "a_nl": "Ja. Je kiest zelf: rijles in een automaat of in een schakelauto.",
+          "q_en": "Can I take automatic driving lessons in Maarssen?",
+          "a_en": "Yes. You choose: lessons in an automatic or in a manual car."
+        },
+        {
+          "q_nl": "Hoe lang duurt het voordat ik kan afrijden?",
+          "a_nl": "De meeste leerlingen kunnen na ongeveer 3 maanden afrijden.",
+          "q_en": "How long does it take before I can take my driving test?",
+          "a_en": "Most students are ready for their test after about 3 months."
+        }
+      ],
+      "buren": [
+        [
+          "Utrecht",
+          "/rijschool-utrecht"
+        ],
+        [
+          "Nieuwegein",
+          "/rijschool-nieuwegein"
+        ],
+        [
+          "Houten",
+          "/rijschool-houten"
+        ],
+        [
+          "IJsselstein",
+          "/rijschool-ijsselstein"
+        ]
+      ],
+      "footer_plaatsen": [
+        "Maarssen",
+        "Utrecht"
+      ],
+      "vervang": [
+        [
+          "in Amersfoort, Soest en omgeving",
+          "in Maarssen en omgeving"
+        ],
+        [
+          "in Soest, Amersfoort en omgeving",
+          "in Maarssen en omgeving"
+        ],
+        [
+          "in Amersfoort, Soest and nearby",
+          "in Maarssen and nearby"
+        ],
+        [
+          "in Soest, Amersfoort and surroundings",
+          "in Maarssen and surroundings"
+        ],
+        [
+          "Soest, Amersfoort en omgeving",
+          "Maarssen en omgeving"
+        ],
+        [
+          "Soest, Amersfoort and surroundings",
+          "Maarssen and surroundings"
+        ]
+      ],
+      "kort_naam": "Maarssen",
+      "kort_naam_en": "Maarssen",
+      "dorpen": [
+        {
+          "id": "maarssen",
+          "naam": "Maarssen",
+          "nl": "We halen je thuis op in Maarssen.",
+          "en": "We pick you up at home in Maarssen."
         }
       ]
     }
