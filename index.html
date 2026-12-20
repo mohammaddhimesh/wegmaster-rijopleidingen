@@ -4735,8 +4735,8 @@ html.kb-open .aanm-toast{display:none}
   var a=pool.shift(); shown++;
   if(!box){ box=document.createElement('div'); box.className='aanm-toast'; box.setAttribute('role','status'); document.body.appendChild(box); }
   var E=en();
-  box.innerHTML='<span class="aanm-ico">🎉</span><div><b></b> '+(E?'from':'uit')+' <b></b> '+(E?'booked a trial lesson!':'heeft een proefles ingepland!')+'<small></small></div><button type="button" aria-label="Sluiten">×</button>';
-  var b=box.querySelectorAll('b'); b[0].textContent=a.n; b[1].textContent=a.p; box.querySelector('small').textContent=wanneer(a.d);
+  box.innerHTML='<span class="aanm-ico">🎉</span><div><b></b> '+(E?'from':'uit')+' <b></b> '+(E?'booked a trial lesson!':'heeft een proefles ingepland!')+'</div><button type="button" aria-label="Sluiten">×</button>';
+  var b=box.querySelectorAll('b'); b[0].textContent=a.n; b[1].textContent=a.p;
   box.querySelector('button').onclick=function(){ box.classList.remove('on'); shown=MAX; };
   requestAnimationFrame(function(){ box.classList.add('on'); });
   setTimeout(function(){ box.classList.remove('on'); setTimeout(show,22000); },6000);
