@@ -4544,7 +4544,7 @@ requestAnimationFrame(step);})();
 .pv-btn{display:block;text-align:center;margin-top:auto;padding:12px;border-radius:10px;font-weight:700;text-decoration:none;border:2px solid #F3801E;color:#F3801E}
 .pv-li:last-of-type{margin-bottom:14px}
 .pv-top .pv-btn{background:#F3801E;color:#fff}
-.pv-extra{margin-top:10px;padding-top:10px;border-top:1px solid #eee3d6}
+.pv-extra{margin-top:6px}
 .pv-extra .pv-li{font-weight:600}
 .pv-note{font-size:13px;color:#5b6573;margin:10px 16px 0}
 .auto-pkg-scroll.pv-cat{gap:14px}
@@ -4571,10 +4571,7 @@ function cards(){
  const card=(l,top)=>!P[l]?'':`<article class="pv-card${top?' pv-top':''}">${top?`<span class="pv-pill">${en?'Most chosen':'Meest gekozen'}</span>`:''}
 <h2 class="pv-name">${N[l][0]} · ${l} ${en?'lessons':'lessen'}</h2><p class="pv-vw">${en?N[l][2]:N[l][1]}</p>
 <div class="pv-price">${eur(P[l])}</div><div class="pv-term">${en?'or':'of'} ${T[l]}× ${eur(P[l]/T[l])} ${en?'interest-free':'zonder rente'}</div>
-<div class="pv-li"><b>✓</b>${en?'You only pay for your lessons':'Je betaalt alleen voor je lessen'}</div>
-<div class="pv-li"><b>✓</b>${en?'Not passed yet? Free retake':'Nog niet geslaagd? Herexamen gratis'}*</div>
-<div class="pv-li"><b>✓</b>${en?'Picked up at home · exam in your own lesson car':'Thuis opgehaald · examen in je eigen lesauto'}</div>
-<div class="pv-extra"><div class="pv-li"><b>✓</b>${en?'Free trial lesson':'Gratis proefles'}</div><div class="pv-li"><b>✓</b>${en?'Free retake':'Gratis herexamen'}</div><div class="pv-li"><b>✓</b>${en?'Start right away':'Direct starten'}</div><div class="pv-li"><b>✓</b>${en?'Your own professional driving instructor':'Vaste professionele rijinstructeur'}</div></div></article>`;
+<div class="pv-extra"><div class="pv-li"><b>✓</b>${en?'Free trial lesson':'Gratis proefles'}</div><div class="pv-li"><b>✓</b>${en?'Free retake':'Gratis herexamen'}*</div><div class="pv-li"><b>✓</b>${en?'Start right away':'Direct starten'}</div><div class="pv-li"><b>✓</b>${en?'Your own professional driving instructor':'Vaste professionele rijinstructeur'}</div><div class="pv-li"><b>✓</b>${en?'Pay in instalments':'In termijnen betalen'}</div></div></article>`;
  return ORDER.map(l=>card(l,l===40)).join('');
 }
 function note(id){
