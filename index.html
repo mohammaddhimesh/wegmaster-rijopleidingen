@@ -4739,7 +4739,7 @@ html.kb-open .aanm-toast{display:none}
   var b=box.querySelectorAll('b'); b[0].textContent=a.n; b[1].textContent=a.p;
   box.querySelector('button').onclick=function(){ box.classList.remove('on'); shown=MAX; };
   requestAnimationFrame(function(){ box.classList.add('on'); });
-  setTimeout(function(){ box.classList.remove('on'); setTimeout(show,22000); },6000);
+  setTimeout(function(){ box.classList.remove('on'); setTimeout(show,8000+Math.random()*12000); },6000);
  }
  setTimeout(show,8000);
 })();
