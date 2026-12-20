@@ -4727,7 +4727,7 @@ html.kb-open .aanm-toast{display:none}
   if(n<60){ var w=Math.round(n/7); return w+(E?' weeks ago':' weken geleden'); }
   var m=Math.round(n/30); return m+(E?' months ago':' maanden geleden');
  }
- var pool=L.slice(0,30).sort(function(){return Math.random()-.5;}), shown=0, MAX=3, box;
+ var pool=L.slice(0,35).sort(function(){return Math.random()-.5;}), shown=0, MAX=3, box;
  function show(){
   if(shown>=MAX||!pool.length) return;
   if(skip()||document.hidden){ setTimeout(show,20000); return; }
