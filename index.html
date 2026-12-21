@@ -2351,19 +2351,7 @@ var WM_PAKKET_NAMEN = {
         </span>
         <span class="hero-trust__item">
           <svg class="wm-chk" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" fill="#1E9E55"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <span data-nl="Gratis proefles van 1 uur" data-en="Free 1-hour trial lesson">Gratis proefles van 1 uur</span>
-        </span>
-        <span class="hero-trust__item">
-          <svg class="wm-chk" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" fill="#1E9E55"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <span data-nl="Direct starten" data-en="Start right away">Direct starten</span>
-        </span>
-        <span class="hero-trust__item">
-          <svg class="wm-chk" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" fill="#1E9E55"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <span data-nl="7 dagen per week" data-en="7 days a week">7 dagen per week</span>
-        </span>
-        <span class="hero-trust__item">
-          <svg class="wm-chk" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" fill="#1E9E55"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <span data-nl="Géén inschrijfkosten" data-en="No registration fee">Géén inschrijfkosten</span>
         </span>
       </div>
       <div class="home-package-slider">
@@ -2375,16 +2363,6 @@ var WM_PAKKET_NAMEN = {
       </div>
 
 
-    </div>
-  </section>
-
-  <!-- ========== GEVOEL-TEKST (09-12-2026) ========== -->
-  <section class="section--tight wm-gevoel" id="gevoel">
-    <div class="container">
-      <p class="gv-1" data-nl="Stel je voor: jij achter het stuur, muziek aan, op weg naar waar jij wilt." data-en="Imagine: you behind the wheel, music on, heading wherever you want.">Stel je voor: jij achter het stuur, muziek aan, op weg naar waar jij wilt.</p>
-      <p class="gv-2" data-nl="Vind je autorijden nog spannend? Helemaal niet erg, je hoeft niet alles meteen te kunnen." data-en="Does driving still feel nerve-racking? That's completely fine, you don't have to master everything right away.">Vind je autorijden nog spannend? Helemaal niet erg, je hoeft niet alles meteen te kunnen.</p>
-      <p class="gv-3" data-nl="Onze instructeurs blijven rustig, hebben geduld en geloven in jou. Met langere lessen leer je op je gemak rijden, in Amersfoort, het Gooi en Utrecht." data-en="Our instructors stay calm, are patient and believe in you. With longer lessons you learn to drive at ease, in Amersfoort, het Gooi and Utrecht.">Onze instructeurs blijven rustig, hebben geduld en geloven in jou. Met langere lessen leer je op je gemak rijden, in Amersfoort, het Gooi en Utrecht.</p>
-      <p class="gv-4" data-nl="Want de dag dat jij je rijbewijs haalt, vieren wij met je mee. 🎉" data-en="Because the day you get your licence, we celebrate with you. 🎉">Want de dag dat jij je rijbewijs haalt, vieren wij met je mee. 🎉</p>
     </div>
   </section>
 
@@ -4559,6 +4537,8 @@ requestAnimationFrame(step);})();
 .pv-calc ul{list-style:none;margin:16px 0 18px;padding:0;font-size:16px;line-height:1.9;color:#c9d3de}
 .pv-calc ul b{color:#fff}
 .pv-calc .pc-btn{display:block;text-align:center;background:var(--orange-500);color:#fff;font-weight:700;font-size:17px;padding:15px;border-radius:14px;text-decoration:none}
+.pv-claim{text-align:center;font-size:19px;line-height:1.4;color:#16293B;margin:18px 12px 18px}
+.pv-claim b{color:var(--orange-500);white-space:nowrap}
 .pv-calc-link{display:block;margin:14px 16px 0;text-align:center;font-weight:700;font-size:16px;color:var(--orange-500);background:none;border:1.5px solid var(--orange-500);border-radius:14px;padding:12px;width:calc(100% - 32px);cursor:pointer;font-family:inherit}
 @media(min-width:880px){.pv-calc-link{max-width:420px;margin:18px auto 0}}
 .pc-modal{position:fixed;inset:0;z-index:1000;background:rgba(10,20,30,.55);display:flex;align-items:center;justify-content:center;padding:16px}
@@ -4643,7 +4623,7 @@ function render(){
  ['pv-intro','pv-note','pv-calc-link'].forEach(id=>{const o=document.getElementById(id); if(o) o.remove();});
  if(slider){
   const spoed=/spoed/.test(location.pathname)||/spoed/.test(location.hash);
-  slider.insertAdjacentHTML('beforebegin',`<div id="pv-intro">${spoed?'':`<p class="pv-sub">${en?'Usually ready for the exam in ±3 months':'Meestal binnen ±3 maanden rijklaar'}</p>`}<div class="pv-badges"><span>€ ${en?'Pay in instalments, interest-free':'Betaal in termijnen, zonder rente'}</span></div></div>`);
+  slider.insertAdjacentHTML('beforebegin',`<div id="pv-intro"><p class="pv-claim">${en?'We know what you’re looking for:<br><b>simply good lessons → passing.</b><br>That’s what we offer.':'Wij weten waar jij naar op zoek bent:<br><b>gewoon goede lessen → slagen.</b><br>Dat bieden wij.'}</p></div>`);
   slider.insertAdjacentHTML('afterend',note('pv-note'));
   const nt=document.getElementById('pv-note'); if(nt){ nt.insertAdjacentHTML('afterend',`<button type="button" class="pv-calc-link" id="pv-calc-link" onclick="openCostCalc()">💶 ${en?'Calculate what you pay':'Bereken wat je betaalt'} →</button>`); }
  }
