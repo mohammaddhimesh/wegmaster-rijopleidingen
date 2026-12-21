@@ -4609,7 +4609,7 @@ function calc(){
  return `<div class="pv-calc" id="pv-calc" role="dialog" aria-modal="true" aria-labelledby="pcH"><button type="button" class="pc-x" aria-label="${en?'Close':'Sluiten'}">×</button><h3 id="pcH">${en?'Know where you stand':'Weet waar je aan toe bent'}</h3><p class="pc-sub">${en?'How much will your package cost?':'Hoeveel kost jouw lespakket?'}</p>
 <div class="pc-grid"><div><label for="pcN">${en?'Number of lessons:':'Aantal lessen:'}</label><input id="pcN" type="number" inputmode="numeric" min="1" max="99" value="40"></div>
 <div><label for="pcT">${en?'Total:':'Totaal:'}</label><div class="pc-tot"><span>€</span><output id="pcT" aria-live="polite">2.470</output></div></div></div>
-<ul><li>${en?'Price per lesson':'Prijs per les'}: <b>€53</b></li><li>${en?'Exam':'Examen'}: <b>€350</b></li><li>${en?'Retake':'Herexamen'}: <b>${en?'Free!':'Gratis!'}</b></li><li>${en?'Registration fee':'Inschrijfkosten'}: <b>€0</b></li></ul>
+<ul><li>${en?'Price per lesson':'Prijs per les'}: <b>€53</b></li><li>${en?'Trial lesson':'Proefles'}: <b>${en?'Free!':'Gratis!'}</b></li><li>${en?'Exam':'Examen'}: <b>€350</b></li><li>${en?'Retake':'Herexamen'}: <b>${en?'Free!':'Gratis!'}</b></li><li>${en?'Registration fee':'Inschrijfkosten'}: <b>€0</b></li></ul>
 <a class="pc-btn" href="#register" data-register data-register-cat="auto">${en?'Book your free trial lesson':'Plan je gratis proefles'} →</a></div>`;
 }
 function bindCalc(){
