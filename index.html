@@ -4713,7 +4713,7 @@ html.kb-open .aanm-toast{display:none}
 </style>
 <script id="aanm-js">
 /* Echte aanmeldingen (voornaam + plaats + echte datum) uit het Leads-sheet.
-   Bijwerken: tools/aanmeldingen.py. Max 4 per bezoek (4e na 40 s), nooit dezelfde twee keer. */
+   Bijwerken: tools/aanmeldingen.py. 1 melding per bezoek, na 15-40 s, nooit dezelfde twee keer. */
 (function(){
  var el=document.getElementById('aanmeldingen-data'); if(!el) return;
  var L; try{ L=JSON.parse(el.textContent)||[]; }catch(e){ return; } if(!L.length) return;
@@ -4726,7 +4726,7 @@ html.kb-open .aanm-toast{display:none}
   if(n<60){ var w=Math.round(n/7); return w+(E?' weeks ago':' weken geleden'); }
   var m=Math.round(n/30); return m+(E?' months ago':' maanden geleden');
  }
- var pool=L.slice(0,35).sort(function(){return Math.random()-.5;}), shown=0, MAX=4, box;
+ var pool=L.slice(0,35).sort(function(){return Math.random()-.5;}), shown=0, MAX=1, box;
  function show(){
   if(shown>=MAX||!pool.length) return;
   if(skip()||document.hidden){ setTimeout(show,20000); return; }
@@ -4740,7 +4740,7 @@ html.kb-open .aanm-toast{display:none}
   requestAnimationFrame(function(){ box.classList.add('on'); });
   setTimeout(function(){ box.classList.remove('on'); setTimeout(show,shown===3?40000:8000+Math.random()*12000); },6000);
  }
- setTimeout(show,8000);
+ setTimeout(show,15000+Math.random()*25000);
 })();
 </script>
 </body>
