@@ -4547,6 +4547,25 @@ requestAnimationFrame(step);})();
 .pv-extra{margin-top:6px}
 .pv-extra .pv-li{font-weight:600}
 .pv-note{font-size:13px;color:#5b6573;margin:10px 16px 0}
+.pv-calc{margin:22px 16px 0;background:#16293B;color:#fff;border-radius:20px;padding:22px 20px}
+.pv-calc h3{margin:0 0 4px;font-size:22px;color:#fff}
+.pv-calc .pc-sub{margin:0 0 16px;color:#c9d3de;font-size:15px}
+.pv-calc .pc-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pv-calc label{display:block;font-weight:700;font-size:15px;margin-bottom:6px;color:#fff}
+.pv-calc input{width:100%;box-sizing:border-box;height:54px;border:0;border-radius:12px;background:#f7f7f7;color:#16293B;font-size:20px;padding:0 14px;font-family:inherit}
+.pv-calc .pc-tot{display:flex;height:54px;border-radius:12px;overflow:hidden;background:#f7f7f7}
+.pv-calc .pc-tot span{display:flex;align-items:center;padding:0 14px;background:#e2e6ea;color:#16293B;font-weight:700;font-size:18px}
+.pv-calc .pc-tot output{flex:1;display:flex;align-items:center;justify-content:flex-end;padding:0 14px;color:#16293B;font-size:20px;font-weight:700}
+.pv-calc ul{list-style:none;margin:16px 0 18px;padding:0;font-size:16px;line-height:1.9;color:#c9d3de}
+.pv-calc ul b{color:#fff}
+.pv-calc .pc-btn{display:block;text-align:center;background:var(--orange-500);color:#fff;font-weight:700;font-size:17px;padding:15px;border-radius:14px;text-decoration:none}
+.pv-calc-link{display:block;margin:14px 16px 0;text-align:center;font-weight:700;font-size:16px;color:var(--orange-500);background:none;border:1.5px solid var(--orange-500);border-radius:14px;padding:12px;width:calc(100% - 32px);cursor:pointer;font-family:inherit}
+@media(min-width:880px){.pv-calc-link{max-width:420px;margin:18px auto 0}}
+.pc-modal{position:fixed;inset:0;z-index:1000;background:rgba(10,20,30,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+.pc-modal[hidden]{display:none}
+.pc-modal .pv-calc{position:relative;margin:0;width:100%;max-width:420px;max-height:calc(100vh - 32px);overflow:auto}
+.pc-x{position:absolute;top:10px;right:12px;background:none;border:0;color:#c9d3de;font-size:28px;line-height:1;cursor:pointer;padding:4px}
+@media(min-width:880px){.pv-calc{max-width:560px;margin:28px auto 0}}
 .auto-pkg-scroll.pv-cat{gap:14px}
 .auto-pkg-scroll.pv-cat>.pv-card{flex:0 0 300px;scroll-snap-align:start}
 @media(max-width:600px){.auto-pkg-scroll.pv-cat>.pv-card{flex:0 0 82%;max-width:320px}}
@@ -4585,17 +4604,41 @@ function bindScroll(t,prev,next){
  if(next) next.onclick=()=>t.scrollBy({left:step(),behavior:'smooth'});
  t.onscroll=upd; t.scrollLeft=0; requestAnimationFrame(upd);
 }
+function calc(){
+ const en=isEn();
+ return `<div class="pv-calc" id="pv-calc" role="dialog" aria-modal="true" aria-labelledby="pcH"><button type="button" class="pc-x" aria-label="${en?'Close':'Sluiten'}">×</button><h3 id="pcH">${en?'Know where you stand':'Weet waar je aan toe bent'}</h3><p class="pc-sub">${en?'How much will your package cost?':'Hoeveel kost jouw lespakket?'}</p>
+<div class="pc-grid"><div><label for="pcN">${en?'Number of lessons:':'Aantal lessen:'}</label><input id="pcN" type="number" inputmode="numeric" min="1" max="99" value="40"></div>
+<div><label for="pcT">${en?'Total:':'Totaal:'}</label><div class="pc-tot"><span>€</span><output id="pcT" aria-live="polite">2.470</output></div></div></div>
+<ul><li>${en?'Price per lesson':'Prijs per les'}: <b>€53</b></li><li>${en?'Exam':'Examen'}: <b>€350</b></li><li>${en?'Retake':'Herexamen'}: <b>${en?'Free!':'Gratis!'}</b></li><li>${en?'Registration fee':'Inschrijfkosten'}: <b>€0</b></li></ul>
+<a class="pc-btn" href="#register" data-register data-register-cat="auto">${en?'Book your free trial lesson':'Plan je gratis proefles'} →</a></div>`;
+}
+function bindCalc(){
+ const n=document.getElementById('pcN'),o=document.getElementById('pcT'); if(!n||!o) return;
+ const up=()=>{let v=parseInt(n.value,10); if(!(v>0)) {o.textContent='–';return;} v=Math.min(v,99); o.textContent=(v*53+350).toLocaleString('nl-NL');};
+ n.addEventListener('input',up); up();
+}
+function openCalc(){
+ let m=document.getElementById('pc-modal');
+ if(!m){ m=document.createElement('div'); m.id='pc-modal'; m.className='pc-modal'; document.body.appendChild(m);
+  m.addEventListener('click',e=>{ if(e.target===m||e.target.closest('.pc-x')||e.target.closest('.pc-btn')) closeCalc(); });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeCalc(); }); }
+ m.innerHTML=calc(); m.hidden=false; bindCalc();
+ const n=document.getElementById('pcN'); if(n&&window.innerWidth>=880) n.focus();
+}
+function closeCalc(){ const m=document.getElementById('pc-modal'); if(m) m.hidden=true; }
+window.openCostCalc=openCalc;
 function render(){
  const t=document.getElementById('homeAutoPackages'); if(!t) return;
  const en=isEn();
  t.classList.add('pv');
  t.innerHTML=cards();
  const slider=document.querySelector('.home-package-slider');
- ['pv-intro','pv-note'].forEach(id=>{const o=document.getElementById(id); if(o) o.remove();});
+ ['pv-intro','pv-note','pv-calc'].forEach(id=>{const o=document.getElementById(id); if(o) o.remove();});
  if(slider){
   const spoed=/spoed/.test(location.pathname)||/spoed/.test(location.hash);
   slider.insertAdjacentHTML('beforebegin',`<div id="pv-intro">${spoed?'':`<p class="pv-sub">${en?'Usually ready for the exam in ±3 months':'Meestal binnen ±3 maanden rijklaar'}</p>`}<div class="pv-badges"><span>€ ${en?'Pay in instalments, interest-free':'Betaal in termijnen, zonder rente'}</span></div></div>`);
   slider.insertAdjacentHTML('afterend',note('pv-note'));
+  const nt=document.getElementById('pv-note'); if(nt){ nt.insertAdjacentHTML('afterend',`<button type="button" class="pv-calc-link" id="pv-calc" onclick="openCostCalc()">💶 ${en?'Calculate what you pay':'Bereken wat je betaalt'} →</button>`); }
  }
  bindScroll(t,document.getElementById('homePackagePrev'),document.getElementById('homePackageNext'));
 }
