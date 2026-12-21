@@ -4564,6 +4564,11 @@ requestAnimationFrame(step);})();
 .pc-modal{position:fixed;inset:0;z-index:1000;background:rgba(10,20,30,.55);display:flex;align-items:center;justify-content:center;padding:16px}
 .pc-modal[hidden]{display:none}
 .pc-modal .pv-calc{position:relative;margin:0;width:100%;max-width:420px;max-height:calc(100vh - 32px);overflow:auto}
+.pv-calc select{width:100%;box-sizing:border-box;height:54px;border:0;border-radius:12px;background:#f7f7f7;color:#16293B;font-size:17px;padding:0 12px;font-family:inherit;font-weight:600}
+.pv-calc .pc-res{display:flex;justify-content:space-between;align-items:baseline;margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.15)}
+.pv-calc .pc-res span{font-weight:700;font-size:17px}
+.pv-calc .pc-res output{font-size:30px;font-weight:800;color:#fff}
+.pv-calc .pc-term{margin:4px 0 0;text-align:right;color:#c9d3de;font-size:14px}
 .pc-x{position:absolute;top:10px;right:12px;background:none;border:0;color:#c9d3de;font-size:28px;line-height:1;cursor:pointer;padding:4px}
 @media(min-width:880px){.pv-calc{max-width:560px;margin:28px auto 0}}
 .auto-pkg-scroll.pv-cat{gap:14px}
@@ -4607,15 +4612,17 @@ function bindScroll(t,prev,next){
 function calc(){
  const en=isEn();
  return `<div class="pv-calc" id="pv-calc" role="dialog" aria-modal="true" aria-labelledby="pcH"><button type="button" class="pc-x" aria-label="${en?'Close':'Sluiten'}">×</button><h3 id="pcH">${en?'Know where you stand':'Weet waar je aan toe bent'}</h3><p class="pc-sub">${en?'How much will your package cost?':'Hoeveel kost jouw lespakket?'}</p>
-<div class="pc-grid"><div><label for="pcN">${en?'Number of lessons:':'Aantal lessen:'}</label><input id="pcN" type="number" inputmode="numeric" min="1" max="99" value="40"></div>
-<div><label for="pcT">${en?'Total:':'Totaal:'}</label><div class="pc-tot"><span>€</span><output id="pcT" aria-live="polite">2.470</output></div></div></div>
+<label for="pcN">${en?'Choose your package:':'Kies je pakket:'}</label><select id="pcN">${[[15,'Opfris'],[20,'Basis'],[25,'Plus'],[30,'Compleet'],[40,'Starter'],[45,'Zeker'],[50,'Zorgeloos']].map(([n,k])=>`<option value="${n}"${n===40?' selected':''}>${n} ${en?'lessons':'lessen'} · ${k} (${String(n/2).replace('.',',')} ${en?'block hours':'blokuren'})</option>`).join('')}</select>
+<div class="pc-res"><span>${en?'Total:':'Totaal:'}</span><output id="pcT" aria-live="polite">€2.470</output></div><p class="pc-term" id="pcTerm"></p>
 <ul><li>${en?'Price per lesson':'Prijs per les'}: <b>€53</b></li><li>${en?'Trial lesson':'Proefles'}: <b>${en?'Free!':'Gratis!'}</b></li><li>${en?'Exam':'Examen'}: <b>€350</b></li><li>${en?'Retake':'Herexamen'}: <b>${en?'Free!':'Gratis!'}</b></li><li>${en?'Registration fee':'Inschrijfkosten'}: <b>€0</b></li></ul>
 <a class="pc-btn" href="#register" data-register data-register-cat="auto">${en?'Book your free trial lesson':'Plan je gratis proefles'} →</a></div>`;
 }
 function bindCalc(){
- const n=document.getElementById('pcN'),o=document.getElementById('pcT'); if(!n||!o) return;
- const up=()=>{let v=parseInt(n.value,10); if(!(v>0)) {o.textContent='–';return;} v=Math.min(v,99); o.textContent=(v*53+350).toLocaleString('nl-NL');};
- n.addEventListener('input',up); up();
+ const n=document.getElementById('pcN'),o=document.getElementById('pcT'),t=document.getElementById('pcTerm'); if(!n||!o) return;
+ const en=isEn(), T={15:2,20:2,25:2,30:3,40:4,45:4,50:4}, eur=v=>'€'+v.toLocaleString('nl-NL',{minimumFractionDigits:v%1?2:0,maximumFractionDigits:2});
+ const up=()=>{const v=parseInt(n.value,10), l=v*53; o.textContent=eur(l+350);
+  if(t) t.textContent=en?`or lessons in ${T[v]} instalments of ${eur(l/T[v])} (interest-free)`:`of lessen in ${T[v]} termijnen van ${eur(l/T[v])} (zonder rente)`;};
+ n.addEventListener('change',up); up();
 }
 function openCalc(){
  let m=document.getElementById('pc-modal');
@@ -4633,12 +4640,12 @@ function render(){
  t.classList.add('pv');
  t.innerHTML=cards();
  const slider=document.querySelector('.home-package-slider');
- ['pv-intro','pv-note','pv-calc'].forEach(id=>{const o=document.getElementById(id); if(o) o.remove();});
+ ['pv-intro','pv-note','pv-calc-link'].forEach(id=>{const o=document.getElementById(id); if(o) o.remove();});
  if(slider){
   const spoed=/spoed/.test(location.pathname)||/spoed/.test(location.hash);
   slider.insertAdjacentHTML('beforebegin',`<div id="pv-intro">${spoed?'':`<p class="pv-sub">${en?'Usually ready for the exam in ±3 months':'Meestal binnen ±3 maanden rijklaar'}</p>`}<div class="pv-badges"><span>€ ${en?'Pay in instalments, interest-free':'Betaal in termijnen, zonder rente'}</span></div></div>`);
   slider.insertAdjacentHTML('afterend',note('pv-note'));
-  const nt=document.getElementById('pv-note'); if(nt){ nt.insertAdjacentHTML('afterend',`<button type="button" class="pv-calc-link" id="pv-calc" onclick="openCostCalc()">💶 ${en?'Calculate what you pay':'Bereken wat je betaalt'} →</button>`); }
+  const nt=document.getElementById('pv-note'); if(nt){ nt.insertAdjacentHTML('afterend',`<button type="button" class="pv-calc-link" id="pv-calc-link" onclick="openCostCalc()">💶 ${en?'Calculate what you pay':'Bereken wat je betaalt'} →</button>`); }
  }
  bindScroll(t,document.getElementById('homePackagePrev'),document.getElementById('homePackageNext'));
 }
