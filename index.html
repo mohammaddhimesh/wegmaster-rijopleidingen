@@ -4578,7 +4578,7 @@ function cards(){
  const P={}; ((typeof CATS!=='undefined'&&CATS.auto&&CATS.auto.packages)||[]).forEach(p=>P[p.lessons]=p.price);
  const eur=n=>'€'+n.toLocaleString(en?'en-IE':'nl-NL',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
  const card=(l,top)=>!P[l]?'':`<article class="pv-card${top?' pv-top':''}">${top?`<span class="pv-pill">${en?'Most chosen':'Meest gekozen'}</span>`:''}
-<h2 class="pv-name">${N[l][0]} · ${l} ${en?'lessons':'lessen'}</h2><p class="pv-vw">${en?N[l][2]:N[l][1]}</p>
+<h2 class="pv-name">${N[l][0]} · ${l} ${en?'lessons':'lessen'}</h2>
 <div class="pv-price">${eur(P[l])}</div><div class="pv-term">${en?'or':'of'} ${T[l]}× ${eur(P[l]/T[l])} ${en?'interest-free':'zonder rente'}</div>
 <div class="pv-extra"><div class="pv-li"><b>✓</b>${en?'Free trial lesson':'Gratis proefles'}</div><div class="pv-li"><b>✓</b>${en?'Free retake':'Gratis herexamen'}*</div><div class="pv-li"><b>✓</b>${en?'Start right away':'Direct starten'}</div><div class="pv-li"><b>✓</b>${en?'Your own professional driving instructor':'Vaste professionele rijinstructeur'}</div><div class="pv-li"><b>✓</b>${en?'Pay in instalments':'In termijnen betalen'}</div></div></article>`;
  return ORDER.map(l=>card(l,l===40)).join('');
