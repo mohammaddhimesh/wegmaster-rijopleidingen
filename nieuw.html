@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WegMaster Rijopleidingen — Wij leren je veilig en zelfverzekerd rijden</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="/favicon-32.png">
+<style>
+:root{--ink:#14202b;--muted:#5a6672;--line:#e6e9ec;--bg:#f6f7f8;--brand:#F3801E;--brand-d:#d96a0c;--navy:#16293B;--tint:#fff4ea}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+/* header */
+.top{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:.2px;text-decoration:none;color:#fff}
+.logo i{width:30px;height:30px;border-radius:50%;background:var(--brand);display:grid;place-items:center;font-style:normal;font-size:16px}
+.top nav{display:flex;gap:22px;font-size:15px}
+.top nav a{text-decoration:none;opacity:.85}
+.top nav a:hover{opacity:1}
+.btn-ghost{border:1.5px solid var(--brand);color:#fff;padding:7px 14px;border-radius:8px;font-weight:700;font-size:14px;text-decoration:none}
+@media(max-width:800px){.top nav{display:none}}
+.strip{background:var(--tint);border-bottom:1px solid #fbe0c8}
+.strip .wrap{display:flex;justify-content:center;align-items:center;gap:12px;padding:10px 20px;font-weight:600;font-size:15px}
+.strip a{border:1.5px solid var(--navy);border-radius:999px;padding:4px 14px;text-decoration:none;font-size:13px;font-weight:700;letter-spacing:.3px}
+/* hero */
+.hero{background:linear-gradient(180deg,#f3f5f7 0%,#fff 100%);padding:44px 0 36px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr;gap:26px}.hero{padding:28px 0 24px}}
+.kicker{color:#3d8c86;font-weight:800;letter-spacing:.6px;text-transform:uppercase;font-size:14px;margin:0 0 10px}
+h1{font-size:clamp(36px,6vw,58px);line-height:1.08;margin:0 0 14px;font-weight:800;letter-spacing:-.8px}
+h1 u{text-decoration:none;background:linear-gradient(transparent 78%,var(--brand) 78%,var(--brand) 92%,transparent 92%)}
+.sub{font-size:19px;color:#2e3a45;margin:0 0 22px}
+.ratingline{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-weight:700;font-size:15px}.ratingline span.m{white-space:nowrap}
+.stars{color:var(--brand);letter-spacing:2px;font-size:18px}
+.ratingline span.m{color:var(--muted);font-weight:500}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 30px rgba(20,32,43,.08);padding:26px}
+.card h2{font-size:28px;line-height:1.15;margin:0 0 6px}
+.card p{margin:0 0 16px;color:var(--muted)}
+.field{display:flex;flex-direction:column;gap:10px}
+.field input{height:54px;border:1.5px solid #c9d0d6;border-radius:10px;padding:0 14px;font-size:17px;font-family:inherit}
+.field input:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(22,41,59,.12)}
+.cta{display:block;width:100%;height:54px;border:0;border-radius:10px;background:var(--brand);color:#fff;font-size:17px;font-weight:800;cursor:pointer;text-align:center;line-height:54px;text-decoration:none;font-family:inherit}
+.cta:hover{background:var(--brand-d)}
+.small{font-size:14px;color:var(--muted);text-align:center;margin:12px 0 0}
+.small a{color:var(--brand-d);font-weight:700}
+/* reviews */
+section{padding:56px 0}
+.h2{font-size:clamp(26px,4vw,38px);line-height:1.15;margin:0 0 8px;font-weight:800;letter-spacing:-.4px}
+.lead{color:var(--muted);font-size:18px;margin:0 0 28px}
+.revs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media(max-width:1000px){.revs{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.revs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 20px 6px}.revs .rev{flex:0 0 84%;scroll-snap-align:start}}
+.rev{border:1px solid var(--line);border-radius:14px;padding:18px;background:#fff}
+.rev .stars{font-size:16px}
+.rev b{display:block;margin:6px 0 4px;font-size:15px}
+.rev p{margin:0;color:#34414c;font-size:15px}
+.rowhead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.rowhead a{font-weight:700;color:var(--brand-d)}
+/* why */
+.bg{background:var(--bg)}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:26px 22px}
+@media(max-width:900px){.grid4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.grid4{grid-template-columns:1fr}}
+.feat .ic{width:46px;height:46px;border-radius:12px;background:var(--tint);display:grid;place-items:center;font-size:22px;margin-bottom:12px}
+.feat h3{margin:0 0 6px;font-size:18px}
+.feat p{margin:0;color:var(--muted);font-size:15.5px}
+/* packages */
+.pk{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media(max-width:1000px){.pk{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.pk{grid-template-columns:1fr}}
+.pkc{border:1px solid var(--line);border-radius:14px;padding:20px;position:relative;background:#fff}
+.pkc.hot{border:2px solid var(--brand)}
+.pkc .tag{position:absolute;top:-12px;left:18px;background:var(--brand);color:#fff;font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px}
+.pkc h3{margin:0;font-size:17px}
+.pkc .n{color:var(--muted);font-size:14px;margin:2px 0 10px}
+.pkc .p{font-size:32px;font-weight:800;letter-spacing:-.5px}
+.pkc .t{color:var(--muted);font-size:14px;margin:0 0 14px}
+.pkc a{display:block;text-align:center;border:1.5px solid var(--navy);border-radius:10px;padding:10px;font-weight:700;text-decoration:none}
+.pkc.hot a{background:var(--brand);border-color:var(--brand);color:#fff}
+.note{color:var(--muted);font-size:14px;margin:16px 0 0}
+/* safety */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+@media(max-width:900px){.split{grid-template-columns:1fr}}
+.list{display:grid;gap:22px}
+.li{display:flex;gap:14px}
+.li .ic{flex:0 0 44px;height:44px;border-radius:12px;background:#e8f4f3;display:grid;place-items:center;font-size:20px}
+.li h3{margin:0 0 4px;font-size:18px}
+.li p{margin:0;color:var(--muted)}
+.photo{border-radius:16px;overflow:hidden;aspect-ratio:4/5;background:#ddd}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+/* guarantee */
+.guar{background:var(--navy);color:#fff;border-radius:18px;padding:34px}
+.guar h2{color:#fff}
+.guar p{color:#d4dde6;font-size:17px;max-width:720px;margin:0 0 18px}
+.pay{display:flex;gap:10px;flex-wrap:wrap}
+.pay span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:8px;padding:6px 12px;font-weight:700;font-size:14px}
+/* areas */
+.areas{display:flex;flex-wrap:wrap;gap:10px}
+.areas a{border:1px solid var(--line);border-radius:999px;padding:8px 16px;text-decoration:none;font-weight:600;background:#fff}
+.areas a:hover{border-color:var(--brand)}
+/* faq */
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{font-weight:700;font-size:18px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:"+";color:var(--brand);font-size:22px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{margin:10px 0 0;color:var(--muted)}
+/* contact + footer */
+.contact{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:800px){.contact{grid-template-columns:1fr}}
+.cbox{border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;gap:14px;align-items:center;text-decoration:none}
+.cbox .ic{width:44px;height:44px;border-radius:12px;background:var(--tint);display:grid;place-items:center;font-size:20px}
+.cbox b{display:block}
+.cbox span{color:var(--muted);font-size:14.5px}
+footer{background:var(--navy);color:#c9d3de;padding:34px 0 90px;font-size:14px}
+footer b{color:#fff}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);display:none}
+@media(max-width:800px){.sticky{display:block}}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <a class="logo" href="/"><i>✓</i>WegMaster</a>
+  <nav><a href="#pakketten">Prijzen</a><a href="#waarom">Waarom wij</a><a href="#regio">Regio's</a><a href="#faq">Vragen</a></nav>
+  <a class="btn-ghost" href="/#register">Gratis proefles</a>
+</div></header>
+
+<div class="strip"><div class="wrap">Nog geen theorie gehaald? <a href="/#faq">Zo werkt het</a></div></div>
+
+<section class="hero"><div class="wrap">
+  <div>
+    <p class="kicker">WegMaster Rijopleidingen</p>
+    <h1>Wij leren je <u>veilig</u> en <u>zelfverzekerd</u> rijden.</h1>
+    <p class="sub">Rijlessen in een automaat of schakel. In Amersfoort, het Gooi en Utrecht.</p>
+    <div class="ratingline"><span class="stars">★★★★★</span>5.0 op Google <span class="m">· 95% geslaagd bij het CBR</span></div>
+  </div>
+  <div class="card">
+    <h2>Plan je gratis proefles</h2>
+    <p>Vul je postcode in. Wij bellen je binnen 1 uur.</p>
+    <form class="field" action="/#register" method="get" onsubmit="location.href='/#register';return false;">
+      <input type="text" inputmode="text" autocomplete="postal-code" placeholder="Postcode, bijv. 3811 AB" aria-label="Postcode">
+      <button class="cta" type="submit">Bekijk beschikbaarheid →</button>
+    </form>
+    <p class="small">Liever bellen? <a href="tel:+31612452088">06 12 45 20 88</a></p>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="rowhead"><div><h2 class="h2">Wat onze leerlingen zeggen</h2></div><a href="https://maps.app.goo.gl/FLZcQC79SSUtatW49">Alle reviews op Google →</a></div>
+  <div class="revs">
+    <div class="rev"><div class="stars">★★★★★</div><b>Nabil A.</b><p>In 1x geslaagd! Mijn instructeur legde alles rustig en duidelijk uit. Als ik een fout maakte, bleef hij geduldig.</p></div>
+    <div class="rev"><div class="stars">★★★★★</div><b>Yasmin J.</b><p>Net geslaagd! Ik werk fulltime en Mohammed kon zich altijd aanpassen aan mijn werktijden.</p></div>
+    <div class="rev"><div class="stars">★★★★★</div><b>Nihat B.</b><p>Pakket van 30 lessen genomen en in één keer geslaagd. Rustige lessen en een fijne methode zonder stress.</p></div>
+    <div class="rev"><div class="stars">★★★★★</div><b>Mohammed S.</b><p>Leert je alles wat je in je examen krijgt. Heeft ook veel geduld. Net geslaagd en nu de weg veilig op!</p></div>
+  </div>
+</div></section>
+
+<section class="bg" id="waarom"><div class="wrap">
+  <h2 class="h2">Waarom leerlingen voor WegMaster kiezen</h2>
+  <p class="lead">Gewoon goede lessen → slagen. Zo simpel houden we het.</p>
+  <div class="grid4">
+    <div class="feat"><div class="ic">🎓</div><h3>Vakkundige instructeurs</h3><p>Rustig, geduldig en examengericht. Je leert precies wat het CBR vraagt.</p></div>
+    <div class="feat"><div class="ic">🏠</div><h3>Thuis opgehaald</h3><p>We halen je op bij huis of op het station. Geen lesadres nodig.</p></div>
+    <div class="feat"><div class="ic">📅</div><h3>7 dagen per week</h3><p>Ook 's avonds en in het weekend. Meerdere lessen per week kan.</p></div>
+    <div class="feat"><div class="ic">👤</div><h3>Vaste instructeur</h3><p>Je rijdt van les 1 tot je examen met dezelfde instructeur.</p></div>
+    <div class="feat"><div class="ic">🚗</div><h3>Examen in je eigen lesauto</h3><p>Je doet examen in de auto die je kent. Niets nieuw op de grote dag.</p></div>
+    <div class="feat"><div class="ic">🔁</div><h3>Gratis herexamen</h3><p>Niet geslaagd? Wij betalen je herexamen. Jij betaalt alleen je lessen.</p></div>
+    <div class="feat"><div class="ic">💳</div><h3>In termijnen betalen</h3><p>Tot 4 termijnen, zonder rente. Of achteraf met Klarna.</p></div>
+    <div class="feat"><div class="ic">⚡</div><h3>Direct starten</h3><p>Geen wachtlijst. Meestal rijd je binnen 1 à 2 dagen je eerste les.</p></div>
+  </div>
+</div></section>
+
+<section id="pakketten"><div class="wrap">
+  <h2 class="h2">Lespakketten</h2>
+  <p class="lead">€53 per les van 45 minuten. Je rijdt meestal 1,5 uur per keer.</p>
+  <div class="pk">
+    <div class="pkc"><h3>Basis</h3><div class="n">20 lessen · 15 uur rijden</div><div class="p">€1.060</div><p class="t">of 2× €530 zonder rente</p><a href="/#register">Kies Basis</a></div>
+    <div class="pkc"><h3>Compleet</h3><div class="n">30 lessen · 22,5 uur rijden</div><div class="p">€1.590</div><p class="t">of 3× €530 zonder rente</p><a href="/#register">Kies Compleet</a></div>
+    <div class="pkc hot"><span class="tag">Meest gekozen</span><h3>Starter</h3><div class="n">40 lessen · 30 uur rijden</div><div class="p">€2.120</div><p class="t">of 4× €530 zonder rente</p><a href="/#register">Kies Starter</a></div>
+    <div class="pkc"><h3>Zorgeloos</h3><div class="n">50 lessen · 37,5 uur rijden</div><div class="p">€2.650</div><p class="t">of 4× €662,50 zonder rente</p><a href="/#register">Kies Zorgeloos</a></div>
+  </div>
+  <p class="note">Ook 15, 25 en 45 lessen. CBR-praktijkexamen €350, dat betaal je pas als we je examen reserveren. Geen inschrijfkosten.</p>
+</div></section>
+
+<section class="bg"><div class="wrap split">
+  <div>
+    <h2 class="h2">Veilig leren rijden</h2>
+    <p class="lead">Rustig, duidelijk en zonder stress.</p>
+    <div class="list">
+      <div class="li"><div class="ic">🛑</div><div><h3>Lesauto met dubbele bediening</h3><p>Je instructeur kan altijd ingrijpen. Zo durf je meer.</p></div></div>
+      <div class="li"><div class="ic">🧭</div><div><h3>Rijden op de echte examenroutes</h3><p>We oefenen rond CBR Leusden, Eemnes en Utrecht.</p></div></div>
+      <div class="li"><div class="ic">💬</div><div><h3>Spannend? Geen probleem</h3><p>Ook voor rijangst en faalangst. Je instructeur blijft rustig en geduldig.</p></div></div>
+    </div>
+  </div>
+  <div class="photo"><img id="fotoGeslaagd" alt="Geslaagde leerling bij WegMaster" src="/img/55582084a293.jpg"></div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="guar">
+    <h2 class="h2">Gratis herexamen, zonder voorwaarden</h2>
+    <p>Niet in één keer geslaagd? Dan betalen wij je herexamen. Jij betaalt alleen de lessen die je nog nodig hebt.</p>
+    <div class="pay"><span>Klarna</span><span>Tikkie</span><span>Termijnen zonder rente</span></div>
+  </div>
+</div></section>
+
+<section class="bg" id="regio"><div class="wrap">
+  <h2 class="h2">Waar geven wij les?</h2>
+  <p class="lead">Kies je plaats voor prijzen en examenlocatie.</p>
+  <div class="areas">
+    <a href="/rijschool-amersfoort">Amersfoort</a><a href="/rijschool-soest">Soest</a><a href="/rijschool-leusden">Leusden</a><a href="/rijschool-baarn">Baarn</a><a href="/rijschool-hilversum">Hilversum</a><a href="/rijschool-bussum">Bussum</a><a href="/rijschool-huizen">Huizen</a><a href="/rijschool-utrecht">Utrecht</a><a href="/rijschool-nieuwegein">Nieuwegein</a><a href="/rijschool-houten">Houten</a><a href="/rijschool-zeist">Zeist</a><a href="/rijschool-almere">Almere</a>
+  </div>
+</div></section>
+
+<section id="faq"><div class="wrap" style="max-width:820px">
+  <h2 class="h2">Veelgestelde vragen</h2>
+  <details><summary>Hoeveel lessen heb ik nodig?</summary><p>De meeste beginners hebben 30 tot 50 lessen nodig. Na je gratis proefles geeft je instructeur een eerlijk advies.</p></details>
+  <details><summary>Krijg ik een gratis herexamen?</summary><p>Ja. Bij elk lespakket krijg je een gratis herexamen, zonder voorwaarden. Je betaalt alleen voor je rijlessen.</p></details>
+  <details><summary>Kan ik kiezen tussen schakel en automaat?</summary><p>Ja, we geven les in een automaat en in een schakelauto.</p></details>
+  <details><summary>Hoe snel kan ik starten?</summary><p>Meestal rijd je binnen 1 à 2 dagen je eerste les. Er is geen wachtlijst.</p></details>
+</div></section>
+
+<section class="bg"><div class="wrap">
+  <h2 class="h2">Hoe kunnen we helpen?</h2>
+  <p class="lead">We zijn 7 dagen per week bereikbaar.</p>
+  <div class="contact">
+    <a class="cbox" href="https://wa.me/31612452088"><div class="ic">💬</div><div><b>WhatsApp</b><span>06 12 45 20 88</span></div></a>
+    <a class="cbox" href="tel:+31612452088"><div class="ic">📞</div><div><b>Bellen</b><span>06 12 45 20 88</span></div></a>
+    <a class="cbox" href="mailto:info@wegmaster-rijopleidingen.nl"><div class="ic">✉️</div><div><b>E-mail</b><span>info@wegmaster-rijopleidingen.nl</span></div></a>
+  </div>
+</div></section>
+
+<footer><div class="wrap"><b>WegMaster Rijopleidingen</b> · KvK 93572891 · Rijlessen auto, taxi en verkeersregelaar</div></footer>
+<div class="sticky"><a class="cta" href="/#register">Plan je gratis proefles →</a></div>
+</body>
+</html>
