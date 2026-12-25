@@ -625,12 +625,21 @@ REGIO_PAGINAS = [
      "title": "Spoedcursus rijbewijs Utrecht | Binnen 30-45 dagen | WegMaster",
      "meta": "Spoedcursus rijbewijs in Utrecht, Nieuwegein, Houten, IJsselstein en Maarssen. 3 tot 5 lessen per week, "
              "examen bij CBR Utrecht. 95% geslaagd, 5.0 op Google. Plan je gratis proefles."},
+    {"bestand": "automaat-rijles-amsterdam", "soort": "automaat", "regio": "amsterdam",
+     "title": "Automaat rijles Amsterdam | Rijbewijs in een automaat | WegMaster",
+     "meta": "Automaat rijles in heel Amsterdam. Wij halen je thuis op. "
+             "Examen bij CBR Amsterdam. Hoog slagingspercentage, 5.0 op Google. Plan je gratis proefles."},
+    {"bestand": "spoedcursus-amsterdam", "soort": "spoed", "regio": "amsterdam",
+     "title": "Spoedcursus rijbewijs Amsterdam | Binnen 30-45 dagen | WegMaster",
+     "meta": "Spoedcursus rijbewijs in heel Amsterdam. 3 tot 5 lessen per week, "
+             "examen bij CBR Amsterdam. Hoog slagingspercentage, 5.0 op Google. Plan je gratis proefles."},
 ]
-REGIO_CBR = {"CBR Leusden": "amersfoort", "CBR Eemnes": "gooi", "CBR Utrecht": "utrecht"}
+REGIO_CBR = {"CBR Leusden": "amersfoort", "CBR Eemnes": "gooi", "CBR Utrecht": "utrecht", "CBR Amsterdam": "amsterdam"}
 REGIOS = {
     "amersfoort": {"n": "Amersfoort", "en": "Amersfoort", "cbr": "CBR Leusden"},
     "gooi": {"n": "het Gooi", "en": "the Gooi", "cbr": "CBR Eemnes"},
     "utrecht": {"n": "Utrecht", "en": "Utrecht", "cbr": "CBR Utrecht"},
+    "amsterdam": {"n": "Amsterdam", "en": "Amsterdam", "cbr": "CBR Amsterdam"},
 }
 
 # {P}/{PE} = plaatsnaam (nl/en), {C} = CBR
@@ -731,7 +740,7 @@ def regio_plaatsen(steden):
     """slug -> {n, cbr, regio} voor ?stad=..."""
     pl = {}
     for s in steden:
-        m = re.search(r"CBR (Leusden|Eemnes|Utrecht)", s["intro_nl"])
+        m = re.search(r"CBR (Leusden|Eemnes|Utrecht|Amsterdam)", s["intro_nl"])
         if not m:
             raise BuildFout(f"regiopagina: geen CBR gevonden in intro van {s['slug']}")
         cbr = m.group(0)

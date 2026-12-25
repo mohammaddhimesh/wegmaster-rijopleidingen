@@ -2020,6 +2020,143 @@
           "en": "We pick you up at home in Maarssen."
         }
       ]
+    },
+    {
+      "slug": "amsterdam",
+      "naam": "Amsterdam",
+      "in_naam": "heel Amsterdam",
+      "in_naam_en": "all of Amsterdam",
+      "title": "Rijschool Amsterdam | Rijles automaat & schakel | WegMaster",
+      "meta": "Rijles in heel Amsterdam: Centrum, Noord, Oost, Zuid, West, Nieuw-West en Zuidoost. Wij halen je thuis op. Examen bij CBR Amsterdam. Automaat of schakel.",
+      "geo": [
+        52.3676,
+        4.9041
+      ],
+      "intro_nl": "Wij geven rijles in heel Amsterdam: Centrum, Noord, Oost, Zuid, West, Nieuw-West en Zuidoost. In een automaat of een schakelauto. Je leert rijden tussen trams, fietsers en druk stadsverkeer. Je praktijkexamen rijd je bij CBR Amsterdam, in dezelfde lesauto waarin je les hebt gehad. Zo is niets nieuw op de grote dag. Meld je vandaag aan en je rijdt binnen 1 à 2 dagen je eerste les.",
+      "intro_en": "We give driving lessons all over Amsterdam: Centrum, Noord, Oost, Zuid, West, Nieuw-West and Zuidoost. In an automatic or a manual car. You learn to drive among trams, cyclists and busy city traffic. You drive your practical exam at CBR Amsterdam, in the same lesson car you practised in. So nothing is new on the big day. Sign up today and you drive your first lesson within 1 to 2 days.",
+      "faq": [
+        {
+          "q_nl": "In welke delen van Amsterdam geven jullie rijles?",
+          "a_nl": "In heel Amsterdam: Centrum, Noord, Oost, Zuid, West, Nieuw-West en Zuidoost. Wij halen je thuis op.",
+          "q_en": "Which parts of Amsterdam do you cover?",
+          "a_en": "All of Amsterdam: Centrum, Noord, Oost, Zuid, West, Nieuw-West and Zuidoost. We pick you up at home."
+        },
+        {
+          "q_nl": "Waar doe ik praktijkexamen als ik in Amsterdam woon?",
+          "a_nl": "Bij CBR Amsterdam. Je rijdt examen in dezelfde lesauto waarin je les hebt gehad.",
+          "q_en": "Where do I take my practical exam if I live in Amsterdam?",
+          "a_en": "At CBR Amsterdam. You drive your exam in the same lesson car you practised in."
+        },
+        {
+          "q_nl": "Kan ik in Amsterdam rijles in een automaat krijgen?",
+          "a_nl": "Ja. Je kiest zelf: rijles in een automaat of in een schakelauto.",
+          "q_en": "Can I take automatic driving lessons in Amsterdam?",
+          "a_en": "Yes. You choose: lessons in an automatic or in a manual car."
+        },
+        {
+          "q_nl": "Hoe lang duurt het voordat ik kan afrijden?",
+          "a_nl": "De meeste leerlingen kunnen na ongeveer 3 maanden afrijden.",
+          "q_en": "How long does it take before I can take my driving test?",
+          "a_en": "Most students are ready for their test after about 3 months."
+        }
+      ],
+      "buren": [
+        [
+          "Utrecht",
+          "/rijschool-utrecht"
+        ],
+        [
+          "Almere",
+          "/rijschool-almere"
+        ],
+        [
+          "Het Gooi",
+          "/rijschool-gooi"
+        ]
+      ],
+      "footer_plaatsen": [
+        "Amsterdam",
+        "Amsterdam-Centrum",
+        "Amsterdam-Noord",
+        "Amsterdam-Oost",
+        "Amsterdam-Zuid",
+        "Amsterdam-West",
+        "Amsterdam Nieuw-West",
+        "Amsterdam-Zuidoost"
+      ],
+      "vervang": [
+        [
+          "in Amersfoort, Soest en omgeving",
+          "in Amsterdam en omgeving"
+        ],
+        [
+          "in heel Nederland",
+          "in Amsterdam en omgeving"
+        ],
+        [
+          "in Amersfoort, Soest and nearby",
+          "in Amsterdam and nearby"
+        ],
+        [
+          "across the Netherlands",
+          "in Amsterdam and surroundings"
+        ],
+        [
+          "Heel Nederland",
+          "Amsterdam en omgeving"
+        ],
+        [
+          "All of the Netherlands",
+          "Amsterdam and surroundings"
+        ]
+      ],
+      "kort_naam": "Amsterdam",
+      "kort_naam_en": "Amsterdam",
+      "dorpen": [
+        {
+          "id": "centrum",
+          "naam": "Amsterdam-Centrum",
+          "nl": "We halen je thuis op in Amsterdam-Centrum.",
+          "en": "We pick you up at home in Amsterdam-Centrum."
+        },
+        {
+          "id": "noord",
+          "naam": "Amsterdam-Noord",
+          "nl": "We halen je thuis op in Amsterdam-Noord.",
+          "en": "We pick you up at home in Amsterdam-Noord."
+        },
+        {
+          "id": "oost",
+          "naam": "Amsterdam-Oost",
+          "nl": "We halen je thuis op in Amsterdam-Oost.",
+          "en": "We pick you up at home in Amsterdam-Oost."
+        },
+        {
+          "id": "zuid",
+          "naam": "Amsterdam-Zuid",
+          "nl": "We halen je thuis op in Amsterdam-Zuid.",
+          "en": "We pick you up at home in Amsterdam-Zuid."
+        },
+        {
+          "id": "west",
+          "naam": "Amsterdam-West",
+          "nl": "We halen je thuis op in Amsterdam-West.",
+          "en": "We pick you up at home in Amsterdam-West."
+        },
+        {
+          "id": "nieuw-west",
+          "naam": "Amsterdam Nieuw-West",
+          "nl": "We halen je thuis op in Amsterdam Nieuw-West.",
+          "en": "We pick you up at home in Amsterdam Nieuw-West."
+        },
+        {
+          "id": "zuidoost",
+          "naam": "Amsterdam-Zuidoost",
+          "nl": "We halen je thuis op in Amsterdam-Zuidoost.",
+          "en": "We pick you up at home in Amsterdam-Zuidoost."
+        }
+      ],
+      "dynamisch": true
     }
   ]
 }
