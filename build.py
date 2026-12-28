@@ -652,10 +652,9 @@ SOORTEN = {
         "kaart": ("Automaat rijles in {P}, morgen al rijden", "Automatic lessons in {PE}, drive tomorrow"),
         "pakketten": ("Lespakketten automaat in {P}", "Automatic lesson packages in {PE}"),
         "lead": ("Je rijbewijs automaat halen bij dé automaat rijschool van {P}? Leer rijden in een automaat bij WegMaster. Je praktijkexamen doe je bij {C}, in dezelfde lesauto "
-                 "waarin je les hebt gehad. Meld je vandaag aan en je rijdt binnen 1 à 2 dagen je eerste les. "
-                 "95% van onze leerlingen slaagt bij het CBR.",
+                 "waarin je les hebt gehad. Meld je vandaag aan en je rijdt binnen 1 à 2 dagen je eerste les.",
                  "Getting your automatic licence at the automatic driving school of {PE}? Learn to drive in an automatic with WegMaster. You take your practical exam at {C}, in the same lesson car "
-                 "you practised in. Sign up today and you drive your first lesson within 1 to 2 days. 95% of our students pass at the CBR."),
+                 "you practised in. Sign up today and you drive your first lesson within 1 to 2 days."),
         "plaatsen": ("Wij geven automaatles in: ", "We teach automatic lessons in: "),
         "voordelen": [
             ("Geen koppeling, geen schakelen: jij let alleen op het verkeer", "No clutch, no gears: you only focus on the traffic"),
@@ -698,10 +697,10 @@ SOORTEN = {
         "pakketten": ("Lespakketten spoedcursus in {P}", "Intensive course packages in {PE}"),
         "lead": ("Snel je rijbewijs halen? Met een spoedcursus bij WegMaster rijd je 3 tot 5 lessen per week. "
                  "Zo kan je rijbewijs binnen 30 tot 45 dagen lukken. Je praktijkexamen doe je bij {C}, in dezelfde lesauto "
-                 "waarin je les hebt gehad. 95% van onze leerlingen slaagt bij het CBR.",
+                 "waarin je les hebt gehad.",
                  "Want your licence fast? With an intensive course at WegMaster you drive 3 to 5 lessons a week. "
                  "That way your licence can be done within 30 to 45 days. You take your practical exam at {C}, in the same "
-                 "lesson car you practised in. 95% of our students pass at the CBR."),
+                 "lesson car you practised in."),
         "plaatsen": ("Spoedcursus mogelijk in: ", "Intensive course available in: "),
         "voordelen": [
             ("3 tot 5 lessen per week", "3 to 5 lessons a week"),
