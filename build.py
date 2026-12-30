@@ -49,6 +49,7 @@ ANCHOR_OFFER = ('data-nl="Vandaag aanmelden, morgen al rijden" '
                 'Vandaag aanmelden, morgen al rijden</h3>')
 ANCHOR_PAKKETTEN = ('<h1 class="hero-national" data-nl="Auto lespakketten" '
                     'data-en="Car lesson packages">Auto lespakketten</h1>')
+PAKKETTEN_H2 = ANCHOR_PAKKETTEN.replace("<h1 ", "<h2 ").replace("</h1>", "</h2>")   # homepage + dienstpagina's
 ANCHOR_GESLAAGDEN = '<section class="section--tight gl-sec" id="geslaagden">'
 ANCHOR_NA_REVIEWS = '<!-- na-reviews -->'   # plek direct na de reviews (08-12-2026: blokken automaat/flexibel verwijderd)
 ANCHOR_BRON = "'Google advertentie' : 'Website (geen advertentie)'"
@@ -736,6 +737,9 @@ def bouw_dienst(bron, d, img_dir):
     for tag in ('property="og:description"', 'name="twitter:description"'):
         h = vervang_regex(h, rf'<meta {tag} content="[^"]*">', f'<meta {tag} content="{e(d["meta"])}">', tag)
 
+    # de kop van het autodeel is hier geen hoofdkop
+    h = vervang_een(h, ANCHOR_PAKKETTEN, PAKKETTEN_H2, "kop pakketten")
+
     # startsectie (zonder #... in de URL)
     if d["start"] != "home":
         n = h.count("(location.hash || '#home')")
@@ -783,13 +787,28 @@ def bouw_dienst(bron, d, img_dir):
 # Alleen op Netlify (NETLIFY=true) wordt de gepubliceerde index.html vervangen door
 # dezelfde pagina met de afbeeldingen als losse bestanden in /img/ (zoals de stadspagina's).
 # Lokaal testen: WM_HOME_TEST=1 schrijft index.build.html (index.html blijft onaangeroerd).
+HOME_KOP_CSS = """
+<style>
+.hero h2.hero-national{color:var(--ink);letter-spacing:-.015em}
+#zowerkt .stp-intro h1.stp-kicker{display:inline-block;margin:0 0 6px;padding:3px 10px;border-radius:999px;
+  background:rgba(255,255,255,.92);color:#b74c09;font-size:15px;line-height:1.3;font-weight:800;letter-spacing:0;
+  box-shadow:0 2px 8px -4px rgba(11,27,46,.35);white-space:normal}
+</style>"""
+
+
 def bouw_home(bron, img_dir):
     h = bron
     h = zonder_verkeersregelaar(h, "homepage")
+    # één hoofdkop die zegt wat WegMaster is; "Auto lespakketten" is een tussenkop
+    h = vervang_een(h, ANCHOR_PAKKETTEN, PAKKETTEN_H2, "kop pakketten")
+    h = vervang_een(h, ANCHOR_HERO_H2,
+                    '<h1 class="stp-kicker" data-nl="Rijschool voor automaat en schakel" '
+                    'data-en="Driving school for automatic and manual">Rijschool voor automaat en schakel</h1>\n        '
+                    + ANCHOR_HERO_H2, "kop in hero")
     h = vervang_een(h, ANCHOR_NA_REVIEWS, homeblok() + ANCHOR_NA_REVIEWS, "regioblok homepage")
     h = nieuwe_footer(h, "homepage")
     h = eigen_pagina_links(h, "homepage")
-    h = h.replace("</head>", STRUCTUUR_CSS + "\n</head>", 1)
+    h = h.replace("</head>", STRUCTUUR_CSS + HOME_KOP_CSS + "\n</head>", 1)
     h, aantal_img = extraheer_afbeeldingen(h, img_dir)
     h = re.sub(r'<img(?![^>]*fetchpriority)([^>]*loading="lazy")', r'<img fetchpriority="low"\1', h)
     h = optimaliseer_hero(h, "homepage")
@@ -821,27 +840,27 @@ REGIO_PAGINAS = [
     {"bestand": "automaat-rijles-amersfoort", "soort": "automaat", "regio": "amersfoort",
      "title": "Automaat rijles Amersfoort | Rijbewijs in een automaat | WegMaster",
      "meta": "Automaat rijles in Amersfoort, Soest, Leusden en omgeving. Wij halen je thuis op. "
-             "Examen bij CBR Leusden. 95% geslaagd, 5.0 op Google. Plan je gratis proefles."},
+             "Examen bij CBR Leusden. Hoog slagingspercentage, 5.0 op Google. Plan je gratis proefles."},
     {"bestand": "automaat-rijles-gooi", "soort": "automaat", "regio": "gooi",
      "title": "Automaat rijles Gooi & Hilversum | Rijbewijs in een automaat | WegMaster",
      "meta": "Automaat rijles in Hilversum, Bussum, Huizen en het hele Gooi. Wij halen je thuis op. "
-             "Examen bij CBR Eemnes. 95% geslaagd, 5.0 op Google. Plan je gratis proefles."},
+             "Examen bij CBR Eemnes. Hoog slagingspercentage, 5.0 op Google. Plan je gratis proefles."},
     {"bestand": "spoedcursus-amersfoort", "soort": "spoed", "regio": "amersfoort",
      "title": "Spoedcursus rijbewijs Amersfoort | Binnen 30-45 dagen | WegMaster",
      "meta": "Spoedcursus rijbewijs in Amersfoort, Soest, Leusden en omgeving. 3 tot 5 lessen per week, "
-             "examen bij CBR Leusden. 95% geslaagd, 5.0 op Google. Plan je gratis proefles."},
+             "examen bij CBR Leusden. Hoog slagingspercentage, 5.0 op Google. Plan je gratis proefles."},
     {"bestand": "spoedcursus-gooi", "soort": "spoed", "regio": "gooi",
      "title": "Spoedcursus rijbewijs Gooi & Hilversum | Binnen 30-45 dagen | WegMaster",
      "meta": "Spoedcursus rijbewijs in Hilversum, Bussum, Huizen en het hele Gooi. 3 tot 5 lessen per week, "
-             "examen bij CBR Eemnes. 95% geslaagd, 5.0 op Google. Plan je gratis proefles."},
+             "examen bij CBR Eemnes. Hoog slagingspercentage, 5.0 op Google. Plan je gratis proefles."},
     {"bestand": "automaat-rijles-utrecht", "soort": "automaat", "regio": "utrecht",
      "title": "Automaat rijles Utrecht | Rijbewijs in een automaat | WegMaster",
      "meta": "Automaat rijles in Utrecht, Nieuwegein, Houten, IJsselstein en Maarssen. Wij halen je thuis op. "
-             "Examen bij CBR Utrecht. 95% geslaagd, 5.0 op Google. Plan je gratis proefles."},
+             "Examen bij CBR Utrecht. Hoog slagingspercentage, 5.0 op Google. Plan je gratis proefles."},
     {"bestand": "spoedcursus-utrecht", "soort": "spoed", "regio": "utrecht",
      "title": "Spoedcursus rijbewijs Utrecht | Binnen 30-45 dagen | WegMaster",
      "meta": "Spoedcursus rijbewijs in Utrecht, Nieuwegein, Houten, IJsselstein en Maarssen. 3 tot 5 lessen per week, "
-             "examen bij CBR Utrecht. 95% geslaagd, 5.0 op Google. Plan je gratis proefles."},
+             "examen bij CBR Utrecht. Hoog slagingspercentage, 5.0 op Google. Plan je gratis proefles."},
     {"bestand": "automaat-rijles-amsterdam", "soort": "automaat", "regio": "amsterdam",
      "title": "Automaat rijles Amsterdam | Rijbewijs in een automaat | WegMaster",
      "meta": "Automaat rijles in heel Amsterdam. Wij halen je thuis op. "
