@@ -1080,6 +1080,79 @@ def vul(tekst, P, PE, C):
     return tekst.replace("{PE}", PE).replace("{P}", P).replace("{C}", C)
 
 
+# kaart met het oefengebied op de automaat- en spoedpagina's; de kaart zelf komt uit steden.json ("examen" van de regio)
+REGIO_KAART = {
+    ("automaat", "amersfoort"): (
+        "Waar rijd je in een automaat rond CBR Leusden?", "Where do you drive in an automatic around CBR Leusden?",
+        "In een automaat hoef je niet te schakelen. Zo houd je in elke wijk tijd over om goed te kijken. We oefenen in het gebied op de kaart.",
+        "In an automatic you don't change gear. So in every neighbourhood you have time to look around properly. We practise in the area on the map.",
+        [("Amersfoort", "stoppen, kijken en weer optrekken in Liendert en Randenbroek", "stopping, looking and pulling away again in Liendert and Randenbroek"),
+         ("Leusden", "rustig parkeren en omkeren in de woonwijken", "calmly parking and turning around in the residential areas"),
+         ("Hoevelaken", "invoegen op de A1, zonder terug te schakelen", "joining the A1 without changing gear")]),
+    ("automaat", "gooi"): (
+        "Waar rijd je in een automaat rond CBR Eemnes?", "Where do you drive in an automatic around CBR Eemnes?",
+        "Het Gooi heeft dorpen, een stad en twee snelwegen. In een automaat let je alleen op de weg. We oefenen in het gebied op de kaart.",
+        "The Gooi has villages, a city and two motorways. In an automatic you only watch the road. We practise in the area on the map.",
+        [("Huizen, Blaricum en Laren", "rotondes en smalle straten", "roundabouts and narrow streets"),
+         ("Hilversum", "druk stadsverkeer aan de oostkant", "busy city traffic on the east side"),
+         ("Eemnes en Baarn", "de dorpen, en invoegen op de A1 en de A27", "the villages, and joining the A1 and the A27")]),
+    ("automaat", "utrecht"): (
+        "Waar rijd je in een automaat rond CBR Utrecht?", "Where do you drive in an automatic around CBR Utrecht?",
+        "In Utrecht stop je vaak: voor fietsers, bussen en stoplichten. In een automaat is optrekken dan makkelijk. We oefenen in het gebied op de kaart.",
+        "In Utrecht you stop often: for cyclists, buses and traffic lights. In an automatic, pulling away is then easy. We practise in the area on the map.",
+        [("Overvecht", "de wijk rond het examencentrum", "the district around the exam centre"),
+         ("Zuilen en Lage Weide", "drukke straten en een groot bedrijventerrein", "busy streets and a large business park"),
+         ("Maarssen en Groenekan", "woonwijken en dorpswegen, met de Zuilense Ring ertussen", "residential areas and village roads, with the Zuilense Ring in between")]),
+    ("automaat", "amsterdam"): (
+        "Waar rijd je in een automaat rond CBR Amsterdam?", "Where do you drive in an automatic around CBR Amsterdam?",
+        "Trams, fietsers en veel stoplichten: in Amsterdam gebeurt er veel tegelijk. Schakelen hoeft niet, dus je let op het verkeer. We oefenen in het gebied op de kaart.",
+        "Trams, cyclists and many traffic lights: a lot happens at once in Amsterdam. You don't change gear, so you watch the traffic. We practise in the area on the map.",
+        [("Sloterdijk en Bos en Lommer", "drukke kruispunten rond het examencentrum", "busy junctions around the exam centre"),
+         ("Nieuw-West", "brede lanen met trams in Geuzenveld, Slotermeer en Osdorp", "wide avenues with trams in Geuzenveld, Slotermeer and Osdorp"),
+         ("Zwanenburg en Badhoevedorp", "rustig beginnen buiten de stad", "a calm start outside the city")]),
+    ("spoed", "amersfoort"): (
+        "Je spoedweek rond CBR Leusden", "Your intensive week around CBR Leusden",
+        "Met 3 tot 5 lessen per week zie je het hele gebied op de kaart in korte tijd. Zo kan je week eruitzien:",
+        "With 3 to 5 lessons a week you see the whole area on the map in a short time. This is what your week can look like:",
+        [("Maandag", "Leusden: de wijken en de wegen eromheen", "Leusden: the neighbourhoods and the roads around them", "Monday"),
+         ("Woensdag", "Liendert en Randenbroek: parkeren, omkeren en achteruitrijden", "Liendert and Randenbroek: parking, turning around and reversing", "Wednesday"),
+         ("Vrijdag", "Hoevelaken en de A1: in- en uitvoegen", "Hoevelaken and the A1: joining and leaving the motorway", "Friday")]),
+    ("spoed", "gooi"): (
+        "Je spoedweek rond CBR Eemnes", "Your intensive week around CBR Eemnes",
+        "Met 3 tot 5 lessen per week zie je het hele gebied op de kaart in korte tijd. Zo kan je week eruitzien:",
+        "With 3 to 5 lessons a week you see the whole area on the map in a short time. This is what your week can look like:",
+        [("Maandag", "Eemnes en Baarn: dorpen en gewone wegen", "Eemnes and Baarn: villages and normal roads", "Monday"),
+         ("Woensdag", "Laren, Blaricum en Huizen: rotondes en parkeren", "Laren, Blaricum and Huizen: roundabouts and parking", "Wednesday"),
+         ("Vrijdag", "Hilversum, de A1 en de A27: stad en snelweg", "Hilversum, the A1 and the A27: city and motorway", "Friday")]),
+    ("spoed", "utrecht"): (
+        "Je spoedweek rond CBR Utrecht", "Your intensive week around CBR Utrecht",
+        "Met 3 tot 5 lessen per week zie je het hele gebied op de kaart in korte tijd. Zo kan je week eruitzien:",
+        "With 3 to 5 lessons a week you see the whole area on the map in a short time. This is what your week can look like:",
+        [("Maandag", "Overvecht: de wijk rond het examencentrum", "Overvecht: the district around the exam centre", "Monday"),
+         ("Woensdag", "Zuilen, Lage Weide en de Zuilense Ring", "Zuilen, Lage Weide and the Zuilense Ring", "Wednesday"),
+         ("Vrijdag", "Maarssen en Groenekan: parkeren, omkeren en dorpswegen", "Maarssen and Groenekan: parking, turning around and village roads", "Friday")]),
+    ("spoed", "amsterdam"): (
+        "Je spoedweek rond CBR Amsterdam", "Your intensive week around CBR Amsterdam",
+        "Met 3 tot 5 lessen per week zie je het hele gebied op de kaart in korte tijd. Zo kan je week eruitzien:",
+        "With 3 to 5 lessons a week you see the whole area on the map in a short time. This is what your week can look like:",
+        [("Maandag", "Zwanenburg en Badhoevedorp: rustig beginnen", "Zwanenburg and Badhoevedorp: a calm start", "Monday"),
+         ("Woensdag", "Nieuw-West: trams, brede lanen en parkeren", "Nieuw-West: trams, wide avenues and parking", "Wednesday"),
+         ("Vrijdag", "Sloterdijk, Bos en Lommer en de A10", "Sloterdijk, Bos en Lommer and the A10", "Friday")]),
+}
+EXAMEN = {}   # regio -> "examen" uit steden.json (gevuld in main)
+NAAM_EN = {"Huizen, Blaricum en Laren": "Huizen, Blaricum and Laren", "Eemnes en Baarn": "Eemnes and Baarn", "Zuilen en Lage Weide": "Zuilen and Lage Weide",
+           "Maarssen en Groenekan": "Maarssen and Groenekan", "Sloterdijk en Bos en Lommer": "Sloterdijk and Bos en Lommer", "Zwanenburg en Badhoevedorp": "Zwanenburg and Badhoevedorp"}
+
+
+def regiokaart(d):
+    k, ke, tx, txe, punten = REGIO_KAART[(d["soort"], d["regio"])]
+    x = dict(EXAMEN[d["regio"]], titel_nl=k, titel_en=ke, tekst_nl=tx, tekst_en=txe,
+             slot_nl="Vaste examenroutes bestaan niet. Daarom oefenen we in het hele gebied.",
+             slot_en="There are no fixed exam routes. That is why we practise in the whole area.",
+             punten=[[[p[0], p[3] if len(p) > 3 else NAAM_EN.get(p[0], p[0])], p[1], p[2]] for p in punten])
+    return examenblok({"examen": x})
+
+
 def regioblok(S, R, plaatsen, d):
     P = f"<span class='wm-pl'>{R['n']}</span>"
     PE = f"<span class='wm-pl'>{R['en']}</span>"
@@ -1107,6 +1180,7 @@ def regioblok(S, R, plaatsen, d):
         + t("p", ("📍 Wij halen je thuis op in {P}", "📍 We pick you up at home in {PE}"), ' class="city-pickup"') + "\n"
         + t("p", S["lead"], ' class="city-lead"') + "\n"
         + f'<ul class="auto-voordelen">{ul}</ul>\n'
+        + regiokaart(d)
         + t("p", (S["plaatsen"][0] + lijst, S["plaatsen"][1] + lijst), ' class="auto-plaatsen"') + "\n"
         + f'<div class="city-faq">{faqh}</div>\n' + links
         + '</div></section>\n'
@@ -1257,6 +1331,7 @@ def main():
         if t not in bron:
             raise BuildFout(f"Tracking ontbreekt al in index.html: {t}")
     img_dir = os.path.join(ROOT, "img")
+    EXAMEN.update({x["slug"]: x["examen"] for x in steden if x["slug"] in STRUCTUUR})
     NAMEN.update({s["slug"]: s["naam"] for s in steden})
     for x in (y for r, l in STRUCTUUR.items() for y in [r] + l):
         if x not in NAMEN:
