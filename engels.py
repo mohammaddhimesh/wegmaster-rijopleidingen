@@ -33,7 +33,7 @@ EN_PAGINAS = [
              "Automatic or manual, 15 lessons for {p15}. We pick you up.",
      "h1": "Driving lessons in English"},
     {"nl": "/rijschool-amsterdam", "en": "/en/driving-lessons-amsterdam", "bestand": "en/driving-lessons-amsterdam.html",
-     "stad": "Amsterdam", "cbr": "CBR Amsterdam", "buurt": "Amstelveen, Diemen",
+     "stad": "Amsterdam", "cbr": "CBR Amsterdam", "regio": "amsterdam", "buurt": "Amstelveen, Diemen",
      "title": "Driving Lessons Amsterdam in English | Automatic & Manual",
      "meta": "Driving lessons in English all over Amsterdam, from Noord to Zuidoost. We pick you up at home. "
              "Automatic or manual, 15 lessons for {p15}. Exam at CBR Amsterdam.",
@@ -44,7 +44,7 @@ EN_PAGINAS = [
              "a manual car. You take your practical exam at CBR Amsterdam, in the same car you practised in. Sign up today and "
              "you drive your first lesson within 1 to 2 days."},
     {"nl": "/rijschool-utrecht", "en": "/en/driving-lessons-utrecht", "bestand": "en/driving-lessons-utrecht.html",
-     "stad": "Utrecht", "cbr": "CBR Utrecht", "buurt": "Zeist, De Bilt, Bilthoven, Nieuwegein, Houten, IJsselstein, Maarssen",
+     "stad": "Utrecht", "cbr": "CBR Utrecht", "regio": "utrecht", "buurt": "Zeist, De Bilt, Bilthoven, Nieuwegein, Houten, IJsselstein, Maarssen",
      "title": "Driving Lessons Utrecht in English | Automatic & Manual",
      "meta": "Driving lessons in English in Utrecht, Leidsche Rijn and Overvecht. We pick you up at home. "
              "Automatic or manual, 15 lessons for {p15}. Exam at CBR Utrecht.",
@@ -54,6 +54,17 @@ EN_PAGINAS = [
              "Overvecht and Leidsche Rijn, and in Nieuwegein, Houten, IJsselstein and Maarssen. You choose an automatic or a "
              "manual car. You take your practical exam at CBR Utrecht, in the same car you practised in. Sign up today and "
              "you drive your first lesson within 1 to 2 days."},
+    {"nl": "/rijschool-amersfoort", "en": "/en/driving-lessons-amersfoort", "bestand": "en/driving-lessons-amersfoort.html",
+     "stad": "Amersfoort", "cbr": "CBR Leusden", "regio": "amersfoort", "buurt": "Soest, Leusden, Hoevelaken",
+     "title": "Driving Lessons Amersfoort in English | Automatic & Manual",
+     "meta": "Driving lessons in English in Amersfoort, Soest and Leusden. We pick you up at home. "
+             "Automatic or manual, 15 lessons for {p15}. Exam at CBR Leusden.",
+     "h1": "Driving lessons in Amersfoort, in English",
+     "h2": "Driving lessons in Amersfoort, taught in English",
+     "lead": "Would you rather learn to drive in English? In Amersfoort our instructors explain everything in English, in an "
+             "automatic or a manual car. We are based in Soest, so we know the roads around Amersfoort well. You take your "
+             "practical exam at CBR Leusden, in the same car you practised in. Sign up today and you drive your first lesson "
+             "within 1 to 2 days."},
 ]
 PAREN = {p["nl"]: p["en"] for p in EN_PAGINAS}
 
@@ -83,6 +94,7 @@ VAST = [
     ('aria-label="Volgende pakketten"', 'aria-label="Next packages"'),
     ('alt="Geslaagde leerling bij WegMaster Rijopleidingen"', 'alt="Student who passed the driving test with WegMaster"'),
     ("<h4>Les ", "<h4>Lesson "), ("<h3>Les ", "<h3>Lesson "), ("Toeslag spoedcursus (€)", "Intensive course surcharge (€)"),
+    ('placeholder="Bijv. Jan Jansen"', 'placeholder="E.g. John Smith"'), ('placeholder="Bijv. Amersfoort"', 'placeholder="E.g. Amsterdam"'),
     ("Meer dan 3.000 geslaagde leerlingen", "More than 3,000 students passed"), ("</svg>Geslaagd</span>", "</svg>Passed</span>"),
     ("Sloterdijk en Bos en Lommer:", "Sloterdijk and Bos en Lommer:"), ("Zwanenburg en Badhoevedorp:", "Zwanenburg and Badhoevedorp:"),
     ("Maarssen en Groenekan:", "Maarssen and Groenekan:"), ("Zuilen en Lage Weide:", "Zuilen and Lage Weide:"),
@@ -212,7 +224,7 @@ def kaarten_en(eur):
     leren = ('<section class="rg-sec" id="english"><div class="container"><h2>How learning to drive in English works</h2><div class="sk-grid">'
              + k("Your lessons", "Your instructor explains everything in English. Mention it when you sign up, and choose an automatic or a manual car.")
              + k("Your theory exam", html.escape(THEORIE[1][5:], False))
-             + k("Your practical exam", html.escape(PRAKTIJK[1], False))
+             + k("Your practical exam", html.escape(PRAKTIJK[1].replace("In practice, yes.", "You can usually take it in English."), False))
              + k("Your price", f"20 lessons cost {eur(20)}, 30 lessons {eur(30)} and 40 lessons {eur(40)}. A lesson takes 45 minutes. "
                  "You can pay in instalments, without interest. The CBR practical exam (€350) is paid separately.",
                  '<a class="btn btn--primary" style="color:#fff" href="#register" data-register>Book a trial lesson</a>')
@@ -223,7 +235,7 @@ def kaarten_en(eur):
     waar = ('<section class="rg-sec rg-en" id="regios"><div class="container"><h2>Where we teach in English</h2><div class="rg-grid">'
             + r("Driving lessons in Amsterdam", "/en/driving-lessons-amsterdam", ["Amsterdam", "Amstelveen", "Diemen"], "CBR Amsterdam")
             + r("Driving lessons in Utrecht", "/en/driving-lessons-utrecht", ["Utrecht", "Zeist and De Bilt", "Nieuwegein and Houten"], "CBR Utrecht")
-            + r("Driving lessons in Amersfoort", None, ["Amersfoort", "Soest", "Leusden"], "CBR Leusden")
+            + r("Driving lessons in Amersfoort", "/en/driving-lessons-amersfoort", ["Amersfoort", "Soest", "Leusden"], "CBR Leusden")
             + "</div></div></section>\n")
     return leren + waar
 
@@ -299,6 +311,8 @@ def maak(h, p, prijs):
         s = p["stad"]
         faq = [(f"Are your driving lessons in {s} in English?",
                 f"Yes. In {s} you can take your lessons in English, in an automatic or a manual car. Just mention it when you sign up.")] + faq
+        if f"Can I take driving lessons in English in {s}?" in woorden.values():   # die vraag staat al op de pagina
+            faq = faq[1:]
         body = een_re(body, r'<nav class="kruimel"[^>]*>.*?</nav>',
                       f'<nav class="kruimel" aria-label="Breadcrumb"><a href="/en/">Home</a> › <span>Driving lessons in {s}</span></nav>', "kruimelpad")
         body = een_re(body, r'(<h2 class="city-title">).*?</h2>', lambda m: m.group(1) + p["h2"] + "</h2>", "h2")
@@ -309,17 +323,17 @@ def maak(h, p, prijs):
         body, n = re.subn(r'\s*<div class="city-near">.*?</div>', "", body, flags=re.S)
         if not n:
             raise EnFout("links onder het stadsblok niet gevonden")
-        r = "amsterdam" if s == "Amsterdam" else s.lower()
+        r, c = p["regio"], p["cbr"].split()[-1].lower()
         ander = "".join(f'<a href="{x["en"]}">{"Driving lessons in " + x["stad"] if x.get("stad") else "Driving lessons in English"}</a>' for x in EN_PAGINAS if x is not p)
         i = body.index('<div class="city-faq">')
         j = einde(body, "div", i + len('<div class="city-faq">')) + 6
         body = (body[:j] + f'\n<div class="city-near"><span>We also teach in: {p["buurt"]}</span></div>'
                 + f'\n<div class="city-near"><span>See also:</span> {ander}'
                 + f'<a href="/automaat-rijles-{r}?lang=en" rel="nofollow">Automatic lessons</a><a href="/spoedcursus-{r}?lang=en" rel="nofollow">Intensive course</a></div>' + body[j:])
-        body = een(body, f'<a href="/cbr-{r}">All about your exam at {p["cbr"]}</a>',
-                   f'<a href="/cbr-{r}" hreflang="nl">More about {p["cbr"]} (in Dutch)</a>', "link CBR")
+        body = een(body, f'<a href="/cbr-{c}">All about your exam at {p["cbr"]}</a>',
+                   f'<a href="/cbr-{c}" hreflang="nl">More about {p["cbr"]} (in Dutch)</a>', "link CBR")
         body = een_re(body, r'alt="Kaart van het oefengebied voor CBR[^"]*"', f'alt="Map of the area where we practise for the exam at {p["cbr"]}"', "alt kaart")
-        body = een(body, f"/kaarten/oefengebied-cbr-{r}.webp", f"/kaarten/practice-area-cbr-{r}.webp", "Engelse kaart")
+        body = een(body, f"/kaarten/oefengebied-cbr-{c}.webp", f"/kaarten/practice-area-cbr-{c}.webp", "Engelse kaart")
     else:
         i = body.index('<section class="rg-sec" id="regios">')
         body = body[:i] + kaarten_en(eur) + body[einde(body, "section", i + 5) + len("</section>"):]
