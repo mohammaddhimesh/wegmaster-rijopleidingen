@@ -498,11 +498,17 @@ FOOTER_JS = ("<script>if(matchMedia('(min-width:900px)').matches)"
 
 
 def alleen_auto(h, wat):
-    """Haalt taxi, vrachtwagen en verkeersregelaar volledig van een rijlespagina."""
+    """Haalt taxi, vrachtwagen en verkeersregelaar van een rijlespagina; alleen in het menu blijven ze staan,
+    als gewone link naar hun eigen pagina."""
     w = r'(?:taxi|vrachtwagen|verkeersregelaar)'
-    h, n = re.subn(rf'\s*<a (?:class="drw-item" )?[^>]*href="[^"]*{w}[^"]*"[^>]*>(?:(?!</a>).)*</a>', "", h, flags=re.S)
-    if n != 5:
-        raise BuildFout(f"{wat}: menulinks taxi/vrachtwagen/verkeersregelaar: {n}x i.p.v. 5x")
+    for r in ("taxi", "vrachtwagen", "verkeersregelaar"):
+        h, n = re.subn(rf'<a class="drw-item"[^>]*href="[^"]*{r}[^"]*"[^>]*>', f'<a @@DRW@@ href="{EIGEN_PAGINAS.get(r, "/#" + r)}">', h)
+        if n != 1:
+            raise BuildFout(f"{wat}: menu-item {r}: {n}x i.p.v. 1x")
+    h, n = re.subn(rf'\s*<a (?!@@DRW@@)[^>]*href="[^"]*{w}[^"]*"[^>]*>(?:(?!</a>).)*</a>', "", h, flags=re.S)
+    if n != 2:
+        raise BuildFout(f"{wat}: knoppen taxi/vrachtwagen: {n}x i.p.v. 2x")
+    h = h.replace("@@DRW@@", 'class="drw-item"')
     h, n = re.subn(r'\s*<div class="why-card">\s*<div class="why-card__icon" data-why-icon="combo"></div>.*?</div>', "", h, flags=re.S)
     if n != 1:
         raise BuildFout(f"{wat}: blok 'Drie rijbewijzen' niet gevonden")
