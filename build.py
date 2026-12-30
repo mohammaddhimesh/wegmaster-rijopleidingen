@@ -25,6 +25,8 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, ROOT)
+import engels  # noqa: E402  Engelse pagina's (/en/)
 SITE = "https://wegmaster-rijopleidingen.nl"
 
 # Tracking die op ELKE pagina aanwezig moet zijn. Ontbreekt er één,
@@ -888,6 +890,9 @@ def bouw_home(bron, img_dir):
         raise BuildFout("homepage: nog base64-afbeeldingen over")
     if len(re.findall(r"<h1[\s>]", h)) != len(re.findall(r"<h1[\s>]", bron)):
         raise BuildFout("homepage: aantal <h1> veranderd")
+    en_klaar, h = engels.bouw(ROOT, bron, h)   # /en/ + hreflang en taalknop op de gekoppelde NL-pagina's
+    for naam, grootte in en_klaar:
+        print(f"  ✓ {naam}  {grootte/1024:.0f} KB  (Engels)")
     if os.environ.get("NETLIFY") == "true":
         doel = "index.html"
     elif os.environ.get("WM_HOME_TEST") == "1":
@@ -1221,6 +1226,7 @@ def schrijf_sitemap(steden):
                     if f.endswith(".html") and f not in gebouwd and f not in ("index.html", "index.build.html")
                     and not f.startswith("google") and "/" + f[:-5] not in weg)
     urls += [(f"{SITE}/{f[:-5]}", laatst_gewijzigd(f), "0.6") for f in overig]
+    urls += [(SITE + p["en"], vandaag, "0.8") for p in engels.EN_PAGINAS]
     xml = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     xml += [f"  <url><loc>{u}</loc><lastmod>{d}</lastmod><priority>{p}</priority></url>" for u, d, p in urls]
@@ -1257,6 +1263,8 @@ def main():
         print(f"  ✓ {res[0]} (homepage)  {res[1]/1024:.0f} KB  ({n_img} afbeeldingen in /img/)")
     else:
         print(f"  ✓ homepage gecontroleerd ({n_img} afbeeldingen); index.html wordt alleen op Netlify vervangen")
+    engels.controleer_prijzen(ROOT, engels.prijzen(bron), [f"rijschool-{s['slug']}.html" for s in steden]
+                              + [d["bestand"] + ".html" for d in REGIO_PAGINAS] + [p["bestand"] for p in engels.EN_PAGINAS])
     n_urls = schrijf_sitemap(steden)
     print(f"  ✓ sitemap.xml  {n_urls} URL's")
     print(f"build.py: {len(steden)} stadspagina's + {len(DIENSTEN)} dienstpagina's OK")
@@ -1265,6 +1273,6 @@ def main():
 if __name__ == "__main__":
     try:
         main()
-    except BuildFout as fout:
+    except (BuildFout, engels.EnFout) as fout:
         print("\n✗ BUILD GESTOPT — de live site blijft ongewijzigd.\n  " + str(fout), file=sys.stderr)
         sys.exit(1)
