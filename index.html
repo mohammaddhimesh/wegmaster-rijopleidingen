@@ -3805,7 +3805,7 @@ function handleRegisterSubmit(e){
     admin_email: EMAILJS_CONFIG.adminEmail,
     submitted_at: new Date().toLocaleString('nl-NL'),
     gclid: (window.wmGetGclid ? window.wmGetGclid() : ''),
-    bron: (window.wmBron ? window.wmBron() : ((window.wmGetGclid && window.wmGetGclid()) ? 'Google advertentie' : 'Website (geen advertentie)')),
+    bron: (window.wmBron ? (window.wmHerkomst || window.wmBron)() : ((window.wmGetGclid && window.wmGetGclid()) ? 'Google advertentie' : 'Website (geen advertentie)')),
     klik_datum: (function(){ try{ var t = localStorage.getItem('wm_gclid_ts'); return t ? new Date(+t).toLocaleString('nl-NL') : '-'; }catch(e){ return '-'; } })()
   };
 
@@ -4655,7 +4655,7 @@ if (FAME_PHOTOS.length){
       admin_email:EMAILJS_CONFIG.adminEmail,
       submitted_at:new Date().toLocaleString('nl-NL'),
       gclid:gclid,
-      bron:(window.wmBron?window.wmBron():(gclid?'Google advertentie':'Website (geen advertentie)')),
+      bron:(window.wmBron?(window.wmHerkomst||window.wmBron)():(gclid?'Google advertentie':'Website (geen advertentie)')),
       klik_datum:(function(){ try{ var x=localStorage.getItem('wm_gclid_ts'); return x?new Date(+x).toLocaleString('nl-NL'):'-'; }catch(err){ return '-'; } })()
     };
     if(!wmInitEmailjs()){ msg(false); return; }
@@ -4930,7 +4930,7 @@ if(document.readyState!=='loading') go(); else document.addEventListener('DOMCon
       admin_email:EMAILJS_CONFIG.adminEmail,
       submitted_at:new Date().toLocaleString('nl-NL'),
       gclid:gclid,
-      bron:(window.wmBron?window.wmBron():(gclid?'Google advertentie':'Website (geen advertentie)')),
+      bron:(window.wmBron?(window.wmHerkomst||window.wmBron)():(gclid?'Google advertentie':'Website (geen advertentie)')),
       klik_datum:(function(){ try{ var x=localStorage.getItem('wm_gclid_ts'); return x?new Date(+x).toLocaleString('nl-NL'):'-'; }catch(err){ return '-'; } })()
     };
     if(!wmInitEmailjs()){ msg(false); return; }
