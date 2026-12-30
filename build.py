@@ -336,6 +336,24 @@ def stadsblok(s):
 
 
 # ---------- JSON-LD ----------
+# Eén bedrijf op de hele site: het blok LocalBusiness staat in index.html (met @id) en is op elke pagina gelijk.
+# Een stads-, automaat-, spoed- of dienstpagina krijgt daarnaast een Service die naar dat bedrijf wijst.
+BEDRIJF_ID = SITE + "/#bedrijf"
+
+
+def dienst_jsonld(h, naam, soort, url, plaatsen=None, prijs=None):
+    d = {"@context": "https://schema.org", "@type": "Service", "@id": url + "#dienst", "name": naam,
+         "serviceType": soort, "url": url,
+         "provider": {"@type": "LocalBusiness", "@id": BEDRIJF_ID, "name": "WegMaster Rijopleidingen", "url": SITE + "/"}}
+    if plaatsen:
+        d["areaServed"] = plaatsen
+    if prijs:
+        d["offers"] = {"@type": "Offer", "price": prijs, "priceCurrency": "EUR", "url": url}
+    if f'"@id": "{BEDRIJF_ID}"' not in h:
+        raise BuildFout(f"{naam}: bedrijf met @id {BEDRIJF_ID} ontbreekt in de JSON-LD")
+    return h.replace("</head>", '<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False) + "</script>\n</head>", 1)
+
+
 def pas_jsonld_aan(h, s, url):
     blokken = list(re.finditer(r'<script type="application/ld\+json">(.*?)</script>', h, re.S))
     if not blokken:
@@ -345,13 +363,7 @@ def pas_jsonld_aan(h, s, url):
         d = json.loads(m.group(1))
         t = d.get("@type")
         gezien.add(t)
-        if t == "LocalBusiness":
-            d["url"] = url
-            d["areaServed"] = [{"@type": "City", "name": s["naam"]}]
-            if s.get("geo"):
-                d["areaServed"][0]["geo"] = {"@type": "GeoCoordinates",
-                                             "latitude": s["geo"][0], "longitude": s["geo"][1]}
-        elif t == "FAQPage":
+        if t == "FAQPage":
             stad = [{"@type": "Question", "name": f["q_nl"],
                      "acceptedAnswer": {"@type": "Answer", "text": f["a_nl"]}} for f in s["faq"]]
             if s.get("soorten"):   # het zichtbare prijsblok (zie soortenblok) ook als vraag
@@ -364,6 +376,12 @@ def pas_jsonld_aan(h, s, url):
     for t in ("LocalBusiness", "FAQPage"):
         if t not in gezien:
             raise BuildFout(f"JSON-LD blok '{t}' ontbreekt in index.html")
+    plek = {"@type": "City", "name": s["naam"]}
+    if s["slug"] == "gooi":
+        plek = [{"@type": "Place", "name": "Het Gooi"}] + [{"@type": "City", "name": NAMEN[x]} for x in STRUCTUUR["gooi"]]
+    elif s.get("geo"):
+        plek["geo"] = {"@type": "GeoCoordinates", "latitude": s["geo"][0], "longitude": s["geo"][1]}
+    h = dienst_jsonld(h, f"Rijles in {s.get('kort_naam', s['naam']) if s['slug'] != 'gooi' else 'het Gooi'}", "Autorijles (rijbewijs B)", url, plek)
     r = regio_van(s["slug"])
     pad = [("Home", SITE + "/")] + ([] if r == s["slug"] else [(f"Rijschool {REGIO_KORT[r]}", f"{SITE}/rijschool-{r}")]) + [(f"Rijschool {s['naam']}", url)]
     crumb = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
@@ -804,6 +822,9 @@ def bouw_dienst(bron, d, img_dir):
         # duidelijkere hoofdkop op de taxipagina
         h = vervang_een(h, "nl:{ title:'Taxi', intro:", "nl:{ title:'Taxi opleiding', intro:", "taxi-titel")
     h = eigen_pagina_links(h, naam, behalve=d["start"])
+    h = dienst_jsonld(h, "Taxi opleiding" if d["start"] == "taxi" else "Opleiding verkeersregelaar",
+                      "Taxi opleiding" if d["start"] == "taxi" else "Opleiding beroepsverkeersregelaar", url,
+                      prijs=None if d["start"] == "taxi" else "700")
     lees = ('<div><h4>Lees meer</h4><ul><li><a href="/blog-taxi-chauffeurspas">Taxi-chauffeurspas halen</a></li>'
             '<li><a href="/blog-vrachtwagen-rijbewijs">Vrachtwagen rijbewijs C en CE</a></li></ul></div>') if d["start"] == "taxi" else ""
     h, n_fr = re.subn(r'<div class="footer-regio">.*?</ul>\s*</div>', lambda m: lees, h, count=1, flags=re.S)
@@ -1138,6 +1159,9 @@ def bouw_regiopagina(bron, steden, d, img_dir):
     h = h.replace("'geslaagden/", "'/geslaagden/")
     h = nieuwe_footer(h, naam)
     h = alleen_auto(h, naam)
+    h = dienst_jsonld(h, re.sub("<[^>]+>", "", nl_en(S["kop"])[0]),
+                      "Autorijles in een automaat" if d["soort"] == "automaat" else "Spoedcursus rijbewijs B", url,
+                      [{"@type": "City", "name": x} for x in namen])
     h = h.replace("</head>", STRUCTUUR_CSS + "\n" + CSS + "\n" + REGIO_CSS + "\n" + regio_js(alle, d["regio"], S["js"]) + "\n</head>", 1)
 
     h, aantal_img = extraheer_afbeeldingen(h, img_dir)
