@@ -543,13 +543,13 @@
       "slug": "zeist",
       "naam": "Zeist",
       "title": "Rijschool Zeist | Automaat & spoedcursus | WegMaster",
-      "meta": "Rijles in Zeist? Wij halen je thuis op. Examen bij CBR Leusden of CBR Utrecht, in je eigen lesauto. 95% geslaagd, 5.0 op Google. 15 lessen €795.",
+      "meta": "Rijles in Zeist? Wij halen je thuis op. Examen bij CBR Utrecht, in je eigen lesauto. 95% geslaagd, 5.0 op Google. 15 lessen €795.",
       "geo": [
         52.0893,
         5.2337
       ],
-      "intro_nl": "Je praktijkexamen doe je bij CBR Leusden of CBR Utrecht, jij kiest. Je rijdt examen in dezelfde lesauto waarin je les hebt gehad. Zo is niets nieuw op de grote dag. Meld je vandaag aan en je rijdt binnen 1 à 2 dagen je eerste les.",
-      "intro_en": "You take your practical exam at CBR Leusden or CBR Utrecht, your choice. You drive your exam in the same lesson car you practised in. So nothing is new on the big day. Sign up today and you drive your first lesson within 1 to 2 days.",
+      "intro_nl": "Je praktijkexamen doe je bij CBR Utrecht, in dezelfde lesauto waarin je les hebt gehad. Zo is niets nieuw op de grote dag. Meld je vandaag aan en je rijdt binnen 1 à 2 dagen je eerste les.",
+      "intro_en": "You take your practical exam at CBR Utrecht, in the same lesson car you practised in. So nothing is new on the big day. Sign up today and you drive your first lesson within 1 to 2 days.",
       "faq": [
         {
           "q_nl": "Halen jullie mij op in Zeist?",
@@ -559,9 +559,9 @@
         },
         {
           "q_nl": "Waar doe ik praktijkexamen als ik in Zeist woon?",
-          "a_nl": "Je kiest zelf: bij CBR Leusden of bij CBR Utrecht. Je rijdt examen in dezelfde lesauto waarin je les hebt gehad.",
+          "a_nl": "Bij CBR Utrecht. Je rijdt examen in dezelfde lesauto waarin je les hebt gehad.",
           "q_en": "Where do I take my practical exam if I live in Zeist?",
-          "a_en": "You choose: at CBR Leusden or at CBR Utrecht. You drive your exam in the same lesson car you practised in."
+          "a_en": "At CBR Utrecht. You drive your exam in the same lesson car you practised in."
         },
         {
           "q_nl": "Kan ik in Zeist rijles in een automaat krijgen?",
@@ -571,9 +571,9 @@
         },
         {
           "q_nl": "Kan ik een spoedcursus volgen in Zeist?",
-          "a_nl": "Ja. Je rijdt dan 3 tot 5 lessen per week. Hoe snel je klaar bent, hangt af van je voortgang en van de examenplekken bij CBR Leusden of CBR Utrecht.",
+          "a_nl": "Ja. Je rijdt dan 3 tot 5 lessen per week. Hoe snel je klaar bent, hangt af van je voortgang en van de examenplekken bij CBR Utrecht.",
           "q_en": "Can I take an intensive course in Zeist?",
-          "a_en": "Yes. You then drive 3 to 5 lessons a week. How soon you are ready depends on your progress and on the exam slots at CBR Leusden or CBR Utrecht."
+          "a_en": "Yes. You then drive 3 to 5 lessons a week. How soon you are ready depends on your progress and on the exam slots at CBR Utrecht."
         },
         {
           "q_nl": "Hoe lang duurt het voordat ik kan afrijden?",
@@ -604,15 +604,54 @@
         "automaat": {
           "kop_nl": "Automaat rijles in Zeist",
           "kop_en": "Automatic lessons in Zeist",
-          "nl": "Leer rijden zonder koppeling en schakelen, zodat je alleen op het verkeer let. Wij halen je thuis op in Zeist. Je doet examen bij CBR Leusden of CBR Utrecht, in dezelfde automaat waarin je lest.",
-          "en": "Learn to drive without clutch and gears, so you only focus on the traffic. We pick you up at home in Zeist. You take your exam at CBR Leusden or CBR Utrecht, in the same automatic you practise in."
+          "nl": "Leer rijden zonder koppeling en schakelen, zodat je alleen op het verkeer let. Wij halen je thuis op in Zeist. Je doet examen bij CBR Utrecht, in dezelfde automaat waarin je lest.",
+          "en": "Learn to drive without clutch and gears, so you only focus on the traffic. We pick you up at home in Zeist. You take your exam at CBR Utrecht, in the same automatic you practise in."
         },
         "spoed": {
           "kop_nl": "Spoedcursus rijbewijs in Zeist",
           "kop_en": "Intensive course in Zeist",
-          "nl": "Snel je rijbewijs halen? Met 3 tot 5 lessen per week oefen je vaak kort na elkaar en onthoud je meer. Binnen 30 tot 45 dagen is mogelijk, met examen bij CBR Leusden of CBR Utrecht.",
-          "en": "Want your licence fast? With 3 to 5 lessons a week you practise often in a short time and remember more. Within 30 to 45 days is possible, with your exam at CBR Leusden or CBR Utrecht."
+          "nl": "Snel je rijbewijs halen? Met 3 tot 5 lessen per week oefen je vaak kort na elkaar en onthoud je meer. Binnen 30 tot 45 dagen is mogelijk, met examen bij CBR Utrecht.",
+          "en": "Want your licence fast? With 3 to 5 lessons a week you practise often in a short time and remember more. Within 30 to 45 days is possible, with your exam at CBR Utrecht."
         }
+      },
+      "examen": {
+        "titel_nl": "Van Zeist naar je examen bij CBR Utrecht",
+        "titel_en": "From Zeist to your exam at CBR Utrecht",
+        "tekst_nl": "Vanuit Zeist rijd je examen bij CBR Utrecht, aan de noordkant van de stad. We halen je thuis op en gebruiken de rit om te oefenen.",
+        "tekst_en": "From Zeist you take your exam at CBR Utrecht, on the north side of the city. We pick you up at home and use the drive to practise.",
+        "punten": [
+          [
+            [
+              "Heenweg",
+              "On the way there"
+            ],
+            "over de A28, bij knooppunt Rijnsweerd naar de A27 en dan de Zuilense Ring (N230) op.",
+            "on the A28, to the A27 at the Rijnsweerd interchange and then onto the Zuilense Ring (N230)."
+          ],
+          [
+            [
+              "Examengebied",
+              "Exam area"
+            ],
+            "eerst Overvecht en Zuilen, in latere lessen Maarssen, Lage Weide en Groenekan.",
+            "first Overvecht and Zuilen, in later lessons Maarssen, Lage Weide and Groenekan."
+          ],
+          [
+            [
+              "Terugweg",
+              "On the way back"
+            ],
+            "over de Utrechtseweg door De Bilt, zonder snelweg naar Zeist.",
+            "along Utrechtseweg through De Bilt, without the motorway to Zeist."
+          ]
+        ],
+        "slot_nl": "Een drukke snelweg, een grote stad en rustige lanen: je oefent het in één les.",
+        "slot_en": "A busy motorway, a big city and quiet avenues: you practise them all in one lesson.",
+        "kaart": "/kaarten/zeist-cbr-utrecht.webp",
+        "alt": "Kaart: rijles van Zeist naar CBR Utrecht en het oefengebied",
+        "link": "/cbr-utrecht",
+        "link_nl": "Alles over je examen bij CBR Utrecht",
+        "link_en": "All about your exam at CBR Utrecht"
       }
     },
     {
@@ -1067,13 +1106,13 @@
       "slug": "bilthoven",
       "naam": "Bilthoven",
       "title": "Rijschool Bilthoven | Automaat & spoedcursus | WegMaster",
-      "meta": "Rijles in Bilthoven? Wij halen je thuis op. Examen bij CBR Leusden of CBR Utrecht, in je eigen lesauto. 95% geslaagd, 5.0 op Google. 15 lessen €795.",
+      "meta": "Rijles in Bilthoven? Wij halen je thuis op. Examen bij CBR Utrecht, in je eigen lesauto. 95% geslaagd, 5.0 op Google. 15 lessen €795.",
       "geo": [
         52.1286,
         5.2009
       ],
-      "intro_nl": "Je praktijkexamen doe je bij CBR Leusden of CBR Utrecht, jij kiest. Je rijdt examen in dezelfde lesauto waarin je les hebt gehad. Zo is niets nieuw op de grote dag. Meld je vandaag aan en je rijdt binnen 1 à 2 dagen je eerste les.",
-      "intro_en": "You take your practical exam at CBR Leusden or CBR Utrecht, your choice. You drive your exam in the same lesson car you practised in. So nothing is new on the big day. Sign up today and you drive your first lesson within 1 to 2 days.",
+      "intro_nl": "Je praktijkexamen doe je bij CBR Utrecht, in dezelfde lesauto waarin je les hebt gehad. Zo is niets nieuw op de grote dag. Meld je vandaag aan en je rijdt binnen 1 à 2 dagen je eerste les.",
+      "intro_en": "You take your practical exam at CBR Utrecht, in the same lesson car you practised in. So nothing is new on the big day. Sign up today and you drive your first lesson within 1 to 2 days.",
       "faq": [
         {
           "q_nl": "Halen jullie mij op in Bilthoven?",
@@ -1083,9 +1122,9 @@
         },
         {
           "q_nl": "Waar doe ik praktijkexamen als ik in Bilthoven woon?",
-          "a_nl": "Je kiest zelf: bij CBR Leusden of bij CBR Utrecht. Je rijdt examen in dezelfde lesauto waarin je les hebt gehad.",
+          "a_nl": "Bij CBR Utrecht. Je rijdt examen in dezelfde lesauto waarin je les hebt gehad.",
           "q_en": "Where do I take my practical exam if I live in Bilthoven?",
-          "a_en": "You choose: at CBR Leusden or at CBR Utrecht. You drive your exam in the same lesson car you practised in."
+          "a_en": "At CBR Utrecht. You drive your exam in the same lesson car you practised in."
         },
         {
           "q_nl": "Kan ik in Bilthoven rijles in een automaat krijgen?",
@@ -1095,9 +1134,9 @@
         },
         {
           "q_nl": "Kan ik een spoedcursus volgen in Bilthoven?",
-          "a_nl": "Ja. Je rijdt dan 3 tot 5 lessen per week. Hoe snel je klaar bent, hangt af van je voortgang en van de examenplekken bij CBR Leusden of CBR Utrecht.",
+          "a_nl": "Ja. Je rijdt dan 3 tot 5 lessen per week. Hoe snel je klaar bent, hangt af van je voortgang en van de examenplekken bij CBR Utrecht.",
           "q_en": "Can I take an intensive course in Bilthoven?",
-          "a_en": "Yes. You then drive 3 to 5 lessons a week. How soon you are ready depends on your progress and on the exam slots at CBR Leusden or CBR Utrecht."
+          "a_en": "Yes. You then drive 3 to 5 lessons a week. How soon you are ready depends on your progress and on the exam slots at CBR Utrecht."
         },
         {
           "q_nl": "Hoe lang duurt het voordat ik kan afrijden?",
@@ -1128,8 +1167,8 @@
         "automaat": {
           "kop_nl": "Automaat rijles in Bilthoven",
           "kop_en": "Automatic lessons in Bilthoven",
-          "nl": "Rijles in een automaat is vaak makkelijker om mee te beginnen: geen koppeling, geen versnellingen. Wij halen je thuis op in Bilthoven. Je praktijkexamen rijd je in dezelfde automaat, bij CBR Leusden of CBR Utrecht.",
-          "en": "Lessons in an automatic are often easier to start with: no clutch, no gears. We pick you up at home in Bilthoven. You drive your practical exam in the same automatic, at CBR Leusden or CBR Utrecht."
+          "nl": "Rijles in een automaat is vaak makkelijker om mee te beginnen: geen koppeling, geen versnellingen. Wij halen je thuis op in Bilthoven. Je praktijkexamen rijd je in dezelfde automaat, bij CBR Utrecht.",
+          "en": "Lessons in an automatic are often easier to start with: no clutch, no gears. We pick you up at home in Bilthoven. You drive your practical exam in the same automatic, at CBR Utrecht."
         },
         "spoed": {
           "kop_nl": "Spoedcursus rijbewijs in Bilthoven",
@@ -1137,19 +1176,58 @@
           "nl": "Je rijdt 3 tot 5 lessen per week, in een automaat of een schakelauto. Zo kan je rijbewijs binnen 30 tot 45 dagen lukken.",
           "en": "You drive 3 to 5 lessons a week, in an automatic or a manual car. That way your licence can be done within 30 to 45 days."
         }
+      },
+      "examen": {
+        "titel_nl": "Van Bilthoven naar je examen bij CBR Utrecht",
+        "titel_en": "From Bilthoven to your exam at CBR Utrecht",
+        "tekst_nl": "Woon je in Bilthoven? Dan rijd je examen bij CBR Utrecht. Een deel van het examengebied begint al bij Groenekan, vlak bij je huis.",
+        "tekst_en": "Do you live in Bilthoven? Then you take your exam at CBR Utrecht. Part of the exam area already starts at Groenekan, close to your home.",
+        "punten": [
+          [
+            [
+              "Heenweg",
+              "On the way there"
+            ],
+            "bij Bilthoven de A27 op, richting Utrecht, en dan de Zuilense Ring (N230) op.",
+            "onto the A27 at Bilthoven, towards Utrecht, and then onto the Zuilense Ring (N230)."
+          ],
+          [
+            [
+              "Examengebied",
+              "Exam area"
+            ],
+            "je rijdt al bij de A27 het gebied in. Daarna Overvecht, Zuilen, Lage Weide en Maarssen, verdeeld over je lessen.",
+            "you already enter the area at the A27. Then Overvecht, Zuilen, Lage Weide and Maarssen, spread over your lessons."
+          ],
+          [
+            [
+              "Terugweg",
+              "On the way back"
+            ],
+            "door De Bilt en over de Soestdijkseweg naar Bilthoven.",
+            "through De Bilt and along Soestdijkseweg to Bilthoven."
+          ]
+        ],
+        "slot_nl": "Van een rustig dorp naar een drukke stadswijk: zo leer je omschakelen.",
+        "slot_en": "From a quiet village to a busy city district: this way you learn to adapt.",
+        "kaart": "/kaarten/bilthoven-cbr-utrecht.webp",
+        "alt": "Kaart: rijles van Bilthoven naar CBR Utrecht en het oefengebied",
+        "link": "/cbr-utrecht",
+        "link_nl": "Alles over je examen bij CBR Utrecht",
+        "link_en": "All about your exam at CBR Utrecht"
       }
     },
     {
       "slug": "de-bilt",
       "naam": "De Bilt",
       "title": "Rijschool De Bilt | Automaat & spoedcursus | WegMaster",
-      "meta": "Rijles in De Bilt? Wij halen je thuis op. Examen bij CBR Leusden of CBR Utrecht, in je eigen lesauto. 95% geslaagd, 5.0 op Google. 15 lessen €795.",
+      "meta": "Rijles in De Bilt? Wij halen je thuis op. Examen bij CBR Utrecht, in je eigen lesauto. 95% geslaagd, 5.0 op Google. 15 lessen €795.",
       "geo": [
         52.11,
         5.1806
       ],
-      "intro_nl": "Je praktijkexamen doe je bij CBR Leusden of CBR Utrecht, jij kiest. Je rijdt examen in dezelfde lesauto waarin je les hebt gehad. Zo is niets nieuw op de grote dag. Meld je vandaag aan en je rijdt binnen 1 à 2 dagen je eerste les.",
-      "intro_en": "You take your practical exam at CBR Leusden or CBR Utrecht, your choice. You drive your exam in the same lesson car you practised in. So nothing is new on the big day. Sign up today and you drive your first lesson within 1 to 2 days.",
+      "intro_nl": "Je praktijkexamen doe je bij CBR Utrecht, in dezelfde lesauto waarin je les hebt gehad. Zo is niets nieuw op de grote dag. Meld je vandaag aan en je rijdt binnen 1 à 2 dagen je eerste les.",
+      "intro_en": "You take your practical exam at CBR Utrecht, in the same lesson car you practised in. So nothing is new on the big day. Sign up today and you drive your first lesson within 1 to 2 days.",
       "faq": [
         {
           "q_nl": "Halen jullie mij op in De Bilt?",
@@ -1159,9 +1237,9 @@
         },
         {
           "q_nl": "Waar doe ik praktijkexamen als ik in De Bilt woon?",
-          "a_nl": "Je kiest zelf: bij CBR Leusden of bij CBR Utrecht. Je rijdt examen in dezelfde lesauto waarin je les hebt gehad.",
+          "a_nl": "Bij CBR Utrecht. Je rijdt examen in dezelfde lesauto waarin je les hebt gehad.",
           "q_en": "Where do I take my practical exam if I live in De Bilt?",
-          "a_en": "You choose: at CBR Leusden or at CBR Utrecht. You drive your exam in the same lesson car you practised in."
+          "a_en": "At CBR Utrecht. You drive your exam in the same lesson car you practised in."
         },
         {
           "q_nl": "Kan ik in De Bilt rijles in een automaat krijgen?",
@@ -1171,9 +1249,9 @@
         },
         {
           "q_nl": "Kan ik een spoedcursus volgen in De Bilt?",
-          "a_nl": "Ja. Je rijdt dan 3 tot 5 lessen per week. Hoe snel je klaar bent, hangt af van je voortgang en van de examenplekken bij CBR Leusden of CBR Utrecht.",
+          "a_nl": "Ja. Je rijdt dan 3 tot 5 lessen per week. Hoe snel je klaar bent, hangt af van je voortgang en van de examenplekken bij CBR Utrecht.",
           "q_en": "Can I take an intensive course in De Bilt?",
-          "a_en": "Yes. You then drive 3 to 5 lessons a week. How soon you are ready depends on your progress and on the exam slots at CBR Leusden or CBR Utrecht."
+          "a_en": "Yes. You then drive 3 to 5 lessons a week. How soon you are ready depends on your progress and on the exam slots at CBR Utrecht."
         },
         {
           "q_nl": "Hoe lang duurt het voordat ik kan afrijden?",
@@ -1204,15 +1282,54 @@
         "automaat": {
           "kop_nl": "Automaat rijles in De Bilt",
           "kop_en": "Automatic lessons in De Bilt",
-          "nl": "In een automaat hoef je niet te schakelen. Dat rijdt rustiger, vooral in de file en in druk verkeer. Je krijgt les van een instructeur die alleen automaatles geeft. Wij halen je thuis op in De Bilt en je rijdt examen bij CBR Leusden of CBR Utrecht.",
-          "en": "In an automatic you don't have to change gears. That is calmer, especially in traffic jams and busy traffic. Your instructor only teaches in an automatic. We pick you up at home in De Bilt and you take your exam at CBR Leusden or CBR Utrecht."
+          "nl": "In een automaat hoef je niet te schakelen. Dat rijdt rustiger, vooral in de file en in druk verkeer. Je krijgt les van een instructeur die alleen automaatles geeft. Wij halen je thuis op in De Bilt en je rijdt examen bij CBR Utrecht.",
+          "en": "In an automatic you don't have to change gears. That is calmer, especially in traffic jams and busy traffic. Your instructor only teaches in an automatic. We pick you up at home in De Bilt and you take your exam at CBR Utrecht."
         },
         "spoed": {
           "kop_nl": "Spoedcursus rijbewijs in De Bilt",
           "kop_en": "Intensive course in De Bilt",
-          "nl": "Heb je haast? Dan plannen we 3 tot 5 lessen per week, in een automaat of een schakelauto. Je rijbewijs kan dan binnen 30 tot 45 dagen lukken. Het hangt ook af van de examenplekken bij CBR Leusden of CBR Utrecht.",
-          "en": "In a hurry? Then we plan 3 to 5 lessons a week, in an automatic or a manual car. Your licence can then be done within 30 to 45 days. It also depends on the exam slots at CBR Leusden or CBR Utrecht."
+          "nl": "Heb je haast? Dan plannen we 3 tot 5 lessen per week, in een automaat of een schakelauto. Je rijbewijs kan dan binnen 30 tot 45 dagen lukken. Het hangt ook af van de examenplekken bij CBR Utrecht.",
+          "en": "In a hurry? Then we plan 3 to 5 lessons a week, in an automatic or a manual car. Your licence can then be done within 30 to 45 days. It also depends on the exam slots at CBR Utrecht."
         }
+      },
+      "examen": {
+        "titel_nl": "Van De Bilt naar je examen bij CBR Utrecht",
+        "titel_en": "From De Bilt to your exam at CBR Utrecht",
+        "tekst_nl": "De Bilt ligt vlak naast Utrecht. Je examen rijd je bij CBR Utrecht, en dat is maar een klein stukje rijden.",
+        "tekst_en": "De Bilt is right next to Utrecht. You take your exam at CBR Utrecht, and that is only a short drive.",
+        "punten": [
+          [
+            [
+              "Heenweg",
+              "On the way there"
+            ],
+            "de A27 op en er bij Utrecht-Noord weer af, naar Overvecht.",
+            "onto the A27 and off again at Utrecht-Noord, to Overvecht."
+          ],
+          [
+            [
+              "Examengebied",
+              "Exam area"
+            ],
+            "Overvecht, Zuilen en Groenekan. Maarssen en Lage Weide bewaren we voor andere lessen.",
+            "Overvecht, Zuilen and Groenekan. We keep Maarssen and Lage Weide for other lessons."
+          ],
+          [
+            [
+              "Terugweg",
+              "On the way back"
+            ],
+            "door Groenekan, over een smalle weg waar je goed moet kijken en ruimte moet geven.",
+            "through Groenekan, on a narrow road where you have to look well and give space."
+          ]
+        ],
+        "slot_nl": "Door de korte rit houd je veel tijd over om te oefenen in de stad.",
+        "slot_en": "Because the drive is short, you have a lot of time left to practise in the city.",
+        "kaart": "/kaarten/de-bilt-cbr-utrecht.webp",
+        "alt": "Kaart: rijles van De Bilt naar CBR Utrecht en het oefengebied",
+        "link": "/cbr-utrecht",
+        "link_nl": "Alles over je examen bij CBR Utrecht",
+        "link_en": "All about your exam at CBR Utrecht"
       }
     },
     {
@@ -2652,7 +2769,37 @@
           "link": "/rijschool-maarssen"
         }
       ],
-      "dynamisch": true
+      "dynamisch": true,
+      "examen": {
+        "titel_nl": "Oefenen voor je examen bij CBR Utrecht",
+        "titel_en": "Practising for your exam at CBR Utrecht",
+        "tekst_nl": "Woon je in Utrecht? Dan rijd je je praktijkexamen bij CBR Utrecht, in Overvecht. Vaste examenroutes bestaan niet: de examinator bepaalt waar je rijdt. Daarom oefenen we in het gebied op de kaart.",
+        "tekst_en": "Do you live in Utrecht? Then you take your practical exam at CBR Utrecht, in Overvecht. There are no fixed exam routes: the examiner decides where you drive. That is why we practise in the area on the map.",
+        "punten": [
+          [
+            "Overvecht",
+            "de wijk rond het examencentrum",
+            "the district around the exam centre"
+          ],
+          [
+            "Zuilen en Lage Weide",
+            "drukke straten en een groot bedrijventerrein",
+            "busy streets and a large business park"
+          ],
+          [
+            "Maarssen en Groenekan",
+            "woonwijken, dorpswegen en de wegen eromheen",
+            "residential areas, village roads and the roads around them"
+          ]
+        ],
+        "slot_nl": "De Zuilense Ring (N230), de A2 en de A27 liggen vlakbij. Daar oefen je het in- en uitvoegen. In de wijken oefen je parkeren, omkeren en achteruitrijden.",
+        "slot_en": "The Zuilense Ring (N230), the A2 and the A27 are close by. There you practise joining and leaving the motorway. In the neighbourhoods you practise parking, turning around and reversing.",
+        "kaart": "/kaarten/oefengebied-cbr-utrecht.webp",
+        "alt": "Kaart van het oefengebied voor CBR Utrecht: Maarssen, Lage Weide, Zuilen, Overvecht en Groenekan",
+        "link": "/cbr-utrecht",
+        "link_nl": "Alles over je examen bij CBR Utrecht",
+        "link_en": "All about your exam at CBR Utrecht"
+      }
     },
     {
       "slug": "nieuwegein",
@@ -2770,6 +2917,45 @@
           "nl": "Snel je rijbewijs halen? Met 3 tot 5 lessen per week oefen je vaak kort na elkaar en onthoud je meer. Binnen 30 tot 45 dagen is mogelijk, met examen bij CBR Utrecht.",
           "en": "Want your licence fast? With 3 to 5 lessons a week you practise often in a short time and remember more. Within 30 to 45 days is possible, with your exam at CBR Utrecht."
         }
+      },
+      "examen": {
+        "titel_nl": "Van Nieuwegein naar je examen bij CBR Utrecht",
+        "titel_en": "From Nieuwegein to your exam at CBR Utrecht",
+        "tekst_nl": "Vanuit Nieuwegein rijd je examen bij CBR Utrecht, aan de noordkant van de stad. Je rijdt dus elke les een stuk snelweg.",
+        "tekst_en": "From Nieuwegein you take your exam at CBR Utrecht, on the north side of the city. So you drive on the motorway in every lesson.",
+        "punten": [
+          [
+            [
+              "Heenweg",
+              "On the way there"
+            ],
+            "over de A2, langs knooppunt Oudenrijn, en bij Maarssen naar de Zuilense Ring (N230).",
+            "on the A2, past the Oudenrijn interchange, and at Maarssen to the Zuilense Ring (N230)."
+          ],
+          [
+            [
+              "Examengebied",
+              "Exam area"
+            ],
+            "Maarssen, Lage Weide, Zuilen en Overvecht. Groenekan doen we in een andere les.",
+            "Maarssen, Lage Weide, Zuilen and Overvecht. We do Groenekan in another lesson."
+          ],
+          [
+            [
+              "Terugweg",
+              "On the way back"
+            ],
+            "over de A27, langs Rijnsweerd en Lunetten, terug naar Nieuwegein.",
+            "on the A27, past Rijnsweerd and Lunetten, back to Nieuwegein."
+          ]
+        ],
+        "slot_nl": "Zo rijd je in één les een rondje om Utrecht.",
+        "slot_en": "This way you drive a full circle around Utrecht in one lesson.",
+        "kaart": "/kaarten/nieuwegein-cbr-utrecht.webp",
+        "alt": "Kaart: rijles van Nieuwegein naar CBR Utrecht en het oefengebied",
+        "link": "/cbr-utrecht",
+        "link_nl": "Alles over je examen bij CBR Utrecht",
+        "link_en": "All about your exam at CBR Utrecht"
       }
     },
     {
@@ -2888,6 +3074,45 @@
           "nl": "Heb je haast? Dan plannen we 3 tot 5 lessen per week, in een automaat of een schakelauto. Je rijbewijs kan dan binnen 30 tot 45 dagen lukken. Het hangt ook af van de examenplekken bij CBR Utrecht.",
           "en": "In a hurry? Then we plan 3 to 5 lessons a week, in an automatic or a manual car. Your licence can then be done within 30 to 45 days. It also depends on the exam slots at CBR Utrecht."
         }
+      },
+      "examen": {
+        "titel_nl": "Van Houten naar je examen bij CBR Utrecht",
+        "titel_en": "From Houten to your exam at CBR Utrecht",
+        "tekst_nl": "In Houten ken je vooral de Rondweg en rustige woonstraten. In Utrecht-Noord, waar je examen doet, is het drukker. Daarom oefenen we daar veel.",
+        "tekst_en": "In Houten you mainly know the Rondweg and quiet residential streets. Utrecht-Noord, where you take your exam, is busier. That is why we practise there a lot.",
+        "punten": [
+          [
+            [
+              "Heenweg",
+              "On the way there"
+            ],
+            "van de Rondweg naar de A27 en eraf bij Utrecht-Noord.",
+            "from the Rondweg to the A27 and off at Utrecht-Noord."
+          ],
+          [
+            [
+              "Examengebied",
+              "Exam area"
+            ],
+            "Overvecht en Zuilen, met veel fietsers, bussen en drukke kruispunten. Later ook Maarssen, Lage Weide en Groenekan.",
+            "Overvecht and Zuilen, with cyclists, buses and busy junctions. Later also Maarssen, Lage Weide and Groenekan."
+          ],
+          [
+            [
+              "Terugweg",
+              "On the way back"
+            ],
+            "over de A2 en de A12, en dan via de A27 naar Houten.",
+            "on the A2 and the A12, and then via the A27 to Houten."
+          ]
+        ],
+        "slot_nl": "We zetten je weer thuis af in Houten.",
+        "slot_en": "We drop you off at home in Houten again.",
+        "kaart": "/kaarten/houten-cbr-utrecht.webp",
+        "alt": "Kaart: rijles van Houten naar CBR Utrecht en het oefengebied",
+        "link": "/cbr-utrecht",
+        "link_nl": "Alles over je examen bij CBR Utrecht",
+        "link_en": "All about your exam at CBR Utrecht"
       }
     },
     {
@@ -3006,6 +3231,45 @@
           "nl": "Je rijdt 3 tot 5 lessen per week, in een automaat of een schakelauto. Zo kan je rijbewijs binnen 30 tot 45 dagen lukken.",
           "en": "You drive 3 to 5 lessons a week, in an automatic or a manual car. That way your licence can be done within 30 to 45 days."
         }
+      },
+      "examen": {
+        "titel_nl": "Van IJsselstein naar je examen bij CBR Utrecht",
+        "titel_en": "From IJsselstein to your exam at CBR Utrecht",
+        "tekst_nl": "IJsselstein ligt ten zuiden van Utrecht, het examencentrum juist in het noorden. De rit ernaartoe gebruiken we om te oefenen.",
+        "tekst_en": "IJsselstein is south of Utrecht, and the exam centre is in the north. We use the drive there to practise.",
+        "punten": [
+          [
+            [
+              "Heenweg",
+              "On the way there"
+            ],
+            "de A2 op en doorrijden tot Maarssen. Je oefent invoegen, inhalen en afstand houden.",
+            "onto the A2 and on to Maarssen. You practise joining, overtaking and keeping your distance."
+          ],
+          [
+            [
+              "Examengebied",
+              "Exam area"
+            ],
+            "Lage Weide en Maarssen liggen het dichtst bij de afrit. Daarna volgen Zuilen, Overvecht en Groenekan.",
+            "Lage Weide and Maarssen are closest to the exit. Then Zuilen, Overvecht and Groenekan follow."
+          ],
+          [
+            [
+              "Terugweg",
+              "On the way back"
+            ],
+            "dwars door Utrecht en Nieuwegein, zonder snelweg.",
+            "right through Utrecht and Nieuwegein, without the motorway."
+          ]
+        ],
+        "slot_nl": "Heen de snelweg, terug de stad. Daarna sta je weer voor je eigen deur in IJsselstein.",
+        "slot_en": "The motorway there, the city on the way back. Then you are back at your own door in IJsselstein.",
+        "kaart": "/kaarten/ijsselstein-cbr-utrecht.webp",
+        "alt": "Kaart: rijles van IJsselstein naar CBR Utrecht en het oefengebied",
+        "link": "/cbr-utrecht",
+        "link_nl": "Alles over je examen bij CBR Utrecht",
+        "link_en": "All about your exam at CBR Utrecht"
       }
     },
     {
@@ -3124,6 +3388,45 @@
           "nl": "Snel je rijbewijs halen? Met 3 tot 5 lessen per week oefen je vaak kort na elkaar en onthoud je meer. Binnen 30 tot 45 dagen is mogelijk, met examen bij CBR Utrecht.",
           "en": "Want your licence fast? With 3 to 5 lessons a week you practise often in a short time and remember more. Within 30 to 45 days is possible, with your exam at CBR Utrecht."
         }
+      },
+      "examen": {
+        "titel_nl": "Van Maarssen naar je examen bij CBR Utrecht",
+        "titel_en": "From Maarssen to your exam at CBR Utrecht",
+        "tekst_nl": "Maarssen hoort bij het gebied waar we oefenen voor CBR Utrecht. De straten in je eigen wijk kun je dus ook op je examen tegenkomen.",
+        "tekst_en": "Maarssen is part of the area where we practise for CBR Utrecht. So you may also drive through your own neighbourhood in your exam.",
+        "punten": [
+          [
+            [
+              "Heenweg",
+              "On the way there"
+            ],
+            "van Maarssen over de Zuilense Ring (N230) naar Overvecht, waar het CBR staat.",
+            "from Maarssen on the Zuilense Ring (N230) to Overvecht, where the CBR is."
+          ],
+          [
+            [
+              "Examengebied",
+              "Exam area"
+            ],
+            "Maarssen, Lage Weide, Zuilen en Overvecht. In andere lessen ook Groenekan en de A27.",
+            "Maarssen, Lage Weide, Zuilen and Overvecht. In other lessons also Groenekan and the A27."
+          ],
+          [
+            [
+              "Terugweg",
+              "On the way back"
+            ],
+            "over de Amsterdamsestraatweg door Zuilen, met veel fietsers en verkeerslichten.",
+            "along Amsterdamsestraatweg through Zuilen, with many cyclists and traffic lights."
+          ]
+        ],
+        "slot_nl": "Heen rijd je door, terug moet je goed opletten. Allebei heb je nodig op je examen.",
+        "slot_en": "There you drive on smoothly, on the way back you have to watch closely. You need both in your exam.",
+        "kaart": "/kaarten/maarssen-cbr-utrecht.webp",
+        "alt": "Kaart: rijles van Maarssen naar CBR Utrecht en het oefengebied",
+        "link": "/cbr-utrecht",
+        "link_nl": "Alles over je examen bij CBR Utrecht",
+        "link_en": "All about your exam at CBR Utrecht"
       }
     },
     {
