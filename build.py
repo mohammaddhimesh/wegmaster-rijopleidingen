@@ -1080,7 +1080,9 @@ def regioblok(S, R, plaatsen, d):
              + "".join(lnk(f"/rijschool-{x}", NAMEN[x]) for x in STRUCTUUR[r]) + '</div>\n'
              + '<div class="city-near"><span data-nl="Bekijk ook:" data-en="See also:">Bekijk ook:</span> '
              + (lnk(f"/spoedcursus-{r}", "Spoedcursus " + REGIO_KORT[r], "Intensive course " + REGIO_KORT[r]) if ander == "spoedcursus"
-                else lnk(f"/automaat-rijles-{r}", "Automaat rijles " + REGIO_KORT[r], "Automatic lessons " + REGIO_KORT[r])) + '</div>\n')
+                else lnk(f"/automaat-rijles-{r}", "Automaat rijles " + REGIO_KORT[r], "Automatic lessons " + REGIO_KORT[r]))
+             + (lnk("/blog-automaat-of-schakelaar", "Automaat of schakelauto?", "Automatic or manual? (Dutch)") if ander == "spoedcursus"
+                else lnk("/blog-spoedcursus-rijbewijs", "Hoe werkt een spoedcursus?", "How an intensive course works (Dutch)")) + '</div>\n')
     return (
         f'<section class="city-sec" id="{S["id"]}"><div class="container">\n'
         + (t("span", S["badge"], ' class="auto-badge"') if S.get("badge") else "")
