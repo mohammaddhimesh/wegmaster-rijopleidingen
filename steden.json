@@ -48,6 +48,12 @@
           "a_nl": "Dat verschilt per leerling. Tijdens je proefles kijkt je instructeur hoe je rijdt en welk pakket bij je past. Ben je net begonnen, dan is ons pakket van 40 lessen het meest gekozen.",
           "q_en": "How many driving lessons do I need?",
           "a_en": "That differs per student. During your trial lesson your instructor sees how you drive and which package suits you. If you are just starting, our 40-lesson package is chosen most."
+        },
+        {
+          "q_nl": "Kan ik in Amersfoort rijles in het Engels krijgen?",
+          "a_nl": "Ja, in een automaat of een schakelauto. Geef bij je aanmelding aan dat je de uitleg in het Engels wilt.",
+          "q_en": "Can I take driving lessons in English in Amersfoort?",
+          "a_en": "Yes, in an automatic or a manual car. Just mention that you would like the lessons in English when you sign up."
         }
       ],
       "buren": [
@@ -104,8 +110,8 @@
         52.1733,
         5.2917
       ],
-      "intro_nl": "Je praktijkexamen doe je bij CBR Leusden, in dezelfde lesauto waarin je les hebt gehad. Zo is niets nieuw op de grote dag. Meld je vandaag aan en je rijdt binnen 1 à 2 dagen je eerste les.",
-      "intro_en": "You take your practical exam at CBR Leusden, in the same lesson car you practised in. So nothing is new on the big day. Sign up today and you drive your first lesson within 1 to 2 days.",
+      "intro_nl": "Wij geven rijles in Soest, in een automaat of een schakelauto. Je praktijkexamen doe je bij CBR Leusden, in dezelfde lesauto waarin je les hebt gehad. Zo is niets nieuw op de grote dag. Meld je vandaag aan en je rijdt binnen 1 à 2 dagen je eerste les.",
+      "intro_en": "We teach driving lessons in Soest, in an automatic or a manual car. You take your practical exam at CBR Leusden, in the same lesson car you practised in. So nothing is new on the big day. Sign up today and you drive your first lesson within 1 to 2 days.",
       "faq": [
         {
           "q_nl": "Halen jullie mij op in Soest?",
@@ -136,6 +142,12 @@
           "a_nl": "De meeste leerlingen kunnen na ongeveer 3 maanden afrijden.",
           "q_en": "How long does it take before I can take my driving test?",
           "a_en": "Most students are ready for their test after about 3 months."
+        },
+        {
+          "q_nl": "Kan ik in Soest rijles in het Engels krijgen?",
+          "a_nl": "Ja, in een automaat of een schakelauto. Geef bij je aanmelding aan dat je de uitleg in het Engels wilt.",
+          "q_en": "Can I take driving lessons in English in Soest?",
+          "a_en": "Yes, in an automatic or a manual car. Just mention that you would like the lessons in English when you sign up."
         }
       ],
       "buren": [
@@ -156,14 +168,14 @@
         "automaat": {
           "kop_nl": "Automaat rijles in Soest",
           "kop_en": "Automatic lessons in Soest",
-          "nl": "Leer rijden zonder koppeling en schakelen, zodat je alleen op het verkeer let. Wij halen je thuis op in Soest. Je doet examen bij CBR Leusden, in dezelfde automaat waarin je lest.",
-          "en": "Learn to drive without clutch and gears, so you only focus on the traffic. We pick you up at home in Soest. You take your exam at CBR Leusden, in the same automatic you practise in."
+          "nl": "Over de A28 naar Leusden en over de Birkstraat terug naar Soest: in een automaat let je alleen op de weg. Je hoeft niet te schakelen en niet te koppelen.",
+          "en": "Along the A28 to Leusden and back to Soest on Birkstraat: in an automatic you only watch the road. No gears and no clutch."
         },
         "spoed": {
           "kop_nl": "Spoedcursus rijbewijs in Soest",
           "kop_en": "Intensive course in Soest",
-          "nl": "Snel je rijbewijs halen? Met 3 tot 5 lessen per week oefen je vaak kort na elkaar en onthoud je meer. Binnen 30 tot 45 dagen is mogelijk, met examen bij CBR Leusden.",
-          "en": "Want your licence fast? With 3 to 5 lessons a week you practise often in a short time and remember more. Within 30 to 45 days is possible, with your exam at CBR Leusden."
+          "nl": "Heb je je rijbewijs snel nodig? Dan rijd je vanuit Soest meerdere keren per week naar het examengebied. Wat je maandag leert in Randenbroek, oefen je een paar dagen later weer.",
+          "en": "Need your licence soon? Then you drive from Soest to the exam area several times a week. What you learn in Randenbroek on Monday, you practise again a few days later."
         }
       },
       "examen": {
@@ -215,8 +227,8 @@
         52.2203,
         5.4864
       ],
-      "intro_nl": "Je praktijkexamen doe je bij CBR Leusden, in dezelfde lesauto waarin je les hebt gehad. Zo is niets nieuw op de grote dag. Meld je vandaag aan en je rijdt binnen 1 à 2 dagen je eerste les.",
-      "intro_en": "You take your practical exam at CBR Leusden, in the same lesson car you practised in. So nothing is new on the big day. Sign up today and you drive your first lesson within 1 to 2 days.",
+      "intro_nl": "Wij geven rijles in Nijkerk, in een automaat of een schakelauto. Je praktijkexamen doe je bij CBR Leusden, in dezelfde lesauto waarin je les hebt gehad. Zo is niets nieuw op de grote dag. Meld je vandaag aan en je rijdt binnen 1 à 2 dagen je eerste les.",
+      "intro_en": "We teach driving lessons in Nijkerk, in an automatic or a manual car. You take your practical exam at CBR Leusden, in the same lesson car you practised in. So nothing is new on the big day. Sign up today and you drive your first lesson within 1 to 2 days.",
       "faq": [
         {
           "q_nl": "Halen jullie mij op in Nijkerk?",
@@ -247,6 +259,12 @@
           "a_nl": "De meeste leerlingen kunnen na ongeveer 3 maanden afrijden.",
           "q_en": "How long does it take before I can take my driving test?",
           "a_en": "Most students are ready for their test after about 3 months."
+        },
+        {
+          "q_nl": "Kan ik in Nijkerk rijles in het Engels krijgen?",
+          "a_nl": "Ja, in een automaat of een schakelauto. Geef bij je aanmelding aan dat je de uitleg in het Engels wilt.",
+          "q_en": "Can I take driving lessons in English in Nijkerk?",
+          "a_en": "Yes, in an automatic or a manual car. Just mention that you would like the lessons in English when you sign up."
         }
       ],
       "buren": [
@@ -267,14 +285,14 @@
         "automaat": {
           "kop_nl": "Automaat rijles in Nijkerk",
           "kop_en": "Automatic lessons in Nijkerk",
-          "nl": "Leer rijden zonder koppeling en schakelen, zodat je alleen op het verkeer let. Wij halen je thuis op in Nijkerk. Je doet examen bij CBR Leusden, in dezelfde automaat waarin je lest.",
-          "en": "Learn to drive without clutch and gears, so you only focus on the traffic. We pick you up at home in Nijkerk. You take your exam at CBR Leusden, in the same automatic you practise in."
+          "nl": "Bij knooppunt Hoevelaken gebeurt er veel tegelijk. Dan is het fijn dat je in een automaat niet ook nog hoeft te schakelen. Vanuit Nijkerk rijd je er in bijna elke les langs.",
+          "en": "A lot happens at once at the Hoevelaken interchange. It helps that you don't have to change gear in an automatic. From Nijkerk you pass it in almost every lesson."
         },
         "spoed": {
           "kop_nl": "Spoedcursus rijbewijs in Nijkerk",
           "kop_en": "Intensive course in Nijkerk",
-          "nl": "Snel je rijbewijs halen? Met 3 tot 5 lessen per week oefen je vaak kort na elkaar en onthoud je meer. Binnen 30 tot 45 dagen is mogelijk, met examen bij CBR Leusden.",
-          "en": "Want your licence fast? With 3 to 5 lessons a week you practise often in a short time and remember more. Within 30 to 45 days is possible, with your exam at CBR Leusden."
+          "nl": "De rit van Nijkerk naar Leusden is een les op zich. Rijd je die een paar keer per week, dan voelt de A28 al snel gewoon. Daarom werkt een spoedcursus hier goed.",
+          "en": "The drive from Nijkerk to Leusden is a lesson in itself. If you drive it a few times a week, the A28 soon feels normal. That is why an intensive course works well here."
         }
       },
       "examen": {
@@ -326,8 +344,8 @@
         52.1326,
         5.429
       ],
-      "intro_nl": "Je praktijkexamen doe je gewoon in Leusden, bij CBR Leusden, in dezelfde lesauto waarin je les hebt gehad. Zo is niets nieuw op de grote dag. Meld je vandaag aan en je rijdt binnen 1 à 2 dagen je eerste les.",
-      "intro_en": "You take your practical exam right here in Leusden, at CBR Leusden, in the same lesson car you practised in. So nothing is new on the big day. Sign up today and you drive your first lesson within 1 to 2 days.",
+      "intro_nl": "Wij geven rijles in Leusden, in een automaat of een schakelauto. Je praktijkexamen doe je gewoon in Leusden, bij CBR Leusden, in dezelfde lesauto waarin je les hebt gehad. Zo is niets nieuw op de grote dag. Meld je vandaag aan en je rijdt binnen 1 à 2 dagen je eerste les.",
+      "intro_en": "We teach driving lessons in Leusden, in an automatic or a manual car. You take your practical exam right here in Leusden, at CBR Leusden, in the same lesson car you practised in. So nothing is new on the big day. Sign up today and you drive your first lesson within 1 to 2 days.",
       "faq": [
         {
           "q_nl": "Halen jullie mij op in Leusden?",
@@ -358,6 +376,12 @@
           "a_nl": "De meeste leerlingen kunnen na ongeveer 3 maanden afrijden.",
           "q_en": "How long does it take before I can take my driving test?",
           "a_en": "Most students are ready for their test after about 3 months."
+        },
+        {
+          "q_nl": "Kan ik in Leusden rijles in het Engels krijgen?",
+          "a_nl": "Ja, in een automaat of een schakelauto. Geef bij je aanmelding aan dat je de uitleg in het Engels wilt.",
+          "q_en": "Can I take driving lessons in English in Leusden?",
+          "a_en": "Yes, in an automatic or a manual car. Just mention that you would like the lessons in English when you sign up."
         }
       ],
       "buren": [
@@ -378,14 +402,14 @@
         "automaat": {
           "kop_nl": "Automaat rijles in Leusden",
           "kop_en": "Automatic lessons in Leusden",
-          "nl": "In een automaat hoef je niet te schakelen. Dat rijdt rustiger, vooral in de file en in druk verkeer. Je krijgt les van een instructeur die alleen automaatles geeft. Wij halen je thuis op in Leusden en je rijdt examen bij CBR Leusden.",
-          "en": "In an automatic you don't have to change gears. That is calmer, especially in traffic jams and busy traffic. Your instructor only teaches in an automatic. We pick you up at home in Leusden and you take your exam at CBR Leusden."
+          "nl": "Je begint in je eigen wijk in Leusden, zonder koppeling en zonder schakelen. Zo heb je al in je eerste lessen tijd om goed om je heen te kijken.",
+          "en": "You start in your own neighbourhood in Leusden, without clutch and without gears. So even in your first lessons you have time to look around properly."
         },
         "spoed": {
           "kop_nl": "Spoedcursus rijbewijs in Leusden",
           "kop_en": "Intensive course in Leusden",
-          "nl": "Heb je haast? Dan plannen we 3 tot 5 lessen per week, in een automaat of een schakelauto. Je rijbewijs kan dan binnen 30 tot 45 dagen lukken. Het hangt ook af van de examenplekken bij CBR Leusden.",
-          "en": "In a hurry? Then we plan 3 to 5 lessons a week, in an automatic or a manual car. Your licence can then be done within 30 to 45 days. It also depends on the exam slots at CBR Leusden."
+          "nl": "In Leusden woon je al in het examengebied. Je verliest dus geen lestijd met reizen. Dat scheelt, zeker als je meerdere lessen per week rijdt.",
+          "en": "In Leusden you already live in the exam area. So you lose no lesson time on travelling. That helps, especially when you drive several lessons a week."
         }
       },
       "examen": {
@@ -437,8 +461,8 @@
         52.175,
         5.458
       ],
-      "intro_nl": "Je praktijkexamen doe je bij CBR Leusden, in dezelfde lesauto waarin je les hebt gehad. Zo is niets nieuw op de grote dag. Meld je vandaag aan en je rijdt binnen 1 à 2 dagen je eerste les.",
-      "intro_en": "You take your practical exam at CBR Leusden, in the same lesson car you practised in. So nothing is new on the big day. Sign up today and you drive your first lesson within 1 to 2 days.",
+      "intro_nl": "Wij geven rijles in Hoevelaken, in een automaat of een schakelauto. Je praktijkexamen doe je bij CBR Leusden, in dezelfde lesauto waarin je les hebt gehad. Zo is niets nieuw op de grote dag. Meld je vandaag aan en je rijdt binnen 1 à 2 dagen je eerste les.",
+      "intro_en": "We teach driving lessons in Hoevelaken, in an automatic or a manual car. You take your practical exam at CBR Leusden, in the same lesson car you practised in. So nothing is new on the big day. Sign up today and you drive your first lesson within 1 to 2 days.",
       "faq": [
         {
           "q_nl": "Halen jullie mij op in Hoevelaken?",
@@ -469,6 +493,12 @@
           "a_nl": "De meeste leerlingen kunnen na ongeveer 3 maanden afrijden.",
           "q_en": "How long does it take before I can take my driving test?",
           "a_en": "Most students are ready for their test after about 3 months."
+        },
+        {
+          "q_nl": "Kan ik in Hoevelaken rijles in het Engels krijgen?",
+          "a_nl": "Ja, in een automaat of een schakelauto. Geef bij je aanmelding aan dat je de uitleg in het Engels wilt.",
+          "q_en": "Can I take driving lessons in English in Hoevelaken?",
+          "a_en": "Yes, in an automatic or a manual car. Just mention that you would like the lessons in English when you sign up."
         }
       ],
       "buren": [
@@ -489,14 +519,14 @@
         "automaat": {
           "kop_nl": "Automaat rijles in Hoevelaken",
           "kop_en": "Automatic lessons in Hoevelaken",
-          "nl": "Rijles in een automaat is vaak makkelijker om mee te beginnen: geen koppeling, geen versnellingen. Wij halen je thuis op in Hoevelaken. Je praktijkexamen rijd je in dezelfde automaat, bij CBR Leusden.",
-          "en": "Lessons in an automatic are often easier to start with: no clutch, no gears. We pick you up at home in Hoevelaken. You drive your practical exam in the same automatic, at CBR Leusden."
+          "nl": "Voorsorteren tussen de A1 en de A28 vraagt je volle aandacht. In een automaat rijd je vanuit Hoevelaken rustig mee en kies je op tijd je rijstrook.",
+          "en": "Choosing your lane between the A1 and the A28 takes your full attention. In an automatic you drive calmly from Hoevelaken and pick your lane in time."
         },
         "spoed": {
           "kop_nl": "Spoedcursus rijbewijs in Hoevelaken",
           "kop_en": "Intensive course in Hoevelaken",
-          "nl": "Je rijdt 3 tot 5 lessen per week, in een automaat of een schakelauto. Zo kan je rijbewijs binnen 30 tot 45 dagen lukken.",
-          "en": "You drive 3 to 5 lessons a week, in an automatic or a manual car. That way your licence can be done within 30 to 45 days."
+          "nl": "Hoevelaken hoort bij het examengebied van CBR Leusden. Met meerdere lessen per week ken je het dorp, het knooppunt en de wijken van Amersfoort sneller.",
+          "en": "Hoevelaken is part of the exam area of CBR Leusden. With several lessons a week you get to know the village, the interchange and the districts of Amersfoort sooner."
         }
       },
       "examen": {
@@ -548,8 +578,8 @@
         52.0893,
         5.2337
       ],
-      "intro_nl": "Je praktijkexamen doe je bij CBR Utrecht, in dezelfde lesauto waarin je les hebt gehad. Zo is niets nieuw op de grote dag. Meld je vandaag aan en je rijdt binnen 1 à 2 dagen je eerste les.",
-      "intro_en": "You take your practical exam at CBR Utrecht, in the same lesson car you practised in. So nothing is new on the big day. Sign up today and you drive your first lesson within 1 to 2 days.",
+      "intro_nl": "Wij geven rijles in Zeist, in een automaat of een schakelauto. Je praktijkexamen doe je bij CBR Utrecht, in dezelfde lesauto waarin je les hebt gehad. Zo is niets nieuw op de grote dag. Meld je vandaag aan en je rijdt binnen 1 à 2 dagen je eerste les.",
+      "intro_en": "We teach driving lessons in Zeist, in an automatic or a manual car. You take your practical exam at CBR Utrecht, in the same lesson car you practised in. So nothing is new on the big day. Sign up today and you drive your first lesson within 1 to 2 days.",
       "faq": [
         {
           "q_nl": "Halen jullie mij op in Zeist?",
@@ -604,14 +634,14 @@
         "automaat": {
           "kop_nl": "Automaat rijles in Zeist",
           "kop_en": "Automatic lessons in Zeist",
-          "nl": "Leer rijden zonder koppeling en schakelen, zodat je alleen op het verkeer let. Wij halen je thuis op in Zeist. Je doet examen bij CBR Utrecht, in dezelfde automaat waarin je lest.",
-          "en": "Learn to drive without clutch and gears, so you only focus on the traffic. We pick you up at home in Zeist. You take your exam at CBR Utrecht, in the same automatic you practise in."
+          "nl": "Van de rustige lanen in Zeist naar de drukke A28 en knooppunt Rijnsweerd. In een automaat hoef je niet te schakelen en let je alleen op het verkeer.",
+          "en": "From the quiet avenues in Zeist to the busy A28 and the Rijnsweerd interchange. In an automatic you don't change gear and only watch the traffic."
         },
         "spoed": {
           "kop_nl": "Spoedcursus rijbewijs in Zeist",
           "kop_en": "Intensive course in Zeist",
-          "nl": "Snel je rijbewijs halen? Met 3 tot 5 lessen per week oefen je vaak kort na elkaar en onthoud je meer. Binnen 30 tot 45 dagen is mogelijk, met examen bij CBR Utrecht.",
-          "en": "Want your licence fast? With 3 to 5 lessons a week you practise often in a short time and remember more. Within 30 to 45 days is possible, with your exam at CBR Utrecht."
+          "nl": "Met meerdere lessen per week rijd je de Zuilense Ring en Overvecht kort na elkaar. Zo onthoud je beter wat je in de vorige les hebt geleerd.",
+          "en": "With several lessons a week you drive the Zuilense Ring and Overvecht in quick succession. So you remember better what you learned in the previous lesson."
         }
       },
       "examen": {
@@ -663,8 +693,8 @@
         52.2117,
         5.2878
       ],
-      "intro_nl": "Je praktijkexamen doe je bij CBR Eemnes, in dezelfde lesauto waarin je les hebt gehad. Zo is niets nieuw op de grote dag. Meld je vandaag aan en je rijdt binnen 1 à 2 dagen je eerste les.",
-      "intro_en": "You take your practical exam at CBR Eemnes, in the same lesson car you practised in. So nothing is new on the big day. Sign up today and you drive your first lesson within 1 to 2 days.",
+      "intro_nl": "Wij geven rijles in Baarn, in een automaat of een schakelauto. Je praktijkexamen doe je bij CBR Eemnes, in dezelfde lesauto waarin je les hebt gehad. Zo is niets nieuw op de grote dag. Meld je vandaag aan en je rijdt binnen 1 à 2 dagen je eerste les.",
+      "intro_en": "We teach driving lessons in Baarn, in an automatic or a manual car. You take your practical exam at CBR Eemnes, in the same lesson car you practised in. So nothing is new on the big day. Sign up today and you drive your first lesson within 1 to 2 days.",
       "faq": [
         {
           "q_nl": "Halen jullie mij op in Baarn?",
@@ -719,14 +749,14 @@
         "automaat": {
           "kop_nl": "Automaat rijles in Baarn",
           "kop_en": "Automatic lessons in Baarn",
-          "nl": "Leer rijden zonder koppeling en schakelen, zodat je alleen op het verkeer let. Wij halen je thuis op in Baarn. Je doet examen bij CBR Eemnes, in dezelfde automaat waarin je lest.",
-          "en": "Learn to drive without clutch and gears, so you only focus on the traffic. We pick you up at home in Baarn. You take your exam at CBR Eemnes, in the same automatic you practise in."
+          "nl": "Van de A1 naar de A27 en er weer af bij Eemnes. Vanuit Baarn wissel je snel van weg. Fijn als je dan niet ook nog hoeft te schakelen.",
+          "en": "From the A1 to the A27 and off again at Eemnes. From Baarn you change roads quickly. It is nice not having to change gear as well."
         },
         "spoed": {
           "kop_nl": "Spoedcursus rijbewijs in Baarn",
           "kop_en": "Intensive course in Baarn",
-          "nl": "Je rijdt 3 tot 5 lessen per week, in een automaat of een schakelauto. Zo kan je rijbewijs binnen 30 tot 45 dagen lukken.",
-          "en": "You drive 3 to 5 lessons a week, in an automatic or a manual car. That way your licence can be done within 30 to 45 days."
+          "nl": "Baarn is zelf een deel van het examengebied. Bij een spoedcursus rijden we de ene dag in Baarn en Eemnes en de andere dag in Hilversum of Huizen.",
+          "en": "Baarn itself is part of the exam area. With an intensive course we drive in Baarn and Eemnes one day and in Hilversum or Huizen the next."
         }
       },
       "examen": {
@@ -778,8 +808,8 @@
         52.244,
         5.379
       ],
-      "intro_nl": "Je praktijkexamen doe je bij CBR Leusden, in dezelfde lesauto waarin je les hebt gehad. Zo is niets nieuw op de grote dag. Meld je vandaag aan en je rijdt binnen 1 à 2 dagen je eerste les.",
-      "intro_en": "You take your practical exam at CBR Leusden, in the same lesson car you practised in. So nothing is new on the big day. Sign up today and you drive your first lesson within 1 to 2 days.",
+      "intro_nl": "Wij geven rijles in Bunschoten-Spakenburg, in een automaat of een schakelauto. Je praktijkexamen doe je bij CBR Leusden, in dezelfde lesauto waarin je les hebt gehad. Zo is niets nieuw op de grote dag. Meld je vandaag aan en je rijdt binnen 1 à 2 dagen je eerste les.",
+      "intro_en": "We teach driving lessons in Bunschoten-Spakenburg, in an automatic or a manual car. You take your practical exam at CBR Leusden, in the same lesson car you practised in. So nothing is new on the big day. Sign up today and you drive your first lesson within 1 to 2 days.",
       "faq": [
         {
           "q_nl": "Halen jullie mij op in Bunschoten-Spakenburg?",
@@ -810,6 +840,12 @@
           "a_nl": "De meeste leerlingen kunnen na ongeveer 3 maanden afrijden.",
           "q_en": "How long does it take before I can take my driving test?",
           "a_en": "Most students are ready for their test after about 3 months."
+        },
+        {
+          "q_nl": "Kan ik in Bunschoten-Spakenburg rijles in het Engels krijgen?",
+          "a_nl": "Ja, in een automaat of een schakelauto. Geef bij je aanmelding aan dat je de uitleg in het Engels wilt.",
+          "q_en": "Can I take driving lessons in English in Bunschoten-Spakenburg?",
+          "a_en": "Yes, in an automatic or a manual car. Just mention that you would like the lessons in English when you sign up."
         }
       ],
       "buren": [
@@ -830,14 +866,14 @@
         "automaat": {
           "kop_nl": "Automaat rijles in Bunschoten-Spakenburg",
           "kop_en": "Automatic lessons in Bunschoten-Spakenburg",
-          "nl": "In een automaat hoef je niet te schakelen. Dat rijdt rustiger, vooral in de file en in druk verkeer. Je krijgt les van een instructeur die alleen automaatles geeft. Wij halen je thuis op in Bunschoten-Spakenburg en je rijdt examen bij CBR Leusden.",
-          "en": "In an automatic you don't have to change gears. That is calmer, especially in traffic jams and busy traffic. Your instructor only teaches in an automatic. We pick you up at home in Bunschoten-Spakenburg and you take your exam at CBR Leusden."
+          "nl": "Van de stille polderweg naar het drukke verkeer in Amersfoort: dat is een grote stap. Zonder schakelen wordt die stap een stuk kleiner.",
+          "en": "From the quiet polder road to the busy traffic in Amersfoort: that is a big step. Without gears that step becomes a lot smaller."
         },
         "spoed": {
           "kop_nl": "Spoedcursus rijbewijs in Bunschoten-Spakenburg",
           "kop_en": "Intensive course in Bunschoten-Spakenburg",
-          "nl": "Heb je haast? Dan plannen we 3 tot 5 lessen per week, in een automaat of een schakelauto. Je rijbewijs kan dan binnen 30 tot 45 dagen lukken. Het hangt ook af van de examenplekken bij CBR Leusden.",
-          "en": "In a hurry? Then we plan 3 to 5 lessons a week, in an automatic or a manual car. Your licence can then be done within 30 to 45 days. It also depends on the exam slots at CBR Leusden."
+          "nl": "Vanuit Bunschoten-Spakenburg verdelen we het examengebied over je week: de ene les Hoevelaken en Liendert, de volgende Randenbroek en Leusden.",
+          "en": "From Bunschoten-Spakenburg we spread the exam area over your week: Hoevelaken and Liendert in one lesson, Randenbroek and Leusden in the next."
         }
       },
       "examen": {
@@ -889,8 +925,8 @@
         52.0806,
         5.4167
       ],
-      "intro_nl": "Je praktijkexamen doe je bij CBR Leusden, in dezelfde lesauto waarin je les hebt gehad. Zo is niets nieuw op de grote dag. Meld je vandaag aan en je rijdt binnen 1 à 2 dagen je eerste les.",
-      "intro_en": "You take your practical exam at CBR Leusden, in the same lesson car you practised in. So nothing is new on the big day. Sign up today and you drive your first lesson within 1 to 2 days.",
+      "intro_nl": "Wij geven rijles in Woudenberg, in een automaat of een schakelauto. Je praktijkexamen doe je bij CBR Leusden, in dezelfde lesauto waarin je les hebt gehad. Zo is niets nieuw op de grote dag. Meld je vandaag aan en je rijdt binnen 1 à 2 dagen je eerste les.",
+      "intro_en": "We teach driving lessons in Woudenberg, in an automatic or a manual car. You take your practical exam at CBR Leusden, in the same lesson car you practised in. So nothing is new on the big day. Sign up today and you drive your first lesson within 1 to 2 days.",
       "faq": [
         {
           "q_nl": "Halen jullie mij op in Woudenberg?",
@@ -921,6 +957,12 @@
           "a_nl": "De meeste leerlingen kunnen na ongeveer 3 maanden afrijden.",
           "q_en": "How long does it take before I can take my driving test?",
           "a_en": "Most students are ready for their test after about 3 months."
+        },
+        {
+          "q_nl": "Kan ik in Woudenberg rijles in het Engels krijgen?",
+          "a_nl": "Ja, in een automaat of een schakelauto. Geef bij je aanmelding aan dat je de uitleg in het Engels wilt.",
+          "q_en": "Can I take driving lessons in English in Woudenberg?",
+          "a_en": "Yes, in an automatic or a manual car. Just mention that you would like the lessons in English when you sign up."
         }
       ],
       "buren": [
@@ -941,14 +983,14 @@
         "automaat": {
           "kop_nl": "Automaat rijles in Woudenberg",
           "kop_en": "Automatic lessons in Woudenberg",
-          "nl": "Rijles in een automaat is vaak makkelijker om mee te beginnen: geen koppeling, geen versnellingen. Wij halen je thuis op in Woudenberg. Je praktijkexamen rijd je in dezelfde automaat, bij CBR Leusden.",
-          "en": "Lessons in an automatic are often easier to start with: no clutch, no gears. We pick you up at home in Woudenberg. You drive your practical exam in the same automatic, at CBR Leusden."
+          "nl": "Op de N226 leer je op snelheid rijden, met bochten en tegenliggers. In een automaat houd je beide handen aan het stuur en je ogen op de weg.",
+          "en": "On the N226 you learn to drive at speed, with bends and oncoming traffic. In an automatic you keep both hands on the wheel and your eyes on the road."
         },
         "spoed": {
           "kop_nl": "Spoedcursus rijbewijs in Woudenberg",
           "kop_en": "Intensive course in Woudenberg",
-          "nl": "Je rijdt 3 tot 5 lessen per week, in een automaat of een schakelauto. Zo kan je rijbewijs binnen 30 tot 45 dagen lukken.",
-          "en": "You drive 3 to 5 lessons a week, in an automatic or a manual car. That way your licence can be done within 30 to 45 days."
+          "nl": "Vanuit Woudenberg ben je zonder snelweg in Leusden. Zo houd je in elke les tijd over voor het examengebied. Handig als je in korte tijd veel wilt oefenen.",
+          "en": "From Woudenberg you reach Leusden without the motorway. So every lesson leaves time for the exam area. Handy if you want to practise a lot in a short time."
         }
       },
       "examen": {
@@ -1000,8 +1042,8 @@
         52.1186,
         5.2875
       ],
-      "intro_nl": "Je praktijkexamen doe je bij CBR Leusden, in dezelfde lesauto waarin je les hebt gehad. Zo is niets nieuw op de grote dag. Meld je vandaag aan en je rijdt binnen 1 à 2 dagen je eerste les.",
-      "intro_en": "You take your practical exam at CBR Leusden, in the same lesson car you practised in. So nothing is new on the big day. Sign up today and you drive your first lesson within 1 to 2 days.",
+      "intro_nl": "Wij geven rijles in Soesterberg, in een automaat of een schakelauto. Je praktijkexamen doe je bij CBR Leusden, in dezelfde lesauto waarin je les hebt gehad. Zo is niets nieuw op de grote dag. Meld je vandaag aan en je rijdt binnen 1 à 2 dagen je eerste les.",
+      "intro_en": "We teach driving lessons in Soesterberg, in an automatic or a manual car. You take your practical exam at CBR Leusden, in the same lesson car you practised in. So nothing is new on the big day. Sign up today and you drive your first lesson within 1 to 2 days.",
       "faq": [
         {
           "q_nl": "Halen jullie mij op in Soesterberg?",
@@ -1032,6 +1074,12 @@
           "a_nl": "De meeste leerlingen kunnen na ongeveer 3 maanden afrijden.",
           "q_en": "How long does it take before I can take my driving test?",
           "a_en": "Most students are ready for their test after about 3 months."
+        },
+        {
+          "q_nl": "Kan ik in Soesterberg rijles in het Engels krijgen?",
+          "a_nl": "Ja, in een automaat of een schakelauto. Geef bij je aanmelding aan dat je de uitleg in het Engels wilt.",
+          "q_en": "Can I take driving lessons in English in Soesterberg?",
+          "a_en": "Yes, in an automatic or a manual car. Just mention that you would like the lessons in English when you sign up."
         }
       ],
       "buren": [
@@ -1052,14 +1100,14 @@
         "automaat": {
           "kop_nl": "Automaat rijles in Soesterberg",
           "kop_en": "Automatic lessons in Soesterberg",
-          "nl": "Leer rijden zonder koppeling en schakelen, zodat je alleen op het verkeer let. Wij halen je thuis op in Soesterberg. Je doet examen bij CBR Leusden, in dezelfde automaat waarin je lest.",
-          "en": "Learn to drive without clutch and gears, so you only focus on the traffic. We pick you up at home in Soesterberg. You take your exam at CBR Leusden, in the same automatic you practise in."
+          "nl": "Vanuit Soesterberg zit je zo op de A28. Invoegen is makkelijker als je alleen gas hoeft te geven en in je spiegels kijkt. Dat is het voordeel van een automaat.",
+          "en": "From Soesterberg you are on the A28 in no time. Merging is easier when you only have to accelerate and check your mirrors. That is the advantage of an automatic."
         },
         "spoed": {
           "kop_nl": "Spoedcursus rijbewijs in Soesterberg",
           "kop_en": "Intensive course in Soesterberg",
-          "nl": "Snel je rijbewijs halen? Met 3 tot 5 lessen per week oefen je vaak kort na elkaar en onthoud je meer. Binnen 30 tot 45 dagen is mogelijk, met examen bij CBR Leusden.",
-          "en": "Want your licence fast? With 3 to 5 lessons a week you practise often in a short time and remember more. Within 30 to 45 days is possible, with your exam at CBR Leusden."
+          "nl": "In één rechte lijn naar Leusden: vanuit Soesterberg zijn we snel in het examengebied. Met meerdere lessen per week pakken we steeds een andere wijk.",
+          "en": "In a straight line to Leusden: from Soesterberg we are quickly in the exam area. With several lessons a week we take a different district each time."
         }
       },
       "examen": {
@@ -1111,8 +1159,8 @@
         52.1286,
         5.2009
       ],
-      "intro_nl": "Je praktijkexamen doe je bij CBR Utrecht, in dezelfde lesauto waarin je les hebt gehad. Zo is niets nieuw op de grote dag. Meld je vandaag aan en je rijdt binnen 1 à 2 dagen je eerste les.",
-      "intro_en": "You take your practical exam at CBR Utrecht, in the same lesson car you practised in. So nothing is new on the big day. Sign up today and you drive your first lesson within 1 to 2 days.",
+      "intro_nl": "Wij geven rijles in Bilthoven, in een automaat of een schakelauto. Je praktijkexamen doe je bij CBR Utrecht, in dezelfde lesauto waarin je les hebt gehad. Zo is niets nieuw op de grote dag. Meld je vandaag aan en je rijdt binnen 1 à 2 dagen je eerste les.",
+      "intro_en": "We teach driving lessons in Bilthoven, in an automatic or a manual car. You take your practical exam at CBR Utrecht, in the same lesson car you practised in. So nothing is new on the big day. Sign up today and you drive your first lesson within 1 to 2 days.",
       "faq": [
         {
           "q_nl": "Halen jullie mij op in Bilthoven?",
@@ -1167,14 +1215,14 @@
         "automaat": {
           "kop_nl": "Automaat rijles in Bilthoven",
           "kop_en": "Automatic lessons in Bilthoven",
-          "nl": "Rijles in een automaat is vaak makkelijker om mee te beginnen: geen koppeling, geen versnellingen. Wij halen je thuis op in Bilthoven. Je praktijkexamen rijd je in dezelfde automaat, bij CBR Utrecht.",
-          "en": "Lessons in an automatic are often easier to start with: no clutch, no gears. We pick you up at home in Bilthoven. You drive your practical exam in the same automatic, at CBR Utrecht."
+          "nl": "Van een rustig dorp naar drukke kruispunten in Overvecht. Zonder schakelen kun je vanuit Bilthoven stap voor stap wennen aan de stad.",
+          "en": "From a quiet village to busy junctions in Overvecht. Without gears you can get used to the city step by step from Bilthoven."
         },
         "spoed": {
           "kop_nl": "Spoedcursus rijbewijs in Bilthoven",
           "kop_en": "Intensive course in Bilthoven",
-          "nl": "Je rijdt 3 tot 5 lessen per week, in een automaat of een schakelauto. Zo kan je rijbewijs binnen 30 tot 45 dagen lukken.",
-          "en": "You drive 3 to 5 lessons a week, in an automatic or a manual car. That way your licence can be done within 30 to 45 days."
+          "nl": "Bij Groenekan, vlak bij Bilthoven, begint het examengebied al. Daardoor kunnen we in korte tijd veel verschillende wijken rijden.",
+          "en": "The exam area already starts at Groenekan, close to Bilthoven. So we can drive many different districts in a short time."
         }
       },
       "examen": {
@@ -1226,8 +1274,8 @@
         52.11,
         5.1806
       ],
-      "intro_nl": "Je praktijkexamen doe je bij CBR Utrecht, in dezelfde lesauto waarin je les hebt gehad. Zo is niets nieuw op de grote dag. Meld je vandaag aan en je rijdt binnen 1 à 2 dagen je eerste les.",
-      "intro_en": "You take your practical exam at CBR Utrecht, in the same lesson car you practised in. So nothing is new on the big day. Sign up today and you drive your first lesson within 1 to 2 days.",
+      "intro_nl": "Wij geven rijles in De Bilt, in een automaat of een schakelauto. Je praktijkexamen doe je bij CBR Utrecht, in dezelfde lesauto waarin je les hebt gehad. Zo is niets nieuw op de grote dag. Meld je vandaag aan en je rijdt binnen 1 à 2 dagen je eerste les.",
+      "intro_en": "We teach driving lessons in De Bilt, in an automatic or a manual car. You take your practical exam at CBR Utrecht, in the same lesson car you practised in. So nothing is new on the big day. Sign up today and you drive your first lesson within 1 to 2 days.",
       "faq": [
         {
           "q_nl": "Halen jullie mij op in De Bilt?",
@@ -1282,14 +1330,14 @@
         "automaat": {
           "kop_nl": "Automaat rijles in De Bilt",
           "kop_en": "Automatic lessons in De Bilt",
-          "nl": "In een automaat hoef je niet te schakelen. Dat rijdt rustiger, vooral in de file en in druk verkeer. Je krijgt les van een instructeur die alleen automaatles geeft. Wij halen je thuis op in De Bilt en je rijdt examen bij CBR Utrecht.",
-          "en": "In an automatic you don't have to change gears. That is calmer, especially in traffic jams and busy traffic. Your instructor only teaches in an automatic. We pick you up at home in De Bilt and you take your exam at CBR Utrecht."
+          "nl": "Op de smalle weg door Groenekan moet je goed kijken en ruimte geven. In een automaat rijd je daar rustig, zonder na te denken over je versnelling.",
+          "en": "On the narrow road through Groenekan you have to look carefully and give way. In an automatic you drive there calmly, without thinking about your gear."
         },
         "spoed": {
           "kop_nl": "Spoedcursus rijbewijs in De Bilt",
           "kop_en": "Intensive course in De Bilt",
-          "nl": "Heb je haast? Dan plannen we 3 tot 5 lessen per week, in een automaat of een schakelauto. Je rijbewijs kan dan binnen 30 tot 45 dagen lukken. Het hangt ook af van de examenplekken bij CBR Utrecht.",
-          "en": "In a hurry? Then we plan 3 to 5 lessons a week, in an automatic or a manual car. Your licence can then be done within 30 to 45 days. It also depends on the exam slots at CBR Utrecht."
+          "nl": "Vanuit De Bilt is het maar een klein stukje naar Utrecht-Noord. Je lestijd gaat dus naar de stad zelf, en met een spoedcursus doe je dat meerdere keren per week.",
+          "en": "From De Bilt it is only a short drive to Utrecht-Noord. So your lesson time goes to the city itself, and with an intensive course you do that several times a week."
         }
       },
       "examen": {
@@ -1351,6 +1399,12 @@
           "a_nl": "In Hilversum, Huizen, Bussum, Naarden, Laren, Blaricum en Eemnes. Wij halen je thuis op.",
           "q_en": "Which places in the Gooi do you cover?",
           "a_en": "Hilversum, Huizen, Bussum, Naarden, Laren, Blaricum and Eemnes. We pick you up at home."
+        },
+        {
+          "q_nl": "Wat kost rijles in de Gooi regio?",
+          "a_nl": "Een pakket van 15 lessen kost €795, 20 lessen €1.060, 30 lessen €1.590 en 40 lessen €2.120. Een les duurt 45 minuten. Betalen kan in termijnen, zonder rente. Het CBR-praktijkexamen (€350) betaal je apart, pas als we je examen reserveren.",
+          "q_en": "What do driving lessons cost in the Gooi region?",
+          "a_en": "A package of 15 lessons costs €795, 20 lessons €1,060, 30 lessons €1,590 and 40 lessons €2,120. A lesson takes 45 minutes. You can pay in instalments, interest-free. The CBR practical exam (€350) is paid separately, once we book your exam."
         },
         {
           "q_nl": "Waar doe ik praktijkexamen als ik in het Gooi woon?",
@@ -1600,14 +1654,14 @@
         "automaat": {
           "kop_nl": "Automaat rijles in Hilversum",
           "kop_en": "Automatic lessons in Hilversum",
-          "nl": "Leer rijden zonder koppeling en schakelen, zodat je alleen op het verkeer let. Wij halen je thuis op in Hilversum of bij het station. Je doet examen bij CBR Eemnes, in dezelfde automaat waarin je lest.",
-          "en": "Learn to drive without clutch and gears, so you only focus on the traffic. We pick you up at home in Hilversum or at the station. You take your exam at CBR Eemnes, in the same automatic you practise in."
+          "nl": "Eerst invoegen op de A27, daarna door de smalle straten van Laren terug naar Hilversum. Zonder schakelen houd je je hoofd bij het verkeer.",
+          "en": "First merging onto the A27, then back to Hilversum through the narrow streets of Laren. Without gears you keep your mind on the traffic."
         },
         "spoed": {
           "kop_nl": "Spoedcursus rijbewijs in Hilversum",
           "kop_en": "Intensive course in Hilversum",
-          "nl": "Snel je rijbewijs halen? Met 3 tot 5 lessen per week oefen je vaak kort na elkaar en onthoud je meer. Binnen 30 tot 45 dagen is mogelijk, met examen bij CBR Eemnes.",
-          "en": "Want your licence fast? With 3 to 5 lessons a week you practise often in a short time and remember more. Within 30 to 45 days is possible, with your exam at CBR Eemnes."
+          "nl": "Een deel van het examengebied ligt in Hilversum zelf. De rest, van Eemnes tot Huizen, verdelen we over je week. Zo zie je alles in korte tijd.",
+          "en": "Part of the exam area is in Hilversum itself. We spread the rest, from Eemnes to Huizen, over your week. So you see everything in a short time."
         }
       },
       "examen": {
@@ -1766,14 +1820,14 @@
         "automaat": {
           "kop_nl": "Automaat rijles in Bussum en Naarden",
           "kop_en": "Automatic lessons in Bussum and Naarden",
-          "nl": "In een automaat hoef je niet te schakelen. Dat rijdt rustiger, vooral in de file en in druk verkeer. Je krijgt les van een instructeur die alleen automaatles geeft. Wij halen je thuis op in Bussum en Naarden, of bij station Naarden-Bussum en je rijdt examen bij CBR Eemnes.",
-          "en": "In an automatic you don't have to change gears. That is calmer, especially in traffic jams and busy traffic. Your instructor only teaches in an automatic. We pick you up at home in Bussum and Naarden, or at Naarden-Bussum station and you take your exam at CBR Eemnes."
+          "nl": "Bij knooppunt Eemnes ga je van de A1 naar de A27. In een automaat hoef je alleen aan je snelheid en je rijstrook te denken. Dat geldt ook als je in Naarden instapt.",
+          "en": "At the Eemnes interchange you go from the A1 to the A27. In an automatic you only think about your speed and your lane. The same goes if you start in Naarden."
         },
         "spoed": {
           "kop_nl": "Spoedcursus rijbewijs in Bussum en Naarden",
           "kop_en": "Intensive course in Bussum and Naarden",
-          "nl": "Heb je haast? Dan plannen we 3 tot 5 lessen per week, in een automaat of een schakelauto. Je rijbewijs kan dan binnen 30 tot 45 dagen lukken. Het hangt ook af van de examenplekken bij CBR Eemnes.",
-          "en": "In a hurry? Then we plan 3 to 5 lessons a week, in an automatic or a manual car. Your licence can then be done within 30 to 45 days. It also depends on the exam slots at CBR Eemnes."
+          "nl": "Wil je snel klaar zijn? Dan rijden we vanuit Bussum of Naarden meerdere keren per week naar Eemnes, Laren, Blaricum en Huizen.",
+          "en": "Want to be ready soon? Then we drive from Bussum or Naarden to Eemnes, Laren, Blaricum and Huizen several times a week."
         }
       },
       "examen": {
@@ -1932,14 +1986,14 @@
         "automaat": {
           "kop_nl": "Automaat rijles in Huizen",
           "kop_en": "Automatic lessons in Huizen",
-          "nl": "Rijles in een automaat is vaak makkelijker om mee te beginnen: geen koppeling, geen versnellingen. Wij halen je thuis op in Huizen. Je praktijkexamen rijd je in dezelfde automaat, bij CBR Eemnes.",
-          "en": "Lessons in an automatic are often easier to start with: no clutch, no gears. We pick you up at home in Huizen. You drive your practical exam in the same automatic, at CBR Eemnes."
+          "nl": "Huizen heeft veel rotondes. Afremmen, kijken en weer optrekken gaat in een automaat vanzelf, dus jij let alleen op wie er voorrang heeft.",
+          "en": "Huizen has many roundabouts. Slowing down, looking and pulling away again goes smoothly in an automatic, so you only watch who has priority."
         },
         "spoed": {
           "kop_nl": "Spoedcursus rijbewijs in Huizen",
           "kop_en": "Intensive course in Huizen",
-          "nl": "Je rijdt 3 tot 5 lessen per week, in een automaat of een schakelauto. Zo kan je rijbewijs binnen 30 tot 45 dagen lukken.",
-          "en": "You drive 3 to 5 lessons a week, in an automatic or a manual car. That way your licence can be done within 30 to 45 days."
+          "nl": "Je woont al in het examengebied van CBR Eemnes. Elke les begint dus meteen met oefenen. Met een spoedcursus uit Huizen telt elk kwartier.",
+          "en": "You already live in the exam area of CBR Eemnes. So every lesson starts with practice right away. With an intensive course from Huizen every quarter of an hour counts."
         }
       },
       "examen": {
@@ -2099,14 +2153,14 @@
         "automaat": {
           "kop_nl": "Automaat rijles in Eemnes",
           "kop_en": "Automatic lessons in Eemnes",
-          "nl": "Leer rijden zonder koppeling en schakelen, zodat je alleen op het verkeer let. Wij halen je thuis op in Eemnes. Je doet examen bij CBR Eemnes, in dezelfde automaat waarin je lest.",
-          "en": "Learn to drive without clutch and gears, so you only focus on the traffic. We pick you up at home in Eemnes. You take your exam at CBR Eemnes, in the same automatic you practise in."
+          "nl": "Rond het CBR in Eemnes oefen je rustig je eerste kilometers. Zonder koppeling sla je niet af en rijd je sneller ontspannen.",
+          "en": "Around the CBR in Eemnes you calmly drive your first kilometres. Without a clutch you don't stall and you relax sooner."
         },
         "spoed": {
           "kop_nl": "Spoedcursus rijbewijs in Eemnes",
           "kop_en": "Intensive course in Eemnes",
-          "nl": "Snel je rijbewijs halen? Met 3 tot 5 lessen per week oefen je vaak kort na elkaar en onthoud je meer. Binnen 30 tot 45 dagen is mogelijk, met examen bij CBR Eemnes.",
-          "en": "Want your licence fast? With 3 to 5 lessons a week you practise often in a short time and remember more. Within 30 to 45 days is possible, with your exam at CBR Eemnes."
+          "nl": "In Eemnes woon je dicht bij het examencentrum. We zijn er zo, en de rest van de les rijden we door het Gooi. Zo haal je veel uit een korte periode.",
+          "en": "In Eemnes you live close to the exam centre. We are there in no time and spend the rest of the lesson driving through the Gooi. So you get a lot out of a short period."
         }
       },
       "examen": {
@@ -2258,14 +2312,14 @@
         "automaat": {
           "kop_nl": "Automaat rijles in Blaricum",
           "kop_en": "Automatic lessons in Blaricum",
-          "nl": "Rijles in een automaat is vaak makkelijker om mee te beginnen: geen koppeling, geen versnellingen. Wij halen je thuis op in Blaricum. Je praktijkexamen rijd je in dezelfde automaat, bij CBR Eemnes.",
-          "en": "Lessons in an automatic are often easier to start with: no clutch, no gears. We pick you up at home in Blaricum. You drive your practical exam in the same automatic, at CBR Eemnes."
+          "nl": "Eén afrit op de A27 en je bent er al. In dat korte stukje moet je invoegen én weer uitvoegen. In een automaat heb je daar alle aandacht voor.",
+          "en": "One exit along the A27 and you are there. In that short stretch you have to join and leave the motorway. In an automatic you can give that your full attention."
         },
         "spoed": {
           "kop_nl": "Spoedcursus rijbewijs in Blaricum",
           "kop_en": "Intensive course in Blaricum",
-          "nl": "Je rijdt 3 tot 5 lessen per week, in een automaat of een schakelauto. Zo kan je rijbewijs binnen 30 tot 45 dagen lukken.",
-          "en": "You drive 3 to 5 lessons a week, in an automatic or a manual car. That way your licence can be done within 30 to 45 days."
+          "nl": "Door de korte rit van Blaricum naar Eemnes gaat bijna al je lestijd naar oefenen. Rijd je vaker per week, dan merk je snel verschil.",
+          "en": "Because the drive from Blaricum to Eemnes is short, almost all your lesson time goes to practice. If you drive more often per week, you soon notice the difference."
         }
       },
       "examen": {
@@ -2417,14 +2471,14 @@
         "automaat": {
           "kop_nl": "Automaat rijles in Laren",
           "kop_en": "Automatic lessons in Laren",
-          "nl": "In een automaat hoef je niet te schakelen. Dat rijdt rustiger, vooral in de file en in druk verkeer. Je krijgt les van een instructeur die alleen automaatles geeft. Wij halen je thuis op in Laren en je rijdt examen bij CBR Eemnes.",
-          "en": "In an automatic you don't have to change gears. That is calmer, especially in traffic jams and busy traffic. Your instructor only teaches in an automatic. We pick you up at home in Laren and you take your exam at CBR Eemnes."
+          "nl": "Smalle straten, fietsers en geparkeerde auto's: in Laren rijd je vaak langzaam. Dat gaat in een automaat heel rustig, zonder steeds te koppelen.",
+          "en": "Narrow streets, cyclists and parked cars: in Laren you often drive slowly. In an automatic that goes very calmly, without using the clutch all the time."
         },
         "spoed": {
           "kop_nl": "Spoedcursus rijbewijs in Laren",
           "kop_en": "Intensive course in Laren",
-          "nl": "Heb je haast? Dan plannen we 3 tot 5 lessen per week, in een automaat of een schakelauto. Je rijbewijs kan dan binnen 30 tot 45 dagen lukken. Het hangt ook af van de examenplekken bij CBR Eemnes.",
-          "en": "In a hurry? Then we plan 3 to 5 lessons a week, in an automatic or a manual car. Your licence can then be done within 30 to 45 days. It also depends on the exam slots at CBR Eemnes."
+          "nl": "Vanaf je eigen voordeur in Laren rijd je al in het examengebied. Dorp, buitenweg en snelweg passen in één les, en dat een paar keer per week.",
+          "en": "From your own front door in Laren you already drive in the exam area. Village, country road and motorway fit into one lesson, a few times a week."
         }
       },
       "examen": {
@@ -2577,14 +2631,14 @@
         "automaat": {
           "kop_nl": "Automaat rijles in Almere",
           "kop_en": "Automatic lessons in Almere",
-          "nl": "In een automaat hoef je niet te schakelen. Dat rijdt rustiger, vooral in de file en in druk verkeer. Je krijgt les van een instructeur die alleen automaatles geeft. Wij halen je thuis op in Almere of bij station Almere Centrum en je rijdt examen bij CBR Eemnes.",
-          "en": "In an automatic you don't have to change gears. That is calmer, especially in traffic jams and busy traffic. Your instructor only teaches in an automatic. We pick you up at home in Almere or at Almere Centrum station and you take your exam at CBR Eemnes."
+          "nl": "Van de brede wegen in Almere naar de smalle dorpsstraten van Laren en Blaricum: dat is wennen. In een automaat heb je één ding minder om op te letten.",
+          "en": "From the wide roads in Almere to the narrow village streets of Laren and Blaricum: that takes getting used to. In an automatic you have one thing less to think about."
         },
         "spoed": {
           "kop_nl": "Spoedcursus rijbewijs in Almere",
           "kop_en": "Intensive course in Almere",
-          "nl": "Heb je haast? Dan plannen we 3 tot 5 lessen per week, in een automaat of een schakelauto. Je rijbewijs kan dan binnen 30 tot 45 dagen lukken. Het hangt ook af van de examenplekken bij CBR Eemnes.",
-          "en": "In a hurry? Then we plan 3 to 5 lessons a week, in an automatic or a manual car. Your licence can then be done within 30 to 45 days. It also depends on the exam slots at CBR Eemnes."
+          "nl": "De rit naar Eemnes is langer, dus twee lessen achter elkaar werkt vanuit Almere het best. Zo rijd je heen over de Stichtse Brug en terug over de Hollandse Brug.",
+          "en": "The drive to Eemnes is longer, so two lessons in a row works best from Almere. You go over the Stichtse Brug and come back over the Hollandse Brug."
         }
       },
       "examen": {
@@ -2646,6 +2700,12 @@
           "a_nl": "In heel Utrecht (ook Overvecht en Leidsche Rijn), Nieuwegein, Houten, IJsselstein en Maarssen. Wij halen je thuis op.",
           "q_en": "Which places around Utrecht do you cover?",
           "a_en": "All of Utrecht (including Overvecht and Leidsche Rijn), Nieuwegein, Houten, IJsselstein and Maarssen. We pick you up at home."
+        },
+        {
+          "q_nl": "Wat kost rijles in Utrecht, Nieuwegein, Houten, IJsselstein en Maarssen?",
+          "a_nl": "Een pakket van 15 lessen kost €795, 20 lessen €1.060, 30 lessen €1.590 en 40 lessen €2.120. Een les duurt 45 minuten. Betalen kan in termijnen, zonder rente. Het CBR-praktijkexamen (€350) betaal je apart, pas als we je examen reserveren.",
+          "q_en": "What do driving lessons cost in Utrecht, Nieuwegein, Houten, IJsselstein and Maarssen?",
+          "a_en": "A package of 15 lessons costs €795, 20 lessons €1,060, 30 lessons €1,590 and 40 lessons €2,120. A lesson takes 45 minutes. You can pay in instalments, interest-free. The CBR practical exam (€350) is paid separately, once we book your exam."
         },
         {
           "q_nl": "Waar doe ik praktijkexamen als ik in Utrecht woon?",
@@ -2908,14 +2968,14 @@
         "automaat": {
           "kop_nl": "Automaat rijles in Nieuwegein",
           "kop_en": "Automatic lessons in Nieuwegein",
-          "nl": "Leer rijden zonder koppeling en schakelen, zodat je alleen op het verkeer let. Wij halen je thuis op in Nieuwegein. Je doet examen bij CBR Utrecht, in dezelfde automaat waarin je lest.",
-          "en": "Learn to drive without clutch and gears, so you only focus on the traffic. We pick you up at home in Nieuwegein. You take your exam at CBR Utrecht, in the same automatic you practise in."
+          "nl": "Knooppunt Oudenrijn is druk, met veel rijstroken naast elkaar. Vanuit Nieuwegein kom je er vaak. In een automaat houd je tijd over om op de borden te letten.",
+          "en": "The Oudenrijn interchange is busy, with many lanes side by side. From Nieuwegein you pass it often. In an automatic you have time left to watch the signs."
         },
         "spoed": {
           "kop_nl": "Spoedcursus rijbewijs in Nieuwegein",
           "kop_en": "Intensive course in Nieuwegein",
-          "nl": "Snel je rijbewijs halen? Met 3 tot 5 lessen per week oefen je vaak kort na elkaar en onthoud je meer. Binnen 30 tot 45 dagen is mogelijk, met examen bij CBR Utrecht.",
-          "en": "Want your licence fast? With 3 to 5 lessons a week you practise often in a short time and remember more. Within 30 to 45 days is possible, with your exam at CBR Utrecht."
+          "nl": "In één les rijd je vanuit Nieuwegein een rondje om Utrecht: heen over de A2, terug over de A27. Doe je dat een paar keer per week, dan went de snelweg snel.",
+          "en": "In one lesson you drive a loop around Utrecht from Nieuwegein: there on the A2, back on the A27. Do that a few times a week and the motorway soon feels normal."
         }
       },
       "examen": {
@@ -3065,14 +3125,14 @@
         "automaat": {
           "kop_nl": "Automaat rijles in Houten",
           "kop_en": "Automatic lessons in Houten",
-          "nl": "In een automaat hoef je niet te schakelen. Dat rijdt rustiger, vooral in de file en in druk verkeer. Je krijgt les van een instructeur die alleen automaatles geeft. Wij halen je thuis op in Houten en je rijdt examen bij CBR Utrecht.",
-          "en": "In an automatic you don't have to change gears. That is calmer, especially in traffic jams and busy traffic. Your instructor only teaches in an automatic. We pick you up at home in Houten and you take your exam at CBR Utrecht."
+          "nl": "Op de Rondweg in Houten rijd je rustig. In Overvecht zijn er fietsers, bussen en drukke kruispunten. Zonder koppeling maak je die overstap makkelijker.",
+          "en": "On the Rondweg in Houten you drive calmly. In Overvecht there are cyclists, buses and busy junctions. Without a clutch that change is easier."
         },
         "spoed": {
           "kop_nl": "Spoedcursus rijbewijs in Houten",
           "kop_en": "Intensive course in Houten",
-          "nl": "Heb je haast? Dan plannen we 3 tot 5 lessen per week, in een automaat of een schakelauto. Je rijbewijs kan dan binnen 30 tot 45 dagen lukken. Het hangt ook af van de examenplekken bij CBR Utrecht.",
-          "en": "In a hurry? Then we plan 3 to 5 lessons a week, in an automatic or a manual car. Your licence can then be done within 30 to 45 days. It also depends on the exam slots at CBR Utrecht."
+          "nl": "Drukke stad leer je door vaak te rijden. Bij een spoedcursus uit Houten zijn we meerdere keren per week in Utrecht-Noord, zodat je er sneller aan went.",
+          "en": "You learn busy city traffic by driving often. With an intensive course from Houten we are in Utrecht-Noord several times a week, so you get used to it sooner."
         }
       },
       "examen": {
@@ -3222,14 +3282,14 @@
         "automaat": {
           "kop_nl": "Automaat rijles in IJsselstein",
           "kop_en": "Automatic lessons in IJsselstein",
-          "nl": "Rijles in een automaat is vaak makkelijker om mee te beginnen: geen koppeling, geen versnellingen. Wij halen je thuis op in IJsselstein. Je praktijkexamen rijd je in dezelfde automaat, bij CBR Utrecht.",
-          "en": "Lessons in an automatic are often easier to start with: no clutch, no gears. We pick you up at home in IJsselstein. You drive your practical exam in the same automatic, at CBR Utrecht."
+          "nl": "Invoegen, inhalen en afstand houden op de A2: vanuit IJsselstein oefen je dat in bijna elke les. In een automaat hoef je daarbij niet te schakelen.",
+          "en": "Merging, overtaking and keeping your distance on the A2: from IJsselstein you practise that in almost every lesson. In an automatic you don't have to change gear."
         },
         "spoed": {
           "kop_nl": "Spoedcursus rijbewijs in IJsselstein",
           "kop_en": "Intensive course in IJsselstein",
-          "nl": "Je rijdt 3 tot 5 lessen per week, in een automaat of een schakelauto. Zo kan je rijbewijs binnen 30 tot 45 dagen lukken.",
-          "en": "You drive 3 to 5 lessons a week, in an automatic or a manual car. That way your licence can be done within 30 to 45 days."
+          "nl": "Heen over de snelweg, terug door Utrecht en Nieuwegein. Met een spoedcursus rijd je die mix een paar keer per week en bouw je snel ervaring op.",
+          "en": "There on the motorway, back through Utrecht and Nieuwegein. With an intensive course you drive that mix a few times a week and gain experience quickly."
         }
       },
       "examen": {
@@ -3379,14 +3439,14 @@
         "automaat": {
           "kop_nl": "Automaat rijles in Maarssen",
           "kop_en": "Automatic lessons in Maarssen",
-          "nl": "Leer rijden zonder koppeling en schakelen, zodat je alleen op het verkeer let. Wij halen je thuis op in Maarssen. Je doet examen bij CBR Utrecht, in dezelfde automaat waarin je lest.",
-          "en": "Learn to drive without clutch and gears, so you only focus on the traffic. We pick you up at home in Maarssen. You take your exam at CBR Utrecht, in the same automatic you practise in."
+          "nl": "Op de Amsterdamsestraatweg staan veel verkeerslichten. Steeds stoppen en optrekken gaat in een automaat soepel, zodat jij op de fietsers kunt letten.",
+          "en": "There are many traffic lights on Amsterdamsestraatweg. Stopping and pulling away goes smoothly in an automatic, so you can watch the cyclists."
         },
         "spoed": {
           "kop_nl": "Spoedcursus rijbewijs in Maarssen",
           "kop_en": "Intensive course in Maarssen",
-          "nl": "Snel je rijbewijs halen? Met 3 tot 5 lessen per week oefen je vaak kort na elkaar en onthoud je meer. Binnen 30 tot 45 dagen is mogelijk, met examen bij CBR Utrecht.",
-          "en": "Want your licence fast? With 3 to 5 lessons a week you practise often in a short time and remember more. Within 30 to 45 days is possible, with your exam at CBR Utrecht."
+          "nl": "De straten in Maarssen horen bij ons oefengebied voor CBR Utrecht. Je begint dus meteen bij de voordeur, en dat scheelt tijd als je snel wilt afrijden.",
+          "en": "The streets in Maarssen are part of our practice area for CBR Utrecht. So you start right at your front door, which saves time if you want to take your test soon."
         }
       },
       "examen": {
@@ -3448,6 +3508,12 @@
           "a_nl": "In heel Amsterdam: Centrum, Noord, Oost, Zuid, West, Nieuw-West en Zuidoost. Ook in Amstelveen en Diemen. Wij halen je thuis op.",
           "q_en": "Which parts of Amsterdam do you cover?",
           "a_en": "All of Amsterdam: Centrum, Noord, Oost, Zuid, West, Nieuw-West and Zuidoost. Also Amstelveen and Diemen. We pick you up at home."
+        },
+        {
+          "q_nl": "Wat kost rijles in heel Amsterdam?",
+          "a_nl": "Een pakket van 15 lessen kost €795, 20 lessen €1.060, 30 lessen €1.590 en 40 lessen €2.120. Een les duurt 45 minuten. Betalen kan in termijnen, zonder rente. Het CBR-praktijkexamen (€350) betaal je apart, pas als we je examen reserveren.",
+          "q_en": "What do driving lessons cost in all of Amsterdam?",
+          "a_en": "A package of 15 lessons costs €795, 20 lessons €1,060, 30 lessons €1,590 and 40 lessons €2,120. A lesson takes 45 minutes. You can pay in instalments, interest-free. The CBR practical exam (€350) is paid separately, once we book your exam."
         },
         {
           "q_nl": "Waar doe ik praktijkexamen als ik in Amsterdam woon?",
@@ -3703,14 +3769,14 @@
         "automaat": {
           "kop_nl": "Automaat rijles in Amstelveen",
           "kop_en": "Automatic lessons in Amstelveen",
-          "nl": "Leer rijden zonder koppeling en schakelen, zodat je alleen op het verkeer let. Wij halen je thuis op in Amstelveen. Je doet examen bij CBR Amsterdam, in dezelfde automaat waarin je lest.",
-          "en": "Learn to drive without clutch and gears, so you only focus on the traffic. We pick you up at home in Amstelveen. You take your exam at CBR Amsterdam, in the same automatic you practise in."
+          "nl": "Van de A9 naar de A4 en dan de ring A10 op: vanuit Amstelveen krijg je veel borden en rijstroken achter elkaar. In een automaat houd je het overzicht.",
+          "en": "From the A9 to the A4 and then onto the A10 ring road: from Amstelveen you get many signs and lanes in a row. In an automatic you keep the overview."
         },
         "spoed": {
           "kop_nl": "Spoedcursus rijbewijs in Amstelveen",
           "kop_en": "Intensive course in Amstelveen",
-          "nl": "Snel je rijbewijs halen? Met 3 tot 5 lessen per week oefen je vaak kort na elkaar en onthoud je meer. Binnen 30 tot 45 dagen is mogelijk, met examen bij CBR Amsterdam.",
-          "en": "Want your licence fast? With 3 to 5 lessons a week you practise often in a short time and remember more. Within 30 to 45 days is possible, with your exam at CBR Amsterdam."
+          "nl": "We verdelen het gebied over je week. De ene les Geuzenveld en Slotermeer, de andere les Osdorp, Slotervaart of Badhoevedorp. Zo leer je veel in korte tijd.",
+          "en": "We spread the area over your week. Geuzenveld and Slotermeer in one lesson, Osdorp, Slotervaart or Badhoevedorp in another. So you learn a lot in a short time."
         }
       },
       "examen": {
@@ -3852,14 +3918,14 @@
         "automaat": {
           "kop_nl": "Automaat rijles in Diemen",
           "kop_en": "Automatic lessons in Diemen",
-          "nl": "In een automaat hoef je niet te schakelen. Dat rijdt rustiger, vooral in de file en in druk verkeer. Je krijgt les van een instructeur die alleen automaatles geeft. Wij halen je thuis op in Diemen en je rijdt examen bij CBR Amsterdam.",
-          "en": "In an automatic you don't have to change gears. That is calmer, especially in traffic jams and busy traffic. Your instructor only teaches in an automatic. We pick you up at home in Diemen and you take your exam at CBR Amsterdam."
+          "nl": "Trams, bussen en fietsers: dwars door Amsterdam rijden is druk. In een automaat kun je steeds stoppen en optrekken zonder te koppelen.",
+          "en": "Trams, buses and cyclists: driving right through Amsterdam is busy. In an automatic you can keep stopping and pulling away without using a clutch."
         },
         "spoed": {
           "kop_nl": "Spoedcursus rijbewijs in Diemen",
           "kop_en": "Intensive course in Diemen",
-          "nl": "Heb je haast? Dan plannen we 3 tot 5 lessen per week, in een automaat of een schakelauto. Je rijbewijs kan dan binnen 30 tot 45 dagen lukken. Het hangt ook af van de examenplekken bij CBR Amsterdam.",
-          "en": "In a hurry? Then we plan 3 to 5 lessons a week, in an automatic or a manual car. Your licence can then be done within 30 to 45 days. It also depends on the exam slots at CBR Amsterdam."
+          "nl": "Van Diemen naar Sloterdijk rijd je door twee tunnels en over de ring. Hoe vaker je dat per week doet, hoe sneller het went. Daar is een spoedcursus voor.",
+          "en": "From Diemen to Sloterdijk you drive through two tunnels and along the ring road. The more often you do that per week, the sooner it feels normal. That is what an intensive course is for."
         }
       },
       "examen": {

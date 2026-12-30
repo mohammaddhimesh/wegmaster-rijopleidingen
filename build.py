@@ -462,6 +462,7 @@ def nieuwe_footer(h, wat):
         li = f'<li>{lnk(f"/rijschool-{r}", "Rijschool " + REGIO_KORT[r], "Driving school " + REGIO_KORT[r])}</li>'
         li += "".join(f'<li>{lnk(f"/rijschool-{x}", NAMEN[x])}</li>' for x in steden)
         li += f'<li>{lnk(f"/automaat-rijles-{r}", "Automaat rijles " + REGIO_KORT[r], "Automatic lessons " + REGIO_KORT[r])}</li>'
+        li += f'<li>{lnk(f"/spoedcursus-{r}", "Spoedcursus " + REGIO_KORT[r], "Intensive course " + REGIO_KORT[r])}</li>'
         groepen += (f'<details class="fr"><summary data-nl="Regio {REGIO_KORT[r]}" data-en="{REGIO_KORT[r]} region">'
                     f'Regio {REGIO_KORT[r]}</summary><ul>{li}</ul></details>')
     h, n = re.subn(r'<div class="footer-regio">.*?</ul>\s*</div>\s*</div>',
@@ -561,18 +562,44 @@ def stadslinks(s):
     return uit
 
 
+# prijzen voor het blok "Wat kost rijles in <stad>?" (moeten gelijk zijn aan de pakketten in index.html)
+PRIJZEN = [("15", "€795"), ("20", "€1.060"), ("30", "€1.590"), ("40", "€2.120")]
+
+
 def soortenblok(s):
-    """Per stad (steden.json "soorten"): automaat en spoedcursus als kopje op de stadspagina zelf."""
+    """Per stad (steden.json "soorten"): automaat, spoedcursus, prijzen en proefles op de stadspagina zelf."""
     if not s.get("soorten"):
         return ""
     r = regio_van(s["slug"])
-    k, uit = REGIO_KORT[r], ""
-    for x, url, nl, en in ((s["soorten"]["automaat"], f"/automaat-rijles-{r}", f"Meer over automaat rijles {k}", f"More about automatic lessons {k}"),
-                           (s["soorten"]["spoed"], f"/spoedcursus-{r}", f"Meer over spoedcursus {k}", f"More about intensive course {k}")):
-        uit += (f'<div class="dorp-kaart"><h3 data-nl="{e(x["kop_nl"])}" data-en="{e(x["kop_en"])}">{e(x["kop_nl"])}</h3>'
-                f'<p data-nl="{e(x["nl"])}" data-en="{e(x["en"])}">{e(x["nl"])}</p>'
-                + lnk(url, nl, en).replace("<a ", '<a class="dorp-meer" ', 1) + '</div>')
-    return f'<div class="dorp-grid soorten">{uit}</div>\n'
+    k, c = REGIO_KORT[r], REGIOS[r]["cbr"]
+    n, ne = s.get("in_naam", s["naam"]), s.get("in_naam_en", s.get("in_naam", s["naam"]))
+
+    def t(tag, nl, en, attrs=""):
+        return f'<{tag}{attrs} data-nl="{e(nl)}" data-en="{e(en)}">{e(nl)}</{tag}>'
+
+    def kaart(x, url, nl, en, punten):
+        return ('<div class="sk">' + t("h3", x["kop_nl"], x["kop_en"]) + t("p", x["nl"], x["en"])
+                + "<ul>" + "".join(t("li", a, b) for a, b in punten) + "</ul>"
+                + lnk(url, nl, en) + "</div>")
+
+    uit = kaart(s["soorten"]["automaat"], f"/automaat-rijles-{r}", f"Meer over automaat rijles {k}", f"More about automatic lessons {k}",
+                [("Geen koppeling, geen schakelen", "No clutch, no gears"),
+                 ("Instructeurs die alleen automaatles geven", "Instructors who only teach in an automatic"),
+                 (f"Examen in dezelfde automaat bij {c}", f"Exam in the same automatic at {c}")])
+    uit += kaart(s["soorten"]["spoed"], f"/spoedcursus-{r}", f"Meer over spoedcursus rijbewijs {k}", f"More about intensive course {k}",
+                 [("3 tot 5 lessen per week", "3 to 5 lessons a week"),
+                  ("Rijbewijs mogelijk binnen 30 tot 45 dagen", "Licence possible within 30 to 45 days"),
+                  ("In een automaat of een schakelauto", "In an automatic or a manual car")])
+    prijzen = "".join(f'<li>{t("span", a + " lessen", a + " lessons")}<b>{p}</b></li>' for a, p in PRIJZEN)
+    uit += ('<div class="sk">' + t("h3", f"Wat kost rijles in {n}?", f"What do driving lessons cost in {ne}?")
+            + f'<ul class="sk-prijs">{prijzen}</ul>'
+            + t("p", "Een les duurt 45 minuten. Betalen kan in termijnen, zonder rente. Het CBR-praktijkexamen (€350) betaal je apart.",
+                "A lesson takes 45 minutes. You can pay in instalments, interest-free. The CBR practical exam (€350) is paid separately.") + "</div>")
+    uit += ('<div class="sk">' + t("h3", f"Proefles in {n} aanvragen", f"Book a trial lesson in {ne}")
+            + t("p", f"Maak kennis met je instructeur en kijk wat bij je past: automaat of schakel, rustig opbouwen of een spoedcursus. We halen je thuis op in {n}.",
+                f"Meet your instructor and see what suits you: automatic or manual, a calm pace or an intensive course. We pick you up at home in {ne}.")
+            + t("a", "Plan je proefles", "Plan your trial lesson", ' class="dorp-cta" href="#register"') + "</div>")
+    return f'<div class="sk-grid">{uit}</div>\n'
 
 
 def homeblok():
@@ -588,7 +615,17 @@ def homeblok():
 STRUCTUUR_CSS = """<style>
 .kruimel{font-size:14px;color:#4d6478;margin:0 0 14px}.kruimel a{color:#b74c09;font-weight:600}
 .city-near a{padding:4px 0}
-.soorten{max-width:760px}
+.sk-grid{display:grid;grid-template-columns:1fr;gap:14px;margin:0 0 22px}@media(min-width:760px){.sk-grid{grid-template-columns:1fr 1fr}}
+.sk{background:#fff;border:1px solid #cddae5;border-radius:16px;padding:20px;display:flex;flex-direction:column;align-items:flex-start}
+.sk h3{margin:0 0 8px;font-size:clamp(19px,2.2vw,22px);line-height:1.25;color:#17354d}
+.sk p{margin:0 0 12px;font-size:16px;line-height:1.6;color:#17354d}
+.sk ul{list-style:none;margin:0 0 14px;padding:0;width:100%}
+.sk li{position:relative;padding:4px 0 4px 26px;font-size:15px;line-height:1.45;color:#17354d}
+.sk li::before{content:"✓";position:absolute;left:2px;color:#1c7c3c;font-weight:800}
+.sk>a:not(.dorp-cta){margin-top:auto;color:#b74c09;font-weight:700;font-size:15px}
+.sk .dorp-cta{margin-top:auto;font-size:16px;padding:12px 18px;background:#b74c09}
+.sk .sk-prijs li{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #e3ebf2;font-size:16px}
+.sk .sk-prijs li::before{content:none}.sk-prijs b{font-weight:800}
 .rg-sec{padding:40px 0;background:#f0f5fa}.rg-sec h2{margin:0 0 18px;font-size:clamp(26px,3vw,36px);line-height:1.15;color:#17354d}
 .rg-grid{display:grid;gap:14px;grid-template-columns:1fr}@media(min-width:600px){.rg-grid{grid-template-columns:1fr 1fr}}@media(min-width:1000px){.rg-grid{grid-template-columns:repeat(4,1fr)}}
 .rg-kaart{background:#fff;border:1px solid #cddae5;border-radius:16px;padding:18px}
@@ -950,6 +987,10 @@ SOORTEN = {
              "Met een spoedcursus kan dat binnen 30 tot 45 dagen. Hoe snel het precies gaat, hangt af van je voortgang en van de beschikbare examenplekken bij het CBR.",
              "How fast can I get my licence with an intensive course?",
              "With an intensive course it can be done within 30 to 45 days. How fast exactly depends on your progress and on the available exam slots at the CBR."),
+            ("Wat kost een spoedcursus in {P}?",
+             "Je kiest een lespakket: 15 lessen €795, 20 lessen €1.060, 30 lessen €1.590 en 40 lessen €2.120. Betalen kan in termijnen, zonder rente. Het CBR-praktijkexamen (€350) betaal je apart.",
+             "What does an intensive course cost in {PE}?",
+             "You choose a lesson package: 15 lessons €795, 20 lessons €1,060, 30 lessons €1,590 and 40 lessons €2,120. You can pay in instalments, interest-free. The CBR practical exam (€350) is paid separately."),
             ("Hoeveel lessen rijd ik per week?",
              "Bij een spoedcursus rijd je 3 tot 5 lessen per week. Je oefent vaker kort na elkaar, onthoudt meer en kunt daardoor sneller afrijden.",
              "How many lessons do I drive per week?",
