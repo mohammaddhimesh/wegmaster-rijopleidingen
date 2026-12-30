@@ -294,14 +294,17 @@ def stadsblok(s):
     buren = "".join(f'<a href="{e(u)}">{e(t)}</a>' for t, u in s["buren"])
     return (
         f'<section class="city-sec" id="rijles-in-{e(s["slug"])}"><div class="container">\n'
-        f'<h2 class="city-title" data-nl="Rijschool {e(n)}" data-en="Driving school {e(n)}">Rijschool {e(n)}</h2>\n'
+        + kruimel([("Home", "/")] + ([] if s["slug"] == regio_van(s["slug"]) else [("Rijschool " + REGIO_KORT[regio_van(s["slug"])], "/rijschool-" + regio_van(s["slug"]))]) + [("Rijschool " + n, None)])
+        + f'<h2 class="city-title" data-nl="Rijschool {e(n)}" data-en="Driving school {e(n)}">Rijschool {e(n)}</h2>\n'
         f'<p class="city-pickup" data-nl="📍 Wij halen je thuis op in {e(ni)}" '
         f'data-en="📍 We pick you up at home in {e(s.get("in_naam_en", ni))}">📍 Wij halen je thuis op in {e(ni)}</p>\n'
         f'<p class="city-lead" data-nl="{e(s["intro_nl"])}" data-en="{e(s["intro_en"])}">{e(s["intro_nl"])}</p>\n'
         + dorpenblok(s)
+        + soortenblok(s)
         + f'<div class="city-faq">{faq}</div>\n'
         + (f'<div class="city-near"><span data-nl="Ook rijles in de buurt:" data-en="Also lessons nearby:">'
            f'Ook rijles in de buurt:</span> {buren}</div>\n' if buren else '')
+        + stadslinks(s)
         + '</div></section>\n'
     )
 
@@ -332,9 +335,10 @@ def pas_jsonld_aan(h, s, url):
     for t in ("LocalBusiness", "FAQPage"):
         if t not in gezien:
             raise BuildFout(f"JSON-LD blok '{t}' ontbreekt in index.html")
+    r = regio_van(s["slug"])
+    pad = [("Home", SITE + "/")] + ([] if r == s["slug"] else [(f"Rijschool {REGIO_KORT[r]}", f"{SITE}/rijschool-{r}")]) + [(f"Rijschool {s['naam']}", url)]
     crumb = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
-        {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
-        {"@type": "ListItem", "position": 2, "name": f"Rijschool {s['naam']}", "item": url}]}
+        {"@type": "ListItem", "position": i, "name": t, "item": u} for i, (t, u) in enumerate(pad, 1)]}
     return h.replace("</head>", '<script type="application/ld+json">'
                      + json.dumps(crumb, ensure_ascii=False) + "</script>\n</head>", 1)
 
@@ -365,7 +369,7 @@ def links_naar_eigen_pagina(h, route, url, wat):
 
     h, _ = A_TAG_RE.subn(tag, h)
     n = h.count(f'href="{url}"')
-    if n < 2:
+    if n < 1:
         raise BuildFout(f"{wat}: menu/footer-links naar {url} niet gevonden ({n}x)")
     if f'href="#{route}"' in h or f'data-route="{route}"' in h:
         raise BuildFout(f"{wat}: er staat nog een oude #{route}-link")
@@ -390,6 +394,170 @@ def zonder_verkeersregelaar(h, wat):
     h = h[:i] + h[j + len("</main>"):]
 
     return h
+
+
+# ---------- interne linkstructuur (alleen auto-rijles) ----------
+# Home > regio (hoofdpagina) > stad. Taxi, vrachtwagen en verkeersregelaar staan hier bewust buiten:
+# die hebben eigen pagina's en komen niet voor op stads-, automaat- en spoedpagina's.
+STRUCTUUR = {
+    "amersfoort": ["soest", "leusden", "hoevelaken", "nijkerk", "bunschoten", "woudenberg", "soesterberg"],
+    "gooi": ["hilversum", "bussum", "huizen", "baarn", "laren", "blaricum", "eemnes", "almere"],
+    "utrecht": ["zeist", "de-bilt", "bilthoven", "nieuwegein", "houten", "ijsselstein", "maarssen"],
+    "amsterdam": ["amstelveen", "diemen"],
+}
+HOME_UITGELICHT = {
+    "amersfoort": ["soest", "leusden", "soesterberg", "nijkerk"],
+    "gooi": ["hilversum", "baarn", "bussum", "almere"],
+    "utrecht": ["zeist", "de-bilt", "nieuwegein", "houten"],
+    "amsterdam": ["amstelveen", "diemen"],
+}
+REGIO_NAAM = {"amersfoort": "Amersfoort", "gooi": "het Gooi", "utrecht": "Utrecht", "amsterdam": "Amsterdam"}
+REGIO_KORT = {"amersfoort": "Amersfoort", "gooi": "Gooi", "utrecht": "Utrecht", "amsterdam": "Amsterdam"}
+NAMEN = {}   # slug -> naam (gevuld in main)
+
+
+def regio_van(slug):
+    for r, steden in STRUCTUUR.items():
+        if slug == r or slug in steden:
+            return r
+    raise BuildFout(f"STRUCTUUR: stad '{slug}' hoort nog bij geen regio")
+
+
+def lnk(url, nl, en=None):
+    return f'<a href="{url}" data-nl="{e(nl)}" data-en="{e(en or nl)}">{e(nl)}</a>'
+
+
+def nieuwe_footer(h, wat):
+    """Footer: alleen auto-rijles. Regio's zichtbaar (telefoon: uitklappen; links staan altijd in de HTML)."""
+    groepen = ""
+    for r, steden in STRUCTUUR.items():
+        li = f'<li>{lnk(f"/rijschool-{r}", "Rijschool " + REGIO_KORT[r], "Driving school " + REGIO_KORT[r])}</li>'
+        li += "".join(f'<li>{lnk(f"/rijschool-{x}", NAMEN[x])}</li>' for x in steden)
+        li += f'<li>{lnk(f"/automaat-rijles-{r}", "Automaat rijles " + REGIO_KORT[r], "Automatic lessons " + REGIO_KORT[r])}</li>'
+        groepen += (f'<details class="fr"><summary data-nl="Regio {REGIO_KORT[r]}" data-en="{REGIO_KORT[r]} region">'
+                    f'Regio {REGIO_KORT[r]}</summary><ul>{li}</ul></details>')
+    h, n = re.subn(r'<div class="footer-regio">.*?</ul>\s*</div>\s*</div>',
+                   lambda m: '</div>\n  <div class="container fr-rij">' + groepen + '</div>', h, count=1, flags=re.S)
+    if n != 1:
+        raise BuildFout(f"{wat}: footer-regio niet gevonden")
+    i, j = h.index('<footer class="site-footer">'), h.index("</footer>")
+    f = h[i:j]
+    f, n = re.subn(r'\s*<li><a [^>]*(?:taxi|vrachtwagen|verkeersregelaar)[^>]*>[^<]*</a></li>', "", f)
+    if n != 3:
+        raise BuildFout(f"{wat}: footerlinks taxi/vrachtwagen/verkeersregelaar: {n}x i.p.v. 3x")
+    f = vervang_een(f, 'data-en="FAQ">Veelgestelde vragen</a></li>',
+                    'data-en="FAQ">Veelgestelde vragen</a></li>\n        <li><a href="/blog">Blog</a></li>', "footer blog")
+    h = h[:i] + f + h[j:]
+    return h.replace("</head>", FOOTER_CSS + "\n</head>", 1).replace("</footer>", "</footer>\n" + FOOTER_JS, 1)
+
+
+FOOTER_CSS = """<style>
+.fr-rij{margin-top:28px;border-top:1px solid #d5e0ea}
+.fr{border-bottom:1px solid #d5e0ea}
+.fr summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:48px;font-weight:700;font-size:16px;color:#17354d}
+.fr summary::-webkit-details-marker{display:none}
+.fr summary::after{content:"+";font-size:22px;font-weight:500;color:#b74c09}
+.fr[open] summary::after{content:"\\2212"}
+.fr ul{list-style:none;margin:0;padding:0 0 12px;columns:2;column-gap:18px}
+.fr li{break-inside:avoid}
+.fr li a{display:block;padding:8px 0;font-size:15px;color:#17354d}
+.fr li:first-child a{font-weight:700}
+@media(min-width:900px){.site-footer .footer-grid{grid-template-columns:1.4fr 1fr 1fr}
+.fr-rij{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding-top:22px;align-items:start}.fr{border:0}
+.fr summary{min-height:0;margin-bottom:8px;pointer-events:none}.fr summary::after{display:none}
+.fr ul{columns:1}.fr li a{padding:4px 0}}
+</style>"""
+FOOTER_JS = ("<script>if(matchMedia('(min-width:900px)').matches)"
+             "document.querySelectorAll('.fr').forEach(function(d){d.open=true;d.querySelector('summary').tabIndex=-1;});</script>")
+
+
+def alleen_auto(h, wat):
+    """Haalt taxi, vrachtwagen en verkeersregelaar volledig van een rijlespagina."""
+    w = r'(?:taxi|vrachtwagen|verkeersregelaar)'
+    h, n = re.subn(rf'\s*<a (?:class="drw-item" )?[^>]*href="[^"]*{w}[^"]*"[^>]*>(?:(?!</a>).)*</a>', "", h, flags=re.S)
+    if n != 5:
+        raise BuildFout(f"{wat}: menulinks taxi/vrachtwagen/verkeersregelaar: {n}x i.p.v. 5x")
+    h, n = re.subn(r'\s*<div class="why-card">\s*<div class="why-card__icon" data-why-icon="combo"></div>.*?</div>', "", h, flags=re.S)
+    if n != 1:
+        raise BuildFout(f"{wat}: blok 'Drie rijbewijzen' niet gevonden")
+    h, n = re.subn(rf'\s*<details><summary data-nl="[^"]*{w}[^"]*"(?:(?!</details>).)*</details>', "", h, flags=re.S | re.I)
+    if n != 3:
+        raise BuildFout(f"{wat}: vragen over andere opleidingen: {n}x i.p.v. 3x")
+    h = re.sub(r"\n\s*\{t:'(?:Drie rijbewijzen|Three licences)[^\n]*", "", h)
+    h = h.replace("Persoonlijke rijlessen voor auto, taxi en vrachtwagen", "Persoonlijke autorijlessen")
+    h = h.replace("Personal driving lessons for car, taxi and truck licences", "Personal car driving lessons")
+    h = vervang_een(h, "const PKG_DATA = JSON.parse(", "delete CATS.taxi; delete CATS.vrachtwagen; // rijlespagina: alleen auto\nconst PKG_DATA = JSON.parse(", "CATS")
+
+    def ld(m):
+        d = json.loads(m.group(1))
+        if d.get("@type") == "LocalBusiness":
+            d["makesOffer"] = [o for o in d.get("makesOffer", []) if not re.search(w, json.dumps(o), re.I)]
+        elif d.get("@type") == "FAQPage":
+            d["mainEntity"] = [q for q in d["mainEntity"] if not re.search(w, q["name"], re.I)]
+        else:
+            return m.group(0)
+        return '<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False, indent=2) + "</script>"
+    h = re.sub(r'<script type="application/ld\+json">(.*?)</script>', ld, h, flags=re.S)
+    return h.replace("</head>", "<style>@media(min-width:1000px){.why-grid{grid-template-columns:repeat(3,1fr)}}</style>\n</head>", 1)
+
+
+def kruimel(delen):
+    rij = "".join((lnk(u, t) + " › ") if u else f"<span>{e(t)}</span>" for t, u in delen)
+    return f'<nav class="kruimel" aria-label="Kruimelpad">{rij}</nav>\n'
+
+
+def stadslinks(s):
+    """Onder het stadsblok: regio, automaat en spoedcursus."""
+    slug, r = s["slug"], regio_van(s["slug"])
+    k = REGIO_KORT[r]
+    uit = ""
+    if slug == r:
+        uit += ('<div class="city-near"><span data-nl="Alle plaatsen in deze regio:" data-en="All towns in this region:">'
+                'Alle plaatsen in deze regio:</span> '
+                + "".join(lnk(f"/rijschool-{x}", "Rijles in " + NAMEN[x], "Lessons in " + NAMEN[x]) for x in STRUCTUUR[r]) + '</div>\n')
+    if s.get("soorten"):
+        return uit
+    uit += ('<div class="city-near"><span data-nl="Bekijk ook:" data-en="See also:">Bekijk ook:</span> '
+            + lnk(f"/automaat-rijles-{r}", f"Automaat rijles {k}", f"Automatic lessons {k}")
+            + lnk(f"/spoedcursus-{r}", f"Spoedcursus {k}", f"Intensive course {k}") + '</div>\n')
+    return uit
+
+
+def soortenblok(s):
+    """Per stad (steden.json "soorten"): automaat en spoedcursus als kopje op de stadspagina zelf."""
+    if not s.get("soorten"):
+        return ""
+    r = regio_van(s["slug"])
+    k, uit = REGIO_KORT[r], ""
+    for x, url, nl, en in ((s["soorten"]["automaat"], f"/automaat-rijles-{r}", f"Meer over automaat rijles {k}", f"More about automatic lessons {k}"),
+                           (s["soorten"]["spoed"], f"/spoedcursus-{r}", f"Meer over spoedcursus {k}", f"More about intensive course {k}")):
+        uit += (f'<div class="dorp-kaart"><h3 data-nl="{e(x["kop_nl"])}" data-en="{e(x["kop_en"])}">{e(x["kop_nl"])}</h3>'
+                f'<p data-nl="{e(x["nl"])}" data-en="{e(x["en"])}">{e(x["nl"])}</p>'
+                + lnk(url, nl, en).replace("<a ", '<a class="dorp-meer" ', 1) + '</div>')
+    return f'<div class="dorp-grid soorten">{uit}</div>\n'
+
+
+def homeblok():
+    kaarten = ""
+    for r, steden in HOME_UITGELICHT.items():
+        kaarten += (f'<div class="rg-kaart"><h3>{lnk(f"/rijschool-{r}", "Rijschool " + REGIO_KORT[r], "Driving school " + REGIO_KORT[r])}</h3><ul>'
+                    + "".join(f'<li>{lnk(f"/rijschool-{x}", "Rijles in " + NAMEN[x], "Lessons in " + NAMEN[x])}</li>' for x in steden)
+                    + f'</ul><p data-nl="Examen bij {REGIOS[r]["cbr"]}" data-en="Exam at {REGIOS[r]["cbr"]}">Examen bij {REGIOS[r]["cbr"]}</p></div>')
+    return ('<section class="rg-sec" id="regios"><div class="container"><h2 data-nl="Rijles in jouw regio" data-en="Lessons in your region">'
+            f'Rijles in jouw regio</h2><div class="rg-grid">{kaarten}</div></div></section>\n')
+
+
+STRUCTUUR_CSS = """<style>
+.kruimel{font-size:14px;color:#4d6478;margin:0 0 14px}.kruimel a{color:#b74c09;font-weight:600}
+.city-near a{padding:4px 0}
+.soorten{max-width:760px}
+.rg-sec{padding:40px 0;background:#f0f5fa}.rg-sec h2{margin:0 0 18px;font-size:clamp(26px,3vw,36px);line-height:1.15;color:#17354d}
+.rg-grid{display:grid;gap:14px;grid-template-columns:1fr}@media(min-width:600px){.rg-grid{grid-template-columns:1fr 1fr}}@media(min-width:1000px){.rg-grid{grid-template-columns:repeat(4,1fr)}}
+.rg-kaart{background:#fff;border:1px solid #cddae5;border-radius:16px;padding:18px}
+.rg-kaart h3{margin:0 0 8px;font-size:20px}.rg-kaart h3 a{color:#17354d}
+.rg-kaart ul{list-style:none;margin:0 0 10px;padding:0}.rg-kaart li a{display:block;padding:7px 0;color:#b74c09;font-weight:600;font-size:16px}
+.rg-kaart p{margin:0;font-size:14px;color:#4d6478}
+</style>"""
 
 
 # ---------- één stad ----------
@@ -461,11 +629,15 @@ def bouw_stad(bron, s, img_dir):
             raise BuildFout(f"rijschool-{slug}: tekst niet gevonden: {oud[:50]}")
         h = h.replace(oud, nieuw)
 
+    # footer met regio's; taxi/vrachtwagen/verkeersregelaar van deze pagina af
+    h = nieuwe_footer(h, f"rijschool-{slug}")
+    h = alleen_auto(h, f"rijschool-{slug}")
+
     # JSON-LD
     h = pas_jsonld_aan(h, s, url)
 
     # CSS
-    h = h.replace("</head>", CSS + "\n</head>", 1)
+    h = h.replace("</head>", CSS + "\n" + STRUCTUUR_CSS + "\n</head>", 1)
     if s.get("dynamisch"):
         eigen = {d["id"]: {"n": d["naam"], "cbr": "", "regio": slug} for d in s.get("dorpen") or []}
         h = h.replace("</head>", regio_js(eigen, slug, "Rijschool") + "\n</head>", 1)
@@ -544,6 +716,11 @@ def bouw_dienst(bron, d, img_dir):
         # duidelijkere hoofdkop op de taxipagina
         h = vervang_een(h, "nl:{ title:'Taxi', intro:", "nl:{ title:'Taxi opleiding', intro:", "taxi-titel")
     h = eigen_pagina_links(h, naam, behalve=d["start"])
+    lees = ('<div><h4>Lees meer</h4><ul><li><a href="/blog-taxi-chauffeurspas">Taxi-chauffeurspas halen</a></li>'
+            '<li><a href="/blog-vrachtwagen-rijbewijs">Vrachtwagen rijbewijs C en CE</a></li></ul></div>') if d["start"] == "taxi" else ""
+    h, n_fr = re.subn(r'<div class="footer-regio">.*?</ul>\s*</div>', lambda m: lees, h, count=1, flags=re.S)
+    if n_fr != 1:
+        raise BuildFout(f"{naam}: footer-regio niet gevonden")
 
     # bron in de admin-mail
     h = vervang_een(h, ANCHOR_BRON,
@@ -572,7 +749,10 @@ def bouw_dienst(bron, d, img_dir):
 def bouw_home(bron, img_dir):
     h = bron
     h = zonder_verkeersregelaar(h, "homepage")
+    h = vervang_een(h, ANCHOR_NA_REVIEWS, homeblok() + ANCHOR_NA_REVIEWS, "regioblok homepage")
+    h = nieuwe_footer(h, "homepage")
     h = eigen_pagina_links(h, "homepage")
+    h = h.replace("</head>", STRUCTUUR_CSS + "\n</head>", 1)
     h, aantal_img = extraheer_afbeeldingen(h, img_dir)
     h = re.sub(r'<img(?![^>]*fetchpriority)([^>]*loading="lazy")', r'<img fetchpriority="low"\1', h)
     h = optimaliseer_hero(h, "homepage")
@@ -755,7 +935,7 @@ def vul(tekst, P, PE, C):
     return tekst.replace("{PE}", PE).replace("{P}", P).replace("{C}", C)
 
 
-def regioblok(S, R, plaatsen):
+def regioblok(S, R, plaatsen, d):
     P = f"<span class='wm-pl'>{R['n']}</span>"
     PE = f"<span class='wm-pl'>{R['en']}</span>"
     C = R["cbr"]
@@ -765,7 +945,14 @@ def regioblok(S, R, plaatsen):
     ul = "".join(t("li", ("✅ " + nl, "✅ " + en)) for nl, en in S["voordelen"])
     faqh = "".join(
         f'<details>{t("summary", (q, qe))}{t("p", (a, ae))}</details>' for q, a, qe, ae in S["faq"])
+    r, ander = d["regio"], "spoedcursus" if d["soort"] == "automaat" else "automaat-rijles"
     lijst = ", ".join(plaatsen)
+    links = ('<div class="city-near"><span data-nl="Rijles per plaats:" data-en="Lessons per town:">Rijles per plaats:</span> '
+             + lnk(f"/rijschool-{r}", "Rijschool " + REGIO_KORT[r], "Driving school " + REGIO_KORT[r])
+             + "".join(lnk(f"/rijschool-{x}", NAMEN[x]) for x in STRUCTUUR[r]) + '</div>\n'
+             + '<div class="city-near"><span data-nl="Bekijk ook:" data-en="See also:">Bekijk ook:</span> '
+             + (lnk(f"/spoedcursus-{r}", "Spoedcursus " + REGIO_KORT[r], "Intensive course " + REGIO_KORT[r]) if ander == "spoedcursus"
+                else lnk(f"/automaat-rijles-{r}", "Automaat rijles " + REGIO_KORT[r], "Automatic lessons " + REGIO_KORT[r])) + '</div>\n')
     return (
         f'<section class="city-sec" id="{S["id"]}"><div class="container">\n'
         + (t("span", S["badge"], ' class="auto-badge"') if S.get("badge") else "")
@@ -774,7 +961,7 @@ def regioblok(S, R, plaatsen):
         + t("p", S["lead"], ' class="city-lead"') + "\n"
         + f'<ul class="auto-voordelen">{ul}</ul>\n'
         + t("p", (S["plaatsen"][0] + lijst, S["plaatsen"][1] + lijst), ' class="auto-plaatsen"') + "\n"
-        + f'<div class="city-faq">{faqh}</div>\n'
+        + f'<div class="city-faq">{faqh}</div>\n' + links
         + '</div></section>\n'
     )
 
@@ -834,7 +1021,7 @@ def bouw_regiopagina(bron, steden, d, img_dir):
     h = vervang_een(h, ANCHOR_HERO_H2,
                     f'<h1 class="stp-kicker" data-nl="{h_nl}" data-en="{h_en}">{h_nl}</h1>\n        ' + ANCHOR_HERO_H2,
                     "kop in hero")
-    h = vervang_een(h, ANCHOR_NA_REVIEWS, regioblok(S, R, namen) + ANCHOR_NA_REVIEWS, "sectie na reviews")
+    h = vervang_een(h, ANCHOR_NA_REVIEWS, regioblok(S, R, namen, d) + ANCHOR_NA_REVIEWS, "sectie na reviews")
 
     h = zonder_verkeersregelaar(h, naam)
     h = eigen_pagina_links(h, naam)
@@ -842,7 +1029,9 @@ def bouw_regiopagina(bron, steden, d, img_dir):
                     f"'Google advertentie – {S['js']} {R['n']}' : 'Website – {S['js']} {R['n']}'", "bron (EmailJS)")
     h = vervang_een(h, '<script src="consent.js"></script>', '<script src="/consent.js"></script>', "consent.js")
     h = h.replace("'geslaagden/", "'/geslaagden/")
-    h = h.replace("</head>", CSS + "\n" + REGIO_CSS + "\n" + regio_js(alle, d["regio"], S["js"]) + "\n</head>", 1)
+    h = nieuwe_footer(h, naam)
+    h = alleen_auto(h, naam)
+    h = h.replace("</head>", STRUCTUUR_CSS + "\n" + CSS + "\n" + REGIO_CSS + "\n" + regio_js(alle, d["regio"], S["js"]) + "\n</head>", 1)
 
     h, aantal_img = extraheer_afbeeldingen(h, img_dir)
     h = re.sub(r'<img(?![^>]*fetchpriority)([^>]*loading="lazy")', r'<img fetchpriority="low"\1', h)
@@ -917,6 +1106,10 @@ def main():
         if t not in bron:
             raise BuildFout(f"Tracking ontbreekt al in index.html: {t}")
     img_dir = os.path.join(ROOT, "img")
+    NAMEN.update({s["slug"]: s["naam"] for s in steden})
+    for x in (y for r, l in STRUCTUUR.items() for y in [r] + l):
+        if x not in NAMEN:
+            raise BuildFout(f"STRUCTUUR: '{x}' heeft geen stadspagina in steden.json")
     for s in steden:
         grootte, n_img = bouw_stad(bron, s, img_dir)
         print(f"  ✓ rijschool-{s['slug']}.html  {grootte/1024:.0f} KB  ({n_img} afbeeldingen in /img/)")
