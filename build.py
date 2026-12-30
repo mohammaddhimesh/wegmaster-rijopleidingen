@@ -298,7 +298,7 @@ def examenblok(s):
         return ""
     def t(tag, nl, en, attrs=""):
         return f'<{tag}{attrs} data-nl="{e(nl)}" data-en="{e(en)}">{e(nl)}</{tag}>'
-    punten = "".join(f'<li><strong>{e(n)}:</strong> {t("span", nl, en)}</li>' for n, nl, en in x["punten"])
+    punten = "".join(f'<li>{t("strong", n[0] + ":", n[1] + ":") if isinstance(n, list) else f"<strong>{e(n)}:</strong>"} {t("span", nl, en)}</li>' for n, nl, en in x["punten"])
     return (
         '<div class="city-exam"><div>'
         + t("h3", x["titel_nl"], x["titel_en"]) + t("p", x["tekst_nl"], x["tekst_en"])

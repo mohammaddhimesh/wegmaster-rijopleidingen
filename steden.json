@@ -165,6 +165,45 @@
           "nl": "Snel je rijbewijs halen? Met 3 tot 5 lessen per week oefen je vaak kort na elkaar en onthoud je meer. Binnen 30 tot 45 dagen is mogelijk, met examen bij CBR Leusden.",
           "en": "Want your licence fast? With 3 to 5 lessons a week you practise often in a short time and remember more. Within 30 to 45 days is possible, with your exam at CBR Leusden."
         }
+      },
+      "examen": {
+        "titel_nl": "Van Soest naar je examen bij CBR Leusden",
+        "titel_en": "From Soest to your exam at CBR Leusden",
+        "tekst_nl": "Vanuit Soest rijd je examen bij CBR Leusden. We beginnen bij je thuis, dus de eerste kilometers rijd je op bekende straten.",
+        "tekst_en": "From Soest you take your exam at CBR Leusden. We start at your home, so you drive the first kilometres on streets you know.",
+        "punten": [
+          [
+            [
+              "Heenweg",
+              "On the way there"
+            ],
+            "via Soesterberg de A28 op, richting Leusden.",
+            "via Soesterberg onto the A28, towards Leusden."
+          ],
+          [
+            [
+              "Examengebied",
+              "Exam area"
+            ],
+            "Leusden, Randenbroek en Liendert in Amersfoort, en Hoevelaken. Niet alles in één les, maar stap voor stap.",
+            "Leusden, Randenbroek and Liendert in Amersfoort, and Hoevelaken. Not all in one lesson, but step by step."
+          ],
+          [
+            [
+              "Terugweg",
+              "On the way back"
+            ],
+            "door Amersfoort en over de Birkstraat naar Soest.",
+            "through Amersfoort and along Birkstraat to Soest."
+          ]
+        ],
+        "slot_nl": "We zetten je weer thuis af. Je hebt dan bos, snelweg en stad gehad.",
+        "slot_en": "We drop you off at home again. By then you have had forest, motorway and city.",
+        "kaart": "/kaarten/soest-cbr-leusden.webp",
+        "alt": "Kaart: rijles van Soest naar CBR Leusden en het oefengebied",
+        "link": "/cbr-leusden",
+        "link_nl": "Alles over je examen bij CBR Leusden",
+        "link_en": "All about your exam at CBR Leusden"
       }
     },
     {
@@ -237,6 +276,45 @@
           "nl": "Snel je rijbewijs halen? Met 3 tot 5 lessen per week oefen je vaak kort na elkaar en onthoud je meer. Binnen 30 tot 45 dagen is mogelijk, met examen bij CBR Leusden.",
           "en": "Want your licence fast? With 3 to 5 lessons a week you practise often in a short time and remember more. Within 30 to 45 days is possible, with your exam at CBR Leusden."
         }
+      },
+      "examen": {
+        "titel_nl": "Van Nijkerk naar je examen bij CBR Leusden",
+        "titel_en": "From Nijkerk to your exam at CBR Leusden",
+        "tekst_nl": "Woon je in Nijkerk? Dan rijd je examen bij CBR Leusden, aan de andere kant van Amersfoort. Die rit is een les op zich.",
+        "tekst_en": "Do you live in Nijkerk? Then you take your exam at CBR Leusden, on the other side of Amersfoort. That drive is a lesson in itself.",
+        "punten": [
+          [
+            [
+              "Heenweg",
+              "On the way there"
+            ],
+            "over de A28, langs knooppunt Hoevelaken, naar Leusden.",
+            "on the A28, past the Hoevelaken interchange, to Leusden."
+          ],
+          [
+            [
+              "Examengebied",
+              "Exam area"
+            ],
+            "Leusden, Randenbroek en Liendert. Hoevelaken nemen we vaak mee op de weg terug.",
+            "Leusden, Randenbroek and Liendert. We often include Hoevelaken on the way back."
+          ],
+          [
+            [
+              "Terugweg",
+              "On the way back"
+            ],
+            "via Hoevelaken, zonder snelweg naar Nijkerk.",
+            "via Hoevelaken, without the motorway to Nijkerk."
+          ]
+        ],
+        "slot_nl": "Zo ken je na een paar lessen het hele gebied tussen Nijkerk en Leusden.",
+        "slot_en": "So after a few lessons you know the whole area between Nijkerk and Leusden.",
+        "kaart": "/kaarten/nijkerk-cbr-leusden.webp",
+        "alt": "Kaart: rijles van Nijkerk naar CBR Leusden en het oefengebied",
+        "link": "/cbr-leusden",
+        "link_nl": "Alles over je examen bij CBR Leusden",
+        "link_en": "All about your exam at CBR Leusden"
       }
     },
     {
@@ -309,6 +387,45 @@
           "nl": "Heb je haast? Dan plannen we 3 tot 5 lessen per week, in een automaat of een schakelauto. Je rijbewijs kan dan binnen 30 tot 45 dagen lukken. Het hangt ook af van de examenplekken bij CBR Leusden.",
           "en": "In a hurry? Then we plan 3 to 5 lessons a week, in an automatic or a manual car. Your licence can then be done within 30 to 45 days. It also depends on the exam slots at CBR Leusden."
         }
+      },
+      "examen": {
+        "titel_nl": "Van Leusden naar je examen bij CBR Leusden",
+        "titel_en": "From Leusden to your exam at CBR Leusden",
+        "tekst_nl": "In Leusden doe je examen in je eigen woonplaats. De straten waar je les krijgt, horen bij het examengebied.",
+        "tekst_en": "In Leusden you take your exam in your own town. The streets where you have lessons are part of the exam area.",
+        "punten": [
+          [
+            [
+              "Heenweg",
+              "On the way there"
+            ],
+            "door de wijken van Leusden naar het CBR aan de Fokkerstraat.",
+            "through the neighbourhoods of Leusden to the CBR at Fokkerstraat."
+          ],
+          [
+            [
+              "Examengebied",
+              "Exam area"
+            ],
+            "over de A28 naar Liendert in Amersfoort en via de A1 naar Hoevelaken.",
+            "on the A28 to Liendert in Amersfoort and via the A1 to Hoevelaken."
+          ],
+          [
+            [
+              "Terugweg",
+              "On the way back"
+            ],
+            "door Randenbroek in Amersfoort, zonder snelweg naar Leusden.",
+            "through Randenbroek in Amersfoort, without the motorway to Leusden."
+          ]
+        ],
+        "slot_nl": "Je oefent dus thuis, in de stad en op de snelweg.",
+        "slot_en": "So you practise at home, in the city and on the motorway.",
+        "kaart": "/kaarten/leusden-cbr-leusden.webp",
+        "alt": "Kaart: rijles van Leusden naar CBR Leusden en het oefengebied",
+        "link": "/cbr-leusden",
+        "link_nl": "Alles over je examen bij CBR Leusden",
+        "link_en": "All about your exam at CBR Leusden"
       }
     },
     {
@@ -381,6 +498,45 @@
           "nl": "Je rijdt 3 tot 5 lessen per week, in een automaat of een schakelauto. Zo kan je rijbewijs binnen 30 tot 45 dagen lukken.",
           "en": "You drive 3 to 5 lessons a week, in an automatic or a manual car. That way your licence can be done within 30 to 45 days."
         }
+      },
+      "examen": {
+        "titel_nl": "Van Hoevelaken naar je examen bij CBR Leusden",
+        "titel_en": "From Hoevelaken to your exam at CBR Leusden",
+        "tekst_nl": "Hoevelaken ligt naast een groot knooppunt van de A1 en de A28, en het dorp hoort bij het examengebied van CBR Leusden.",
+        "tekst_en": "Hoevelaken is next to a large interchange of the A1 and A28, and the village is part of the exam area of CBR Leusden.",
+        "punten": [
+          [
+            [
+              "Heenweg",
+              "On the way there"
+            ],
+            "de A1 op, bij knooppunt Hoevelaken naar de A28 en eraf bij Leusden.",
+            "onto the A1, to the A28 at the Hoevelaken interchange and off at Leusden."
+          ],
+          [
+            [
+              "Examengebied",
+              "Exam area"
+            ],
+            "Leusden, Randenbroek en Liendert, en natuurlijk Hoevelaken zelf.",
+            "Leusden, Randenbroek and Liendert, and of course Hoevelaken itself."
+          ],
+          [
+            [
+              "Terugweg",
+              "On the way back"
+            ],
+            "door Amersfoort, zonder snelweg terug naar het dorp.",
+            "through Amersfoort, without the motorway back to the village."
+          ]
+        ],
+        "slot_nl": "Voorsorteren op een druk knooppunt wordt zo gewoon voor je.",
+        "slot_en": "Choosing the right lane at a busy interchange becomes normal for you.",
+        "kaart": "/kaarten/hoevelaken-cbr-leusden.webp",
+        "alt": "Kaart: rijles van Hoevelaken naar CBR Leusden en het oefengebied",
+        "link": "/cbr-leusden",
+        "link_nl": "Alles over je examen bij CBR Leusden",
+        "link_en": "All about your exam at CBR Leusden"
       }
     },
     {
@@ -533,6 +689,45 @@
           "nl": "Je rijdt 3 tot 5 lessen per week, in een automaat of een schakelauto. Zo kan je rijbewijs binnen 30 tot 45 dagen lukken.",
           "en": "You drive 3 to 5 lessons a week, in an automatic or a manual car. That way your licence can be done within 30 to 45 days."
         }
+      },
+      "examen": {
+        "titel_nl": "Van Baarn naar je examen bij CBR Eemnes",
+        "titel_en": "From Baarn to your exam at CBR Eemnes",
+        "tekst_nl": "Baarn is een deel van het examengebied van CBR Eemnes. We halen je thuis op en rijden van daaruit het Gooi in.",
+        "tekst_en": "Baarn is part of the exam area of CBR Eemnes. We pick you up at home and drive into the Gooi from there.",
+        "punten": [
+          [
+            [
+              "Heenweg",
+              "On the way there"
+            ],
+            "bij Baarn de A1 op, bij knooppunt Eemnes naar de A27 en eraf bij Eemnes.",
+            "onto the A1 at Baarn, to the A27 at the Eemnes interchange and off at Eemnes."
+          ],
+          [
+            [
+              "Examengebied",
+              "Exam area"
+            ],
+            "Baarn en Eemnes, en in andere lessen Laren, Blaricum, Huizen en Hilversum.",
+            "Baarn and Eemnes, and in other lessons Laren, Blaricum, Huizen and Hilversum."
+          ],
+          [
+            [
+              "Terugweg",
+              "On the way back"
+            ],
+            "over de gewone weg van Eemnes naar Baarn, zonder snelweg.",
+            "on the normal road from Eemnes to Baarn, without the motorway."
+          ]
+        ],
+        "slot_nl": "Van de ene snelweg naar de andere: dat oefen je zo vanzelf.",
+        "slot_en": "From one motorway to another: this way you practise it naturally.",
+        "kaart": "/kaarten/baarn-cbr-eemnes.webp",
+        "alt": "Kaart: rijles van Baarn naar CBR Eemnes en het oefengebied",
+        "link": "/cbr-eemnes",
+        "link_nl": "Alles over je examen bij CBR Eemnes",
+        "link_en": "All about your exam at CBR Eemnes"
       }
     },
     {
@@ -605,6 +800,45 @@
           "nl": "Heb je haast? Dan plannen we 3 tot 5 lessen per week, in een automaat of een schakelauto. Je rijbewijs kan dan binnen 30 tot 45 dagen lukken. Het hangt ook af van de examenplekken bij CBR Leusden.",
           "en": "In a hurry? Then we plan 3 to 5 lessons a week, in an automatic or a manual car. Your licence can then be done within 30 to 45 days. It also depends on the exam slots at CBR Leusden."
         }
+      },
+      "examen": {
+        "titel_nl": "Van Bunschoten-Spakenburg naar je examen bij CBR Leusden",
+        "titel_en": "From Bunschoten-Spakenburg to your exam at CBR Leusden",
+        "tekst_nl": "Vanuit Bunschoten-Spakenburg gaan we van rustige polderwegen naar het drukke verkeer rond Amersfoort. Je examen rijd je bij CBR Leusden.",
+        "tekst_en": "From Bunschoten-Spakenburg we go from quiet polder roads to the busy traffic around Amersfoort. You take your exam at CBR Leusden.",
+        "punten": [
+          [
+            [
+              "Heenweg",
+              "On the way there"
+            ],
+            "naar de A1, bij knooppunt Hoevelaken de A28 op en eraf bij Leusden.",
+            "to the A1, onto the A28 at the Hoevelaken interchange and off at Leusden."
+          ],
+          [
+            [
+              "Examengebied",
+              "Exam area"
+            ],
+            "Hoevelaken, Liendert, Randenbroek en Leusden, verdeeld over meerdere lessen.",
+            "Hoevelaken, Liendert, Randenbroek and Leusden, spread over several lessons."
+          ],
+          [
+            [
+              "Terugweg",
+              "On the way back"
+            ],
+            "dwars door Amersfoort en dan over de polderweg naar Bunschoten.",
+            "right through Amersfoort and then on the polder road to Bunschoten."
+          ]
+        ],
+        "slot_nl": "Daarna stap je thuis weer uit.",
+        "slot_en": "Then you get out at home again.",
+        "kaart": "/kaarten/bunschoten-cbr-leusden.webp",
+        "alt": "Kaart: rijles van Bunschoten-Spakenburg naar CBR Leusden en het oefengebied",
+        "link": "/cbr-leusden",
+        "link_nl": "Alles over je examen bij CBR Leusden",
+        "link_en": "All about your exam at CBR Leusden"
       }
     },
     {
@@ -677,6 +911,45 @@
           "nl": "Je rijdt 3 tot 5 lessen per week, in een automaat of een schakelauto. Zo kan je rijbewijs binnen 30 tot 45 dagen lukken.",
           "en": "You drive 3 to 5 lessons a week, in an automatic or a manual car. That way your licence can be done within 30 to 45 days."
         }
+      },
+      "examen": {
+        "titel_nl": "Van Woudenberg naar je examen bij CBR Leusden",
+        "titel_en": "From Woudenberg to your exam at CBR Leusden",
+        "tekst_nl": "Woudenberg en Leusden liggen dicht bij elkaar. Je rijdt zonder snelweg naar het CBR, en de snelweg oefenen we op de weg terug.",
+        "tekst_en": "Woudenberg and Leusden are close to each other. You drive to the CBR without the motorway, and we practise the motorway on the way back.",
+        "punten": [
+          [
+            [
+              "Heenweg",
+              "On the way there"
+            ],
+            "over de N226 naar Leusden, een buitenweg waar je op snelheid leert rijden.",
+            "on the N226 to Leusden, a country road where you learn to drive at speed."
+          ],
+          [
+            [
+              "Examengebied",
+              "Exam area"
+            ],
+            "eerst Leusden, daarna Randenbroek, Liendert en Hoevelaken.",
+            "first Leusden, then Randenbroek, Liendert and Hoevelaken."
+          ],
+          [
+            [
+              "Terugweg",
+              "On the way back"
+            ],
+            "over de A28 en daarna de N224 naar Woudenberg.",
+            "on the A28 and then the N224 to Woudenberg."
+          ]
+        ],
+        "slot_nl": "Per les kiezen we een ander deel van het gebied.",
+        "slot_en": "We choose a different part of the area each lesson.",
+        "kaart": "/kaarten/woudenberg-cbr-leusden.webp",
+        "alt": "Kaart: rijles van Woudenberg naar CBR Leusden en het oefengebied",
+        "link": "/cbr-leusden",
+        "link_nl": "Alles over je examen bij CBR Leusden",
+        "link_en": "All about your exam at CBR Leusden"
       }
     },
     {
@@ -749,6 +1022,45 @@
           "nl": "Snel je rijbewijs halen? Met 3 tot 5 lessen per week oefen je vaak kort na elkaar en onthoud je meer. Binnen 30 tot 45 dagen is mogelijk, met examen bij CBR Leusden.",
           "en": "Want your licence fast? With 3 to 5 lessons a week you practise often in a short time and remember more. Within 30 to 45 days is possible, with your exam at CBR Leusden."
         }
+      },
+      "examen": {
+        "titel_nl": "Van Soesterberg naar je examen bij CBR Leusden",
+        "titel_en": "From Soesterberg to your exam at CBR Leusden",
+        "tekst_nl": "Soesterberg ligt aan de A28. In één rechte lijn rijd je naar het examengebied van CBR Leusden.",
+        "tekst_en": "Soesterberg is on the A28. You drive straight to the exam area of CBR Leusden.",
+        "punten": [
+          [
+            [
+              "Heenweg",
+              "On the way there"
+            ],
+            "bij Soesterberg de A28 op en eraf bij Leusden.",
+            "onto the A28 at Soesterberg and off at Leusden."
+          ],
+          [
+            [
+              "Examengebied",
+              "Exam area"
+            ],
+            "de wijken van Leusden, daarna Randenbroek, Liendert en Hoevelaken in volgende lessen.",
+            "the neighbourhoods of Leusden, then Randenbroek, Liendert and Hoevelaken in later lessons."
+          ],
+          [
+            [
+              "Terugweg",
+              "On the way back"
+            ],
+            "door Amersfoort en over de Amersfoortsestraat naar Soesterberg.",
+            "through Amersfoort and along Amersfoortsestraat to Soesterberg."
+          ]
+        ],
+        "slot_nl": "Een klein dorp als start en een drukke stad onderweg: een goede mix om te leren.",
+        "slot_en": "A small village as a start and a busy city on the way: a good mix to learn.",
+        "kaart": "/kaarten/soesterberg-cbr-leusden.webp",
+        "alt": "Kaart: rijles van Soesterberg naar CBR Leusden en het oefengebied",
+        "link": "/cbr-leusden",
+        "link_nl": "Alles over je examen bij CBR Leusden",
+        "link_en": "All about your exam at CBR Leusden"
       }
     },
     {
@@ -1180,6 +1492,45 @@
           "nl": "Snel je rijbewijs halen? Met 3 tot 5 lessen per week oefen je vaak kort na elkaar en onthoud je meer. Binnen 30 tot 45 dagen is mogelijk, met examen bij CBR Eemnes.",
           "en": "Want your licence fast? With 3 to 5 lessons a week you practise often in a short time and remember more. Within 30 to 45 days is possible, with your exam at CBR Eemnes."
         }
+      },
+      "examen": {
+        "titel_nl": "Van Hilversum naar je examen bij CBR Eemnes",
+        "titel_en": "From Hilversum to your exam at CBR Eemnes",
+        "tekst_nl": "Woon je in Hilversum? Dan ligt een deel van het examengebied in je eigen stad. We starten bij je thuis en rijden dan naar CBR Eemnes.",
+        "tekst_en": "Do you live in Hilversum? Then part of the exam area is in your own city. We start at your home and then drive to CBR Eemnes.",
+        "punten": [
+          [
+            [
+              "Heenweg",
+              "On the way there"
+            ],
+            "via de A27 naar Eemnes. Je oefent meteen het in- en uitvoegen.",
+            "via the A27 to Eemnes. You practise joining and leaving the motorway right away."
+          ],
+          [
+            [
+              "Examengebied",
+              "Exam area"
+            ],
+            "Eemnes, Laren, Blaricum, Huizen, Baarn en de oostkant van Hilversum, verdeeld over je lessen.",
+            "Eemnes, Laren, Blaricum, Huizen, Baarn and the east side of Hilversum, spread over your lessons."
+          ],
+          [
+            [
+              "Terugweg",
+              "On the way back"
+            ],
+            "zonder snelweg, door Laren terug naar Hilversum.",
+            "without the motorway, through Laren back to Hilversum."
+          ]
+        ],
+        "slot_nl": "We zetten je weer thuis af. Zo oefen je snelweg en stad in dezelfde les.",
+        "slot_en": "We drop you off at home again. So you practise motorway and city in the same lesson.",
+        "kaart": "/kaarten/hilversum-cbr-eemnes.webp",
+        "alt": "Kaart: rijles van Hilversum naar CBR Eemnes en het oefengebied",
+        "link": "/cbr-eemnes",
+        "link_nl": "Alles over je examen bij CBR Eemnes",
+        "link_en": "All about your exam at CBR Eemnes"
       }
     },
     {
@@ -1307,6 +1658,45 @@
           "nl": "Heb je haast? Dan plannen we 3 tot 5 lessen per week, in een automaat of een schakelauto. Je rijbewijs kan dan binnen 30 tot 45 dagen lukken. Het hangt ook af van de examenplekken bij CBR Eemnes.",
           "en": "In a hurry? Then we plan 3 to 5 lessons a week, in an automatic or a manual car. Your licence can then be done within 30 to 45 days. It also depends on the exam slots at CBR Eemnes."
         }
+      },
+      "examen": {
+        "titel_nl": "Van Bussum naar je examen bij CBR Eemnes",
+        "titel_en": "From Bussum to your exam at CBR Eemnes",
+        "tekst_nl": "Vanuit Bussum en Naarden rijd je examen in Eemnes. Je leert dus rijden in je eigen buurt én in het examengebied.",
+        "tekst_en": "From Bussum and Naarden you take your exam in Eemnes. So you learn to drive in your own area and in the exam area.",
+        "punten": [
+          [
+            [
+              "Heenweg",
+              "On the way there"
+            ],
+            "vanaf huis de A1 op, bij knooppunt Eemnes de A27 op en eraf bij Eemnes.",
+            "from home onto the A1, onto the A27 at the Eemnes interchange and off at Eemnes."
+          ],
+          [
+            [
+              "Examengebied",
+              "Exam area"
+            ],
+            "Eemnes, Laren, Blaricum en Huizen. Baarn en Hilversum doen we in andere lessen.",
+            "Eemnes, Laren, Blaricum and Huizen. We do Baarn and Hilversum in other lessons."
+          ],
+          [
+            [
+              "Terugweg",
+              "On the way back"
+            ],
+            "via Huizen en Naarden, zonder snelweg.",
+            "via Huizen and Naarden, without the motorway."
+          ]
+        ],
+        "slot_nl": "Woon je in Naarden? Dan rijden we op dezelfde manier en zetten we je daar thuis af.",
+        "slot_en": "Do you live in Naarden? Then we drive the same way and drop you off at home there.",
+        "kaart": "/kaarten/bussum-cbr-eemnes.webp",
+        "alt": "Kaart: rijles van Bussum naar CBR Eemnes en het oefengebied",
+        "link": "/cbr-eemnes",
+        "link_nl": "Alles over je examen bij CBR Eemnes",
+        "link_en": "All about your exam at CBR Eemnes"
       }
     },
     {
@@ -1434,6 +1824,45 @@
           "nl": "Je rijdt 3 tot 5 lessen per week, in een automaat of een schakelauto. Zo kan je rijbewijs binnen 30 tot 45 dagen lukken.",
           "en": "You drive 3 to 5 lessons a week, in an automatic or a manual car. That way your licence can be done within 30 to 45 days."
         }
+      },
+      "examen": {
+        "titel_nl": "Van Huizen naar je examen bij CBR Eemnes",
+        "titel_en": "From Huizen to your exam at CBR Eemnes",
+        "tekst_nl": "Huizen hoort bij het examengebied van CBR Eemnes. De wijken waar je woont, kun je dus ook op je examen tegenkomen.",
+        "tekst_en": "Huizen is part of the exam area of CBR Eemnes. So you may also drive through your own neighbourhood in your exam.",
+        "punten": [
+          [
+            [
+              "Heenweg",
+              "On the way there"
+            ],
+            "door Huizen naar de A27, en eraf bij Eemnes.",
+            "through Huizen to the A27, and off at Eemnes."
+          ],
+          [
+            [
+              "Examengebied",
+              "Exam area"
+            ],
+            "de wijken en rotondes van Huizen, en daarna Blaricum, Laren, Eemnes, Baarn en Hilversum in verschillende lessen.",
+            "the neighbourhoods and roundabouts of Huizen, then Blaricum, Laren, Eemnes, Baarn and Hilversum in different lessons."
+          ],
+          [
+            [
+              "Terugweg",
+              "On the way back"
+            ],
+            "binnendoor via Laren en Blaricum, zonder snelweg.",
+            "on local roads via Laren and Blaricum, without the motorway."
+          ]
+        ],
+        "slot_nl": "Heen over de snelweg, terug door de dorpen. Zo is elke les anders.",
+        "slot_en": "There on the motorway, back through the villages. So every lesson is different.",
+        "kaart": "/kaarten/huizen-cbr-eemnes.webp",
+        "alt": "Kaart: rijles van Huizen naar CBR Eemnes en het oefengebied",
+        "link": "/cbr-eemnes",
+        "link_nl": "Alles over je examen bij CBR Eemnes",
+        "link_en": "All about your exam at CBR Eemnes"
       }
     },
     {
@@ -1562,6 +1991,45 @@
           "nl": "Snel je rijbewijs halen? Met 3 tot 5 lessen per week oefen je vaak kort na elkaar en onthoud je meer. Binnen 30 tot 45 dagen is mogelijk, met examen bij CBR Eemnes.",
           "en": "Want your licence fast? With 3 to 5 lessons a week you practise often in a short time and remember more. Within 30 to 45 days is possible, with your exam at CBR Eemnes."
         }
+      },
+      "examen": {
+        "titel_nl": "Van Eemnes naar je examen bij CBR Eemnes",
+        "titel_en": "From Eemnes to your exam at CBR Eemnes",
+        "tekst_nl": "In Eemnes woon je dicht bij het examencentrum. Daardoor houden we in elke les veel tijd over voor de rest van het examengebied.",
+        "tekst_en": "In Eemnes you live close to the exam centre. That leaves a lot of time in every lesson for the rest of the exam area.",
+        "punten": [
+          [
+            [
+              "Heenweg",
+              "On the way there"
+            ],
+            "door Eemnes langs het CBR aan de Bramenberg, zodat je die plek goed kent.",
+            "through Eemnes past the CBR at Bramenberg, so you know that place well."
+          ],
+          [
+            [
+              "Examengebied",
+              "Exam area"
+            ],
+            "over de A27 naar Huizen en Blaricum, of naar Laren en Hilversum. Per les kiezen we een ander deel.",
+            "on the A27 to Huizen and Blaricum, or to Laren and Hilversum. We choose a different part each lesson."
+          ],
+          [
+            [
+              "Terugweg",
+              "On the way back"
+            ],
+            "via Baarn, de A1 en de A27 terug naar Eemnes.",
+            "via Baarn, the A1 and the A27 back to Eemnes."
+          ]
+        ],
+        "slot_nl": "Op je examendag ken je de straten rond het CBR al.",
+        "slot_en": "On your exam day you already know the streets around the CBR.",
+        "kaart": "/kaarten/eemnes-cbr-eemnes.webp",
+        "alt": "Kaart: rijles van Eemnes naar CBR Eemnes en het oefengebied",
+        "link": "/cbr-eemnes",
+        "link_nl": "Alles over je examen bij CBR Eemnes",
+        "link_en": "All about your exam at CBR Eemnes"
       }
     },
     {
@@ -1682,6 +2150,45 @@
           "nl": "Je rijdt 3 tot 5 lessen per week, in een automaat of een schakelauto. Zo kan je rijbewijs binnen 30 tot 45 dagen lukken.",
           "en": "You drive 3 to 5 lessons a week, in an automatic or a manual car. That way your licence can be done within 30 to 45 days."
         }
+      },
+      "examen": {
+        "titel_nl": "Van Blaricum naar je examen bij CBR Eemnes",
+        "titel_en": "From Blaricum to your exam at CBR Eemnes",
+        "tekst_nl": "Vanuit Blaricum ben je snel bij CBR Eemnes. We halen je thuis op en gebruiken die korte rit meteen om te oefenen.",
+        "tekst_en": "From Blaricum you are at CBR Eemnes quickly. We pick you up at home and use that short drive to practise.",
+        "punten": [
+          [
+            [
+              "Heenweg",
+              "On the way there"
+            ],
+            "bij Blaricum de A27 op en één afrit verder er weer af, bij Eemnes.",
+            "onto the A27 at Blaricum and off again at the next exit, at Eemnes."
+          ],
+          [
+            [
+              "Examengebied",
+              "Exam area"
+            ],
+            "eerst Eemnes en Blaricum. Later ook Huizen, Laren, Baarn en Hilversum.",
+            "first Eemnes and Blaricum. Later also Huizen, Laren, Baarn and Hilversum."
+          ],
+          [
+            [
+              "Terugweg",
+              "On the way back"
+            ],
+            "door Laren, met smalle straten en veel fietsers.",
+            "through Laren, with narrow streets and many cyclists."
+          ]
+        ],
+        "slot_nl": "Daarna ben je weer thuis in Blaricum.",
+        "slot_en": "Then you are back home in Blaricum.",
+        "kaart": "/kaarten/blaricum-cbr-eemnes.webp",
+        "alt": "Kaart: rijles van Blaricum naar CBR Eemnes en het oefengebied",
+        "link": "/cbr-eemnes",
+        "link_nl": "Alles over je examen bij CBR Eemnes",
+        "link_en": "All about your exam at CBR Eemnes"
       }
     },
     {
@@ -1802,6 +2309,45 @@
           "nl": "Heb je haast? Dan plannen we 3 tot 5 lessen per week, in een automaat of een schakelauto. Je rijbewijs kan dan binnen 30 tot 45 dagen lukken. Het hangt ook af van de examenplekken bij CBR Eemnes.",
           "en": "In a hurry? Then we plan 3 to 5 lessons a week, in an automatic or a manual car. Your licence can then be done within 30 to 45 days. It also depends on the exam slots at CBR Eemnes."
         }
+      },
+      "examen": {
+        "titel_nl": "Van Laren naar je examen bij CBR Eemnes",
+        "titel_en": "From Laren to your exam at CBR Eemnes",
+        "tekst_nl": "Laren ligt naast Eemnes en hoort bij het examengebied. Vanaf je eigen voordeur rijd je dus al waar je straks examen doet.",
+        "tekst_en": "Laren is next to Eemnes and is part of the exam area. So from your own front door you already drive where you will take your exam.",
+        "punten": [
+          [
+            [
+              "Heenweg",
+              "On the way there"
+            ],
+            "rustig door Laren en over de gewone weg naar Eemnes.",
+            "calmly through Laren and on the normal road to Eemnes."
+          ],
+          [
+            [
+              "Examengebied",
+              "Exam area"
+            ],
+            "Laren, Blaricum en Eemnes. In andere lessen rijden we naar Huizen, Baarn en Hilversum.",
+            "Laren, Blaricum and Eemnes. In other lessons we drive to Huizen, Baarn and Hilversum."
+          ],
+          [
+            [
+              "Terugweg",
+              "On the way back"
+            ],
+            "bij Eemnes de A27 op, dan de A1 en eraf bij Laren.",
+            "onto the A27 at Eemnes, then the A1 and off at Laren."
+          ]
+        ],
+        "slot_nl": "Een korte rit met alles erin: dorp, buitenweg en snelweg.",
+        "slot_en": "A short drive with everything in it: village, country road and motorway.",
+        "kaart": "/kaarten/laren-cbr-eemnes.webp",
+        "alt": "Kaart: rijles van Laren naar CBR Eemnes en het oefengebied",
+        "link": "/cbr-eemnes",
+        "link_nl": "Alles over je examen bij CBR Eemnes",
+        "link_en": "All about your exam at CBR Eemnes"
       }
     },
     {
@@ -1923,6 +2469,45 @@
           "nl": "Heb je haast? Dan plannen we 3 tot 5 lessen per week, in een automaat of een schakelauto. Je rijbewijs kan dan binnen 30 tot 45 dagen lukken. Het hangt ook af van de examenplekken bij CBR Eemnes.",
           "en": "In a hurry? Then we plan 3 to 5 lessons a week, in an automatic or a manual car. Your licence can then be done within 30 to 45 days. It also depends on the exam slots at CBR Eemnes."
         }
+      },
+      "examen": {
+        "titel_nl": "Van Almere naar je examen bij CBR Eemnes",
+        "titel_en": "From Almere to your exam at CBR Eemnes",
+        "tekst_nl": "Vanuit Almere rijd je examen bij CBR Eemnes. De rit ernaartoe is langer, en juist daardoor doe je veel ervaring op de snelweg op.",
+        "tekst_en": "From Almere you take your exam at CBR Eemnes. The drive there is longer, and that gives you a lot of motorway experience.",
+        "punten": [
+          [
+            [
+              "Heenweg",
+              "On the way there"
+            ],
+            "over de A27 en de Stichtse Brug, en eraf bij Eemnes.",
+            "on the A27 and across the Stichtse Brug, and off at Eemnes."
+          ],
+          [
+            [
+              "Examengebied",
+              "Exam area"
+            ],
+            "smalle dorpsstraten in Laren en Blaricum, wijken in Huizen, en ook Eemnes, Baarn en Hilversum. Heel anders dan de brede wegen in Almere.",
+            "narrow village streets in Laren and Blaricum, neighbourhoods in Huizen, and also Eemnes, Baarn and Hilversum. Very different from the wide roads in Almere."
+          ],
+          [
+            [
+              "Terugweg",
+              "On the way back"
+            ],
+            "via de A1 en de A6, over de Hollandse Brug naar Almere.",
+            "via the A1 and the A6, across the Hollandse Brug to Almere."
+          ]
+        ],
+        "slot_nl": "Zo rijd je heen en terug over een andere brug. Het examengebied verdelen we over meerdere lessen.",
+        "slot_en": "So you cross a different bridge each way. We spread the exam area over several lessons.",
+        "kaart": "/kaarten/almere-cbr-eemnes.webp",
+        "alt": "Kaart: rijles van Almere naar CBR Eemnes en het oefengebied",
+        "link": "/cbr-eemnes",
+        "link_nl": "Alles over je examen bij CBR Eemnes",
+        "link_en": "All about your exam at CBR Eemnes"
       }
     },
     {
