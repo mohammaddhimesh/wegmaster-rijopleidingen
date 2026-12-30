@@ -438,7 +438,8 @@ HOME_UITGELICHT = {
 }
 REGIO_NAAM = {"amersfoort": "Amersfoort", "gooi": "het Gooi", "utrecht": "Utrecht", "amsterdam": "Amsterdam"}
 REGIO_KORT = {"amersfoort": "Amersfoort", "gooi": "Gooi", "utrecht": "Utrecht", "amsterdam": "Amsterdam"}
-CBR_PAGINAS = {"amersfoort": ("CBR Leusden", "/cbr-leusden"), "gooi": ("CBR Eemnes", "/cbr-eemnes"), "utrecht": ("CBR Utrecht", "/cbr-utrecht")}   # regio -> eigen CBR-pagina (als die er is)
+CBR_PAGINAS = {"amersfoort": ("CBR Leusden", "/cbr-leusden"), "gooi": ("CBR Eemnes", "/cbr-eemnes"), "utrecht": ("CBR Utrecht", "/cbr-utrecht"),
+               "amsterdam": ("CBR Amsterdam", "/cbr-amsterdam")}   # regio -> eigen CBR-pagina (als die er is)
 NAMEN = {}   # slug -> naam (gevuld in main)
 
 

@@ -3572,7 +3572,37 @@
           "en": "We pick you up at home in Amsterdam-Zuidoost."
         }
       ],
-      "dynamisch": true
+      "dynamisch": true,
+      "examen": {
+        "titel_nl": "Oefenen voor je examen bij CBR Amsterdam",
+        "titel_en": "Practising for your exam at CBR Amsterdam",
+        "tekst_nl": "Woon je in Amsterdam? Dan rijd je je praktijkexamen bij CBR Amsterdam, bij station Sloterdijk. Vaste examenroutes bestaan niet: de examinator bepaalt waar je rijdt. Daarom oefenen we in het gebied op de kaart.",
+        "tekst_en": "Do you live in Amsterdam? Then you take your practical exam at CBR Amsterdam, near Sloterdijk station. There are no fixed exam routes: the examiner decides where you drive. That is why we practise in the area on the map.",
+        "punten": [
+          [
+            "Sloterdijk en Bos en Lommer",
+            "de drukke wegen rond het examencentrum",
+            "the busy roads around the exam centre"
+          ],
+          [
+            "Nieuw-West",
+            "Geuzenveld, Slotermeer, Osdorp en Slotervaart, met trams en brede lanen",
+            "Geuzenveld, Slotermeer, Osdorp and Slotervaart, with trams and wide avenues"
+          ],
+          [
+            "Zwanenburg en Badhoevedorp",
+            "rustigere dorpen en wegen buiten de stad",
+            "quieter villages and roads outside the city"
+          ]
+        ],
+        "slot_nl": "De A10, de A5 en de A4 liggen vlakbij. Daar oefen je het in- en uitvoegen. In de wijken oefen je parkeren, omkeren en achteruitrijden.",
+        "slot_en": "The A10, the A5 and the A4 are close by. There you practise joining and leaving the motorway. In the neighbourhoods you practise parking, turning around and reversing.",
+        "kaart": "/kaarten/oefengebied-cbr-amsterdam.webp",
+        "alt": "Kaart van het oefengebied voor CBR Amsterdam: Sloterdijk, Bos en Lommer, Nieuw-West, Zwanenburg en Badhoevedorp",
+        "link": "/cbr-amsterdam",
+        "link_nl": "Alles over je examen bij CBR Amsterdam",
+        "link_en": "All about your exam at CBR Amsterdam"
+      }
     },
     {
       "slug": "amstelveen",
@@ -3682,6 +3712,45 @@
           "nl": "Snel je rijbewijs halen? Met 3 tot 5 lessen per week oefen je vaak kort na elkaar en onthoud je meer. Binnen 30 tot 45 dagen is mogelijk, met examen bij CBR Amsterdam.",
           "en": "Want your licence fast? With 3 to 5 lessons a week you practise often in a short time and remember more. Within 30 to 45 days is possible, with your exam at CBR Amsterdam."
         }
+      },
+      "examen": {
+        "titel_nl": "Van Amstelveen naar je examen bij CBR Amsterdam",
+        "titel_en": "From Amstelveen to your exam at CBR Amsterdam",
+        "tekst_nl": "Vanuit Amstelveen rijd je examen bij CBR Amsterdam, bij station Sloterdijk. We halen je thuis op en oefenen onderweg al op de snelweg.",
+        "tekst_en": "From Amstelveen you take your exam at CBR Amsterdam, near Sloterdijk station. We pick you up at home and already practise on the motorway on the way there.",
+        "punten": [
+          [
+            [
+              "Heenweg",
+              "On the way there"
+            ],
+            "over de A9 en de A4 naar de ring A10 West, en eraf bij Sloterdijk.",
+            "on the A9 and the A4 to the A10 West ring road, and off at Sloterdijk."
+          ],
+          [
+            [
+              "Examengebied",
+              "Exam area"
+            ],
+            "Geuzenveld, Slotermeer, Osdorp en Slotervaart. Badhoevedorp en Zwanenburg doen we in andere lessen.",
+            "Geuzenveld, Slotermeer, Osdorp and Slotervaart. We do Badhoevedorp and Zwanenburg in other lessons."
+          ],
+          [
+            [
+              "Terugweg",
+              "On the way back"
+            ],
+            "door Badhoevedorp en langs Schiphol-Oost, zonder snelweg naar Amstelveen.",
+            "through Badhoevedorp and past Schiphol-Oost, without the motorway to Amstelveen."
+          ]
+        ],
+        "slot_nl": "Zo ken je zowel de drukke ring als de rustigere wegen eromheen.",
+        "slot_en": "So you know both the busy ring road and the quieter roads around it.",
+        "kaart": "/kaarten/amstelveen-cbr-amsterdam.webp",
+        "alt": "Kaart: rijles van Amstelveen naar CBR Amsterdam en het oefengebied",
+        "link": "/cbr-amsterdam",
+        "link_nl": "Alles over je examen bij CBR Amsterdam",
+        "link_en": "All about your exam at CBR Amsterdam"
       }
     },
     {
@@ -3792,6 +3861,45 @@
           "nl": "Heb je haast? Dan plannen we 3 tot 5 lessen per week, in een automaat of een schakelauto. Je rijbewijs kan dan binnen 30 tot 45 dagen lukken. Het hangt ook af van de examenplekken bij CBR Amsterdam.",
           "en": "In a hurry? Then we plan 3 to 5 lessons a week, in an automatic or a manual car. Your licence can then be done within 30 to 45 days. It also depends on the exam slots at CBR Amsterdam."
         }
+      },
+      "examen": {
+        "titel_nl": "Van Diemen naar je examen bij CBR Amsterdam",
+        "titel_en": "From Diemen to your exam at CBR Amsterdam",
+        "tekst_nl": "Diemen ligt aan de oostkant van Amsterdam, het examencentrum aan de westkant. Je rijdt dus in elke les een flink stuk van de stad.",
+        "tekst_en": "Diemen is on the east side of Amsterdam, the exam centre is on the west side. So you drive a large part of the city in every lesson.",
+        "punten": [
+          [
+            [
+              "Heenweg",
+              "On the way there"
+            ],
+            "de ring A10 op, door de Zeeburgertunnel en de Coentunnel, en eraf bij Sloterdijk.",
+            "onto the A10 ring road, through the Zeeburgertunnel and the Coentunnel, and off at Sloterdijk."
+          ],
+          [
+            [
+              "Examengebied",
+              "Exam area"
+            ],
+            "Bos en Lommer, Slotermeer en Geuzenveld liggen het dichtst bij het CBR. Osdorp, Slotervaart, Badhoevedorp en Zwanenburg komen daarna.",
+            "Bos en Lommer, Slotermeer and Geuzenveld are closest to the CBR. Osdorp, Slotervaart, Badhoevedorp and Zwanenburg follow after that."
+          ],
+          [
+            [
+              "Terugweg",
+              "On the way back"
+            ],
+            "dwars door Amsterdam, tussen trams, bussen en fietsers, naar Diemen.",
+            "right through Amsterdam, between trams, buses and cyclists, to Diemen."
+          ]
+        ],
+        "slot_nl": "Tunnels, invoegen en stadsverkeer: na een paar lessen is het gewoon voor je.",
+        "slot_en": "Tunnels, merging and city traffic: after a few lessons it is normal for you.",
+        "kaart": "/kaarten/diemen-cbr-amsterdam.webp",
+        "alt": "Kaart: rijles van Diemen naar CBR Amsterdam en het oefengebied",
+        "link": "/cbr-amsterdam",
+        "link_nl": "Alles over je examen bij CBR Amsterdam",
+        "link_en": "All about your exam at CBR Amsterdam"
       }
     }
   ]
