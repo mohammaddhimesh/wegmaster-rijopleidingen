@@ -2543,7 +2543,7 @@ var WM_PAKKET_NAMEN = {
         <div class="why-card">
           <div class="why-card__icon" data-why-icon="pace"></div>
           <h3 data-nl="Zelf het tempo bepalen" data-en="Set your own pace">Zelf het tempo bepalen</h3>
-          <p data-nl="Rustig opbouwen of meestal binnen anderhalve maand rijklaar — jij bepaalt hoe snel je gaat." data-en="Build up steadily or usually exam-ready within six weeks — you decide the speed.">Rustig opbouwen of meestal binnen anderhalve maand rijklaar — jij bepaalt hoe snel je gaat.</p>
+          <p data-nl="Rustig opbouwen of meestal na ongeveer 3 maanden klaar voor je examen — jij bepaalt hoe snel je gaat." data-en="Build up steadily or usually exam-ready after about 3 months — you decide the speed.">Rustig opbouwen of meestal na ongeveer 3 maanden klaar voor je examen — jij bepaalt hoe snel je gaat.</p>
         </div>
       </div>
     </div>
@@ -2884,7 +2884,7 @@ const STR = {
       {t:'Persoonlijke aanpak', d:'Elke leerling leert anders. Je instructeur stemt tempo en oefeningen op jou af.', icon:'check'},
       {t:'Vaste planning', d:'Je lesmomenten staan vast en worden niet zomaar verschoven — wij houden ons aan de afspraak.', icon:'calendar'},
       {t:'Drie rijbewijzen, één rijschool', d:'Auto, taxi en vrachtwagen — combineer of kies gericht voor jouw doel.', icon:'combo'},
-      {t:'Zelf het tempo bepalen', d:'Rustig opbouwen of meestal binnen anderhalve maand rijklaar — jij bepaalt hoe snel je gaat.', icon:'pace'}
+      {t:'Zelf het tempo bepalen', d:'Rustig opbouwen of meestal na ongeveer 3 maanden klaar voor je examen — jij bepaalt hoe snel je gaat.', icon:'pace'}
     ],
     catTitle:'Kies je categorie', catSub:'Elke categorie heeft een eigen pad naar het examen — van proefles tot diploma.',
     catCtaLabel:'Bekijk pakketten',
@@ -2966,7 +2966,7 @@ const STR = {
       {t:'A personal approach', d:'Every student learns differently. Your instructor tailors the pace and exercises to you.', icon:'check'},
       {t:'Reliable scheduling', d:'Your lesson times are fixed and rarely move — we keep our appointments.', icon:'calendar'},
       {t:'Three licences, one school', d:'Car, taxi and truck — combine them or focus on the one you need.', icon:'combo'},
-      {t:'Set your own pace', d:'Build up steadily or usually exam-ready within six weeks — you decide the speed.', icon:'pace'}
+      {t:'Set your own pace', d:'Build up steadily or usually exam-ready after about 3 months — you decide the speed.', icon:'pace'}
     ],
     catTitle:'Choose your category', catSub:'Each category has its own path to the exam — from trial lesson to certificate.',
     catCtaLabel:'View packages',
@@ -4654,7 +4654,7 @@ function cards(){
 }
 function note(id){
  const en=isEn();
- return `<p class="pv-note" id="${id}">* ${en?'You only pay for the CBR practical exam (€350) once we book your exam.':'Het CBR-praktijkexamen (€350) betaal je pas als we je examen reserveren.'}<br>* ${en?'Not passed yet? Then we pay for your retake, you only pay for your lessons.':'Nog niet geslaagd? Dan betalen wij de kosten van je herexamen, jij betaalt alleen je lessen.'}</p>`;
+ return `<p class="pv-note" id="${id}">* ${en?'You only pay for the CBR practical exam (€350) once we book your exam.':'Het CBR-praktijkexamen (€350) betaal je pas als we je examen reserveren.'}<br>* ${en?'A lesson takes 45 minutes. We usually drive two lessons in a row.':'Een les duurt 45 minuten. Meestal rijden we twee lessen achter elkaar.'}<br>* ${en?'Not passed yet? Then we pay for your retake, you only pay for your lessons.':'Nog niet geslaagd? Dan betalen wij de kosten van je herexamen, jij betaalt alleen je lessen.'}</p>`;
 }
 function bindScroll(t,prev,next){
  const step=()=>{const c=t.querySelector('.pv-card'); return (c?c.getBoundingClientRect().width:280)+14;};

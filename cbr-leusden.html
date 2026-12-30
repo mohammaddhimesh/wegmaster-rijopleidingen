@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<!-- ===== Tracking: Consent Mode + Google Tag Manager (GTM-P3T8JRZK) ===== -->
+<script src="/consent.js"></script>
+<!-- Netlify deploy previews laden de GTM-testomgeving 'Deploy previews (test)'; de live site laadt altijd de gewone (Live) versie. -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl+(/^deploy-preview-\d+--/.test(location.hostname)?'&gtm_auth=MAYfd9S1Ql1DKWwPBHKUBw&gtm_preview=env-29&gtm_cookies_win=x':'');f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-P3T8JRZK');</script>
+<script>
+  // gclid vastleggen (zelfde als op de rest van de site)
+  (function(){ try{ var p=new URLSearchParams(location.search); var id=p.get('gclid')||p.get('wbraid')||p.get('gbraid');
+    if(id){ localStorage.setItem('wm_gclid', id); localStorage.setItem('wm_gclid_ts', String(Date.now())); } }catch(e){} })();
+  // Bellen / WhatsApp op blogpagina's: event naar GTM, pas daarna de app openen (vangnet 800ms)
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[href^="tel:"], a[href*="wa.me/"], a[href*="api.whatsapp.com"]');
+    if(!a) return;
+    var isTel = a.getAttribute('href').indexOf('tel:') === 0;
+    var url = a.href, newTab = !isTel && a.target === '_blank';
+    var mobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '');
+    var ev = { event: isTel ? 'wm_call' : 'wm_whatsapp', pagina: location.pathname };
+    if(newTab && !mobile){ window.dataLayer.push(ev); return; } // desktop: nieuw tabblad, pagina blijft leven
+    e.preventDefault();
+    var done = false, go = function(){ if(done) return; done = true; if(newTab && !mobile){ window.open(url, '_blank', 'noopener'); } else { location.href = url; } };
+    ev.eventCallback = go; ev.eventTimeout = 800;
+    window.dataLayer.push(ev); setTimeout(go, 800);
+  }, true);
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>CBR Leusden: examenroutes, oefengebied en praktijkexamen | WegMaster</title>
+<meta name="description" content="Praktijkexamen bij CBR Leusden? Bekijk waar je kunt oefenen, hoe het examen verloopt en waar de examinator op let. Met kaart van het oefengebied.">
+<link rel="canonical" href="https://wegmaster-rijopleidingen.nl/cbr-leusden">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CBR Leusden: examenroutes, oefengebied en praktijkexamen | WegMaster">
+<meta property="og:description" content="Praktijkexamen bij CBR Leusden? Bekijk waar je kunt oefenen, hoe het examen verloopt en waar de examinator op let. Met kaart van het oefengebied.">
+<meta property="og:url" content="https://wegmaster-rijopleidingen.nl/cbr-leusden">
+<meta property="og:image" content="https://wegmaster-rijopleidingen.nl/og-image.jpg">
+<meta property="og:locale" content="nl_NL">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0B1B2E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%23F3801E'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --navy:#0B1B2E;--orange:#F3801E;--paper:#F3F6FA;--ink:#0F2032;
+  --ink-soft:#54677E;--line:#DCE5F0;--radius:14px;
+  --font-d:'Sora',sans-serif;--font-b:'Inter',sans-serif;--font-m:'JetBrains Mono',monospace;
+}
+body{font-family:var(--font-b);color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased;line-height:1.7;}
+h1,h2,h3,h4{font-family:var(--font-d);line-height:1.2;color:var(--navy);}
+a{color:var(--orange);text-decoration:none;}
+a:hover{text-decoration:underline;}
+p{margin-bottom:16px;font-size:15.5px;color:var(--ink-soft);}
+ul,ol{padding-left:22px;margin-bottom:16px;}
+li{font-size:15px;color:var(--ink-soft);margin-bottom:6px;line-height:1.6;}
+strong{color:var(--ink);}
+.container{max-width:780px;margin:0 auto;padding:0 22px;}
+.container--wide{max-width:1000px;margin:0 auto;padding:0 22px;}
+
+/* Header */
+.hdr{background:var(--navy);padding:14px 0;position:sticky;top:0;z-index:50;}
+.hdr-row{display:flex;align-items:center;justify-content:space-between;gap:12px;}
+.brand{display:flex;align-items:center;gap:9px;color:#fff;font-family:var(--font-d);font-weight:700;font-size:15px;text-decoration:none;}
+.brand__mark{width:30px;height:30px;border-radius:8px;background:var(--orange);display:flex;align-items:center;justify-content:center;}
+.brand__mark svg{width:16px;height:16px;}
+.btn-call{background:var(--orange);color:#fff;font-size:12.5px;font-weight:700;padding:7px 14px;border-radius:999px;text-decoration:none;}
+
+/* Breadcrumb */
+.bc{background:var(--paper);padding:10px 0;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--ink-soft);}
+.bc a{color:var(--ink-soft);}
+.bc a:hover{color:var(--orange);}
+.bc__sep{margin:0 6px;}
+
+/* Hero */
+.article-hero{background:linear-gradient(130deg,#0B1B2E,#163961);color:#fff;padding:52px 0 44px;}
+.article-hero__label{font-family:var(--font-m);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--orange);margin-bottom:12px;display:flex;align-items:center;gap:6px;}
+.article-hero__label::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--orange);}
+.article-hero h1{font-size:clamp(24px,4vw,36px);color:#fff;margin-bottom:14px;max-width:680px;}
+.article-hero__meta{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:#AFC2D6;margin-bottom:22px;}
+.article-hero__meta span{display:flex;align-items:center;gap:5px;}
+.article-hero__intro{font-size:16px;color:#C9D7E8;line-height:1.65;max-width:660px;}
+
+/* Article body */
+.article-body{padding:48px 0;}
+.article-body h2{font-size:clamp(20px,2.8vw,24px);margin:36px 0 12px;padding-top:8px;border-top:2px solid var(--orange);display:inline-block;}
+.article-body h2:first-child{margin-top:0;border-top:none;}
+.article-body h3{font-size:18px;margin:24px 0 10px;color:var(--navy);}
+
+/* Info box */
+.info-box{background:#EBF5FF;border-left:3px solid #3B82F6;border-radius:0 10px 10px 0;padding:14px 18px;margin:20px 0;font-size:14.5px;color:var(--ink);}
+.tip-box{background:#F0FDF4;border-left:3px solid #22C55E;border-radius:0 10px 10px 0;padding:14px 18px;margin:20px 0;font-size:14.5px;color:var(--ink);}
+.warn-box{background:#FFF7ED;border-left:3px solid var(--orange);border-radius:0 10px 10px 0;padding:14px 18px;margin:20px 0;font-size:14.5px;color:var(--ink);}
+
+/* Table */
+.table-wrap{overflow-x:auto;margin:20px 0;}
+table{width:100%;border-collapse:collapse;font-size:14.5px;}
+th{background:var(--navy);color:#fff;padding:12px 14px;text-align:left;font-family:var(--font-d);}
+td{padding:10px 14px;border-bottom:1px solid var(--line);color:var(--ink-soft);}
+tr:nth-child(even) td{background:var(--paper);}
+
+/* FAQ */
+.faq{display:flex;flex-direction:column;gap:9px;margin-top:22px;}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;}
+.faq details[open]{border-color:var(--orange);}
+.faq summary{font-weight:700;font-size:14.5px;color:var(--navy);cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px;}
+.faq summary::-webkit-details-marker{display:none;}
+.faq summary::after{content:'+';color:var(--orange);font-size:18px;font-weight:400;flex-shrink:0;}
+.faq details[open] summary::after{content:'−';}
+.faq p{margin:10px 0 0;font-size:14px;color:var(--ink-soft);line-height:1.65;}
+
+/* CTA */
+.cta-box{background:linear-gradient(120deg,var(--orange),#FF9C45);border-radius:16px;padding:36px 28px;text-align:center;margin:40px 0;}
+.cta-box h2{color:#fff;font-size:22px;margin-bottom:8px;border:none;padding:0;}
+.cta-box p{color:#FFE9D2;font-size:14.5px;margin-bottom:20px;}
+.btn{display:inline-flex;align-items:center;gap:7px;padding:12px 24px;border-radius:999px;font-weight:700;font-size:14.5px;text-decoration:none;}
+.btn--white{background:#fff;color:var(--orange);}
+.btn--primary{background:var(--orange);color:#fff;}
+
+/* Related articles */
+.related{background:var(--paper);padding:40px 0;}
+.related h3{font-size:20px;margin-bottom:20px;color:var(--navy);}
+.related-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;}
+.related-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px 16px;}
+.related-card__label{font-size:11.5px;font-family:var(--font-m);text-transform:uppercase;letter-spacing:.06em;color:var(--orange);margin-bottom:8px;}
+.related-card h4{font-size:15px;color:var(--navy);margin-bottom:6px;line-height:1.3;}
+.related-card a{font-size:13.5px;color:var(--orange);font-weight:600;}
+
+/* City links */
+.city-links{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0;}
+.city-link{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13px;color:var(--ink-soft);text-decoration:none;}
+.city-link:hover{border-color:var(--orange);color:var(--orange);}
+
+/* Footer */
+.footer{background:var(--navy);color:#8FA4BB;padding:36px 0 22px;}
+.footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:22px;}
+.footer h4{color:#fff;font-size:12px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:12px;font-family:var(--font-m);}
+.footer li,.footer p{font-size:13.5px;line-height:2;list-style:none;}
+.footer a{color:#8FA4BB;text-decoration:none;}
+.footer a:hover{color:#fff;}
+.footer-bottom{margin-top:24px;padding-top:18px;border-top:1px solid #1D3B5E;font-size:12px;}
+
+@media(max-width:580px){.article-hero{padding:36px 0 30px;}}
+
+/* CBR-pagina */
+.kaart{margin:22px 0;}.kaart img{display:block;width:100%;max-width:620px;height:auto;margin:0 auto;border:1px solid var(--line);border-radius:16px;}
+.kaart figcaption{font-size:13px;color:var(--ink-soft);text-align:center;margin-top:8px;}
+.feiten{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0 0 8px;}
+.feiten div{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px;}
+.feiten b{display:block;font-family:var(--font-d);font-size:20px;color:var(--navy);line-height:1.3;}.feiten span{font-size:13.5px;color:var(--ink-soft);}
+.gebied{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:18px 0;}
+.gebied div{background:#EAF6FD;border:1px solid #BFE1F3;border-radius:12px;padding:14px 16px;}
+.gebied h3{margin:0 0 4px;font-size:17px;}.gebied p{margin:0;font-size:14.5px;}.gebied a{font-size:13.5px;font-weight:600;}
+.article-hero h1+.article-hero__intro{margin-bottom:20px;}
+.article-body h2{display:block;}
+.footer a{overflow-wrap:anywhere;}.footer-grid ul{padding-left:0;}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://wegmaster-rijopleidingen.nl/"}, {"@type": "ListItem", "position": 2, "name": "Rijschool Amersfoort", "item": "https://wegmaster-rijopleidingen.nl/rijschool-amersfoort"}, {"@type": "ListItem", "position": 3, "name": "CBR Leusden", "item": "https://wegmaster-rijopleidingen.nl/cbr-leusden"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Zijn er vaste examenroutes bij CBR Leusden?", "acceptedAnswer": {"@type": "Answer", "text": "Nee. Het CBR werkt niet met vaste routes. De examinator stelt de rit samen. Een route uit je hoofd leren heeft dus geen zin, het gebied goed kennen wel."}}, {"@type": "Question", "name": "Waar is CBR Leusden?", "acceptedAnswer": {"@type": "Answer", "text": "Het examencentrum staat aan de Fokkerstraat 21, 3833 LD Leusden."}}, {"@type": "Question", "name": "Hoe lang duurt het praktijkexamen?", "acceptedAnswer": {"@type": "Answer", "text": "In totaal 55 minuten, tot en met de uitslag. Daarvan rijd je 30 tot 35 minuten."}}, {"@type": "Question", "name": "In welke auto rijd ik examen?", "acceptedAnswer": {"@type": "Answer", "text": "In dezelfde lesauto waarin je les hebt gehad, een automaat of een schakelauto."}}, {"@type": "Question", "name": "Ik ben gezakt in Leusden. Kan ik bij jullie verder?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. We beginnen met een proefles. Neem de uitslag van je examen mee, dan oefenen we gericht op de punten die misgingen."}}]}</script>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-P3T8JRZK" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header class="hdr">
+  <div class="container--wide hdr-row">
+    <a href="https://wegmaster-rijopleidingen.nl" class="brand">
+      <span class="brand__mark"><svg viewBox="0 0 24 24" fill="none"><path d="M3 13l1.5-5A2 2 0 0 1 6.4 6.6h11.2A2 2 0 0 1 19.5 8l1.5 5M4 13h16v4.5A1.5 1.5 0 0 1 18.5 19h-1A1.5 1.5 0 0 1 16 17.5V17H8v.5A1.5 1.5 0 0 1 6.5 19h-1A1.5 1.5 0 0 1 4 17.5V13Z" stroke="white" stroke-width="1.6" stroke-linejoin="round"/><circle cx="7.5" cy="13.2" r="1.3" fill="white"/><circle cx="16.5" cy="13.2" r="1.3" fill="white"/></svg></span>
+      <span>WegMaster Rijopleidingen</span>
+    </a>
+    <a href="tel:+31612452088" class="btn-call">06 12452088</a>
+  </div>
+</header>
+<nav class="bc"><div class="container--wide">
+  <a href="https://wegmaster-rijopleidingen.nl/">Home</a><span class="bc__sep">›</span>
+  <a href="/rijschool-amersfoort">Rijschool Amersfoort</a><span class="bc__sep">›</span>
+  <span>CBR Leusden</span>
+</div></nav>
+<section class="article-hero"><div class="container">
+  <div class="article-hero__label">Examen doen in de regio Amersfoort</div>
+  <h1>Praktijkexamen bij CBR Leusden</h1>
+  <p class="article-hero__intro">Hier zie je waar je kunt oefenen, hoe het examen verloopt en waar de examinator op let. Zo weet je wat je kunt verwachten.</p>
+  <a href="/rijschool-amersfoort" class="btn btn--primary">Plan je gratis proefles →</a>
+</div></section>
+<section class="article-body"><div class="container">
+  <div class="feiten"><div><b>Fokkerstraat 21</b><span>3833 LD Leusden</span></div><div><b>55 minuten</b><span>in totaal, tot en met de uitslag</span></div><div><b>30 tot 35 minuten</b><span>daarvan rijd je</span></div></div>
+
+  <h2 id="examenroutes">Examenroutes CBR Leusden: bestaan die?</h2>
+  <p>Nee, vaste examenroutes zijn er niet. De examinator bouwt de rit op uit verkeerssituaties in de omgeving en kiest zelf waar je naartoe rijdt. Een route uit je hoofd leren helpt dus niet. <strong>Het gebied kennen helpt wel.</strong></p>
+  <p>Daarom oefenen wij met je in het hele gebied rond het examencentrum.</p>
+  <figure class="kaart"><img src="/kaarten/oefengebied-cbr-leusden.webp" alt="Kaart van het oefengebied voor CBR Leusden: Amersfoort-oost en -zuid, Leusden en Hoevelaken" width="1180" height="1560" loading="lazy" decoding="async"><figcaption>In het blauw: hier oefenen wij voor je examen.</figcaption></figure>
+
+  <h2>Ons oefengebied</h2>
+  <div class="gebied">
+    <div><h3>Amersfoort</h3><p>Liendert, Randenbroek en de wijken ten zuiden van het centrum.</p><a href="/rijschool-amersfoort">Rijles in Amersfoort →</a></div>
+    <div><h3>Leusden</h3><p>In en rond het dorp, dicht bij het examencentrum.</p><a href="/rijschool-leusden">Rijles in Leusden →</a></div>
+    <div><h3>Hoevelaken</h3><p>Het dorp en de wegen rond de A1.</p><a href="/rijschool-hoevelaken">Rijles in Hoevelaken →</a></div>
+  </div>
+  <p>In deze wijken oefen je ook de bijzondere verrichtingen, zoals parkeren, omkeren en achteruitrijden.</p>
+
+  <h2>Zo verloopt het praktijkexamen</h2>
+  <ol>
+    <li><strong>Kennismaken.</strong> Je ontmoet de examinator in het examencentrum. Die legt uit wat je gaat doen. Neem een geldig identiteitsbewijs mee.</li>
+    <li><strong>Ogentest.</strong> Op de parkeerplaats lees je een kenteken op ongeveer 25 meter afstand.</li>
+    <li><strong>Vragen over de auto.</strong> Bijvoorbeeld over een lampje op het dashboard of het controleren van de olie.</li>
+    <li><strong>De rit.</strong> Je rijdt binnen en buiten de bebouwde kom. De examinator zegt waar je heen gaat. Zo'n 10 tot 15 minuten rijd je zelfstandig, meestal met navigatie.</li>
+    <li><strong>De uitslag.</strong> Na de rit hoor je of je geslaagd bent en krijg je uitleg.</li>
+  </ol>
+
+  <h2>Waar let de examinator op?</h2>
+  <p>De vraag is steeds: kun je veilig en zelfstandig rijden? Foutloos hoeft het niet te zijn. Hier let de examinator onder andere op:</p>
+  <ul>
+    <li><strong>Kijken:</strong> spiegels, dode hoek en op tijd zien wat er gebeurt</li>
+    <li><strong>Voorrang:</strong> geven én nemen als het jouw beurt is</li>
+    <li><strong>Kruispunten en rotondes:</strong> juiste snelheid, juiste plek op de weg</li>
+    <li><strong>In- en uitvoegen:</strong> op snelheid komen en een goed gat kiezen</li>
+    <li><strong>Inhalen:</strong> alleen als het kan, met genoeg ruimte</li>
+    <li><strong>De auto beheersen:</strong> rustig sturen, remmen en optrekken</li>
+    <li><strong>Bijzondere verrichtingen:</strong> langzaam, veilig en goed om je heen kijken</li>
+  </ul>
+  <div class="tip-box"><strong>Tip:</strong> neem je de verkeerde afslag? Blijf rustig en rijd veilig door. De examinator beoordeelt hoe je rijdt, niet of je de weg kent.</div>
+
+  <div class="cta-box"><h2>Oefenen in het examengebied?</h2><p>Wij halen je thuis op en rijden met je door de wijken op de kaart.</p><a href="/rijschool-amersfoort" class="btn btn--white">Plan je gratis proefles →</a></div>
+
+  <h2>Veelgestelde vragen</h2>
+  <div class="faq"><details><summary>Zijn er vaste examenroutes bij CBR Leusden?</summary><p>Nee. Het CBR werkt niet met vaste routes. De examinator stelt de rit samen. Een route uit je hoofd leren heeft dus geen zin, het gebied goed kennen wel.</p></details><details><summary>Waar is CBR Leusden?</summary><p>Het examencentrum staat aan de Fokkerstraat 21, 3833 LD Leusden.</p></details><details><summary>Hoe lang duurt het praktijkexamen?</summary><p>In totaal 55 minuten, tot en met de uitslag. Daarvan rijd je 30 tot 35 minuten.</p></details><details><summary>In welke auto rijd ik examen?</summary><p>In dezelfde lesauto waarin je les hebt gehad, een automaat of een schakelauto.</p></details><details><summary>Ik ben gezakt in Leusden. Kan ik bij jullie verder?</summary><p>Ja. We beginnen met een proefles. Neem de uitslag van je examen mee, dan oefenen we gericht op de punten die misgingen.</p></details></div>
+</div></section>
+<footer class="footer">
+  <div class="container--wide">
+    <div class="footer-grid">
+      <div>
+        <div class="brand" style="color:#fff;margin-bottom:12px;display:flex;align-items:center;gap:9px;">
+          <span class="brand__mark"><svg viewBox="0 0 24 24" fill="none"><path d="M3 13l1.5-5A2 2 0 0 1 6.4 6.6h11.2A2 2 0 0 1 19.5 8l1.5 5M4 13h16v4.5A1.5 1.5 0 0 1 18.5 19h-1A1.5 1.5 0 0 1 16 17.5V17H8v.5A1.5 1.5 0 0 1 6.5 19h-1A1.5 1.5 0 0 1 4 17.5V13Z" stroke="white" stroke-width="1.6" stroke-linejoin="round"/><circle cx="7.5" cy="13.2" r="1.3" fill="white"/><circle cx="16.5" cy="13.2" r="1.3" fill="white"/></svg></span><span>WegMaster Rijopleidingen</span>
+        </div>
+        <p style="font-size:13px;color:#8FA4BB;">Soest · regio Amersfoort<br>KvK: 93572891</p>
+      </div>
+      <div><h4>Contact</h4><ul><li><a href="tel:+31612452088">06 12452088</a></li><li><a href="mailto:wegmasterrijopleidingen@gmail.com">wegmasterrijopleidingen@gmail.com</a></li></ul></div>
+      <div><h4>Rijlessen</h4><ul>
+        <li><a href="https://wegmaster-rijopleidingen.nl/#auto">Rijles Auto</a></li>
+      </ul></div>
+      <div><h4>Regio's</h4><ul><li><a href="https://wegmaster-rijopleidingen.nl/rijschool-amersfoort">Amersfoort</a></li><li><a href="https://wegmaster-rijopleidingen.nl/rijschool-gooi">Gooi</a></li><li><a href="https://wegmaster-rijopleidingen.nl/rijschool-utrecht">Utrecht</a></li><li><a href="https://wegmaster-rijopleidingen.nl/rijschool-amsterdam">Amsterdam</a></li></ul></div>
+      <div><h4>Blog</h4><ul><li><a href="https://wegmaster-rijopleidingen.nl/blog">Alle artikelen</a></li>
+        <li><a href="https://wegmaster-rijopleidingen.nl/blog-spoedcursus-rijbewijs">Spoedcursus tips</a></li>
+        <li><a href="https://wegmaster-rijopleidingen.nl/blog-automaat-of-schakelaar">Automaat vs schakelauto</a></li>
+        <li><a href="https://wegmaster-rijopleidingen.nl/blog-kosten-rijschool">Kosten rijschool</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom">© 2026 WegMaster Rijopleidingen. Alle rechten voorbehouden. — <a href="https://wegmaster-rijopleidingen.nl">Terug naar home</a></div>
+  </div>
+</footer>
+</body>
+</html>

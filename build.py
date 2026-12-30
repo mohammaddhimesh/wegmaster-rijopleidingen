@@ -238,6 +238,13 @@ CSS = """<style>
 .city-sec{padding:40px 0;background:#f0f5fa}
 .city-sec .city-title{margin:0 0 6px;font-size:clamp(26px,3vw,36px);line-height:1.15;color:#17354d}
 .city-pickup{margin:0 0 12px;font-weight:700;color:#b74c09;font-size:16px}
+.city-exam{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:24px 36px;align-items:center;background:#fff;border:1px solid #cddae5;border-radius:16px;padding:22px;margin:6px 0 20px}
+.city-exam h3{margin:0 0 10px;font-size:clamp(20px,2.4vw,26px);line-height:1.2;color:#17354d}
+.city-exam p,.city-exam li{font-size:16px;line-height:1.6;color:#17354d}
+.city-exam p{margin:0 0 12px}.city-exam ul{margin:0 0 12px;padding-left:20px;list-style:disc}.city-exam li{margin:0 0 6px}
+.city-exam img{display:block;width:100%;height:auto;border-radius:14px}
+.city-exam a{color:#b74c09;font-weight:700}
+@media(max-width:800px){.city-exam{grid-template-columns:1fr;padding:16px}}
 .city-sec .city-lead{max-width:760px;font-size:16px;line-height:1.6;color:#17354d;margin:0 0 16px}
 .city-faq details{background:#fff;border:1px solid #cddae5;border-radius:12px;padding:12px 16px;margin:0 0 10px;max-width:760px}
 .city-faq summary{font-weight:700;cursor:pointer;color:#17354d}
@@ -284,6 +291,23 @@ def dorpenblok(s):
     return f'<div class="dorp-grid">{kaarten}</div>\n'
 
 
+def examenblok(s):
+    """Optioneel (steden.json -> "examen"): oefengebied voor het CBR + kaart."""
+    x = s.get("examen")
+    if not x:
+        return ""
+    def t(tag, nl, en, attrs=""):
+        return f'<{tag}{attrs} data-nl="{e(nl)}" data-en="{e(en)}">{e(nl)}</{tag}>'
+    punten = "".join(f'<li><strong>{e(n)}:</strong> {t("span", nl, en)}</li>' for n, nl, en in x["punten"])
+    return (
+        '<div class="city-exam"><div>'
+        + t("h3", x["titel_nl"], x["titel_en"]) + t("p", x["tekst_nl"], x["tekst_en"])
+        + f'<ul>{punten}</ul>' + t("p", x["slot_nl"], x["slot_en"])
+        + t("a", x["link_nl"], x["link_en"], f' href="{e(x["link"])}"')
+        + f'</div><img src="{e(x["kaart"])}" alt="{e(x["alt"])}" width="1180" height="1560" loading="lazy" decoding="async"></div>\n'
+    )
+
+
 def stadsblok(s):
     n = s["naam"]
     ni = s.get("in_naam", n)   # optioneel: tekst na "in" (bv. "de Gooi regio")
@@ -300,6 +324,7 @@ def stadsblok(s):
         f'data-en="📍 We pick you up at home in {e(s.get("in_naam_en", ni))}">📍 Wij halen je thuis op in {e(ni)}</p>\n'
         f'<p class="city-lead" data-nl="{e(s["intro_nl"])}" data-en="{e(s["intro_en"])}">{e(s["intro_nl"])}</p>\n'
         + dorpenblok(s)
+        + examenblok(s)
         + soortenblok(s)
         + f'<div class="city-faq">{faq}</div>\n'
         + (f'<div class="city-near"><span data-nl="Ook rijles in de buurt:" data-en="Also lessons nearby:">'
@@ -413,6 +438,7 @@ HOME_UITGELICHT = {
 }
 REGIO_NAAM = {"amersfoort": "Amersfoort", "gooi": "het Gooi", "utrecht": "Utrecht", "amsterdam": "Amsterdam"}
 REGIO_KORT = {"amersfoort": "Amersfoort", "gooi": "Gooi", "utrecht": "Utrecht", "amsterdam": "Amsterdam"}
+CBR_PAGINAS = {"amersfoort": ("CBR Leusden", "/cbr-leusden")}   # regio -> eigen CBR-pagina (als die er is)
 NAMEN = {}   # slug -> naam (gevuld in main)
 
 
@@ -515,6 +541,10 @@ def stadslinks(s):
         uit += ('<div class="city-near"><span data-nl="Alle plaatsen in deze regio:" data-en="All towns in this region:">'
                 'Alle plaatsen in deze regio:</span> '
                 + "".join(lnk(f"/rijschool-{x}", "Rijles in " + NAMEN[x], "Lessons in " + NAMEN[x]) for x in STRUCTUUR[r]) + '</div>\n')
+    if r in CBR_PAGINAS and slug != r:
+        c, u = CBR_PAGINAS[r]
+        uit += ('<div class="city-near"><span data-nl="Over je examen:" data-en="About your exam:">Over je examen:</span> '
+                + lnk(u, f"Praktijkexamen bij {c}", f"Practical exam at {c}") + '</div>\n')
     if s.get("soorten"):
         return uit
     uit += ('<div class="city-near"><span data-nl="Bekijk ook:" data-en="See also:">Bekijk ook:</span> '
