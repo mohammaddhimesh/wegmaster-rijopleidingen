@@ -318,7 +318,7 @@ def stadsblok(s):
         f'<details><summary data-nl="{e(f["q_nl"])}" data-en="{e(f["q_en"])}">{e(f["q_nl"])}</summary>'
         f'<p data-nl="{e(f["a_nl"])}" data-en="{e(f["a_en"])}">{e(f["a_nl"])}</p></details>'
         for f in s["faq"])
-    buren = "".join(f'<a href="{e(u)}">{e(t)}</a>' for t, u in s["buren"])
+    buren = "".join(lnk(u, "Rijschool " + t, "Driving school " + t) for t, u in s["buren"])
     return (
         f'<section class="city-sec" id="rijles-in-{e(s["slug"])}"><div class="container">\n'
         + kruimel([("Home", "/")] + ([] if s["slug"] == regio_van(s["slug"]) else [("Rijschool " + REGIO_KORT[regio_van(s["slug"])], "/rijschool-" + regio_van(s["slug"]))]) + [("Rijschool " + n, None)])
@@ -403,8 +403,8 @@ VR_START = '<main class="page" id="page-verkeersregelaar" hidden>'
 
 # Routes die een eigen pagina hebben (route in index.html -> URL). Op alle andere pagina's
 # wijzen menu- en footerlinks met data-route="<route>" naar die URL, en oude #<route>-links
-# worden doorgestuurd. (Vrachtwagen staat nog op "binnenkort" en krijgt later een eigen pagina.)
-EIGEN_PAGINAS = {"verkeersregelaar": VR_URL, "taxi": "/taxi-opleiding"}
+# worden doorgestuurd. (Vrachtwagen: tot de opleiding start gaat die link naar het artikel.)
+EIGEN_PAGINAS = {"verkeersregelaar": VR_URL, "taxi": "/taxi-opleiding", "vrachtwagen": "/blog-vrachtwagen-rijbewijs"}
 A_TAG_RE = re.compile(r"<a\b[^>]*>")
 
 
@@ -590,6 +590,10 @@ PRIJZEN = [("15", "€795"), ("20", "€1.060"), ("30", "€1.590"), ("40", "€
 PRIJS_NL = "Een les duurt 45 minuten. Betalen kan in termijnen, zonder rente. Het CBR-praktijkexamen (€350) betaal je apart."
 
 
+SPOED_NL = "Kosten: je lespakket plus €300 spoedtoeslag. 15 lessen kosten dan €1.095."
+SPOED_EN = "Costs: your lesson package plus a €300 surcharge. So 15 lessons cost €1,095."
+
+
 def prijsvraag(s):
     """(vraag, antwoord) voor de FAQ-JSON-LD: dezelfde tekst als het zichtbare prijsblok."""
     return (f'Wat kost rijles in {s.get("in_naam", s["naam"])}?',
@@ -607,9 +611,9 @@ def soortenblok(s):
     def t(tag, nl, en, attrs=""):
         return f'<{tag}{attrs} data-nl="{e(nl)}" data-en="{e(en)}">{e(nl)}</{tag}>'
 
-    def kaart(x, url, nl, en, punten):
+    def kaart(x, url, nl, en, punten, extra=""):
         return ('<div class="sk">' + t("h3", x["kop_nl"], x["kop_en"]) + t("p", x["nl"], x["en"])
-                + "<ul>" + "".join(t("li", a, b) for a, b in punten) + "</ul>"
+                + "<ul>" + "".join(t("li", a, b) for a, b in punten) + "</ul>" + extra
                 + lnk(url, nl, en) + "</div>")
 
     uit = kaart(s["soorten"]["automaat"], f"/automaat-rijles-{r}", f"Meer over automaat rijles {k}", f"More about automatic lessons {k}",
@@ -619,7 +623,9 @@ def soortenblok(s):
     uit += kaart(s["soorten"]["spoed"], f"/spoedcursus-{r}", f"Meer over spoedcursus rijbewijs {k}", f"More about intensive course {k}",
                  [("3 tot 5 lessen per week", "3 to 5 lessons a week"),
                   ("Rijbewijs mogelijk binnen 30 tot 45 dagen", "Licence possible within 30 to 45 days"),
-                  ("In een automaat of een schakelauto", "In an automatic or a manual car")])
+                  ("In een automaat of een schakelauto", "In an automatic or a manual car")],
+                 (t("p", s["soorten"]["spoed"]["week_nl"], s["soorten"]["spoed"]["week_en"]) if s["soorten"]["spoed"].get("week_nl") else "")
+                 + t("p", SPOED_NL, SPOED_EN))
     prijzen = "".join(f'<li>{t("span", a + " lessen", a + " lessons")}<b>{p}</b></li>' for a, p in PRIJZEN)
     uit += ('<div class="sk">' + t("h3", f"Wat kost rijles in {n}?", f"What do driving lessons cost in {ne}?")
             + f'<ul class="sk-prijs">{prijzen}</ul>'
@@ -707,6 +713,12 @@ def bouw_stad(bron, s, img_dir):
                     f'Rijschool {n_h}</h1>\n        ' + ANCHOR_HERO_H2, "stadsnaam in hero")
     # volgorde: pakketten > geslaagden (foto's) > reviews > stadsblok > rest
     h = vervang_een(h, ANCHOR_NA_REVIEWS, stadsblok(s) + ANCHOR_NA_REVIEWS, "sectie na reviews")
+
+    # koppen met de plaatsnaam
+    h = vervang_regex(h, r'<h2 id="missionTitle"[^>]*>.*?</h2>',
+                      f'<h2 id="missionTitle" data-nl="Jouw autorijschool in {e(nk)}" data-en="Your driving school in {e(nke)}">Jouw autorijschool in {e(nk)}</h2>', "missionTitle")
+    h = vervang_regex(h, r'<h2 id="whyTitle"[^>]*>.*?</h2>',
+                      f'<h2 id="whyTitle" data-nl="Waarom kiezen voor onze rijschool in {e(nk)}?" data-en="Why choose our driving school in {e(nke)}?">Waarom kiezen voor onze rijschool in {e(nk)}?</h2>', "whyTitle")
 
     # verkeersregelaar-inhoud weg, link naar de eigen pagina
     h = zonder_verkeersregelaar(h, f"rijschool-{slug}")
@@ -1024,9 +1036,9 @@ SOORTEN = {
              "How fast can I get my licence with an intensive course?",
              "With an intensive course it can be done within 30 to 45 days. How fast exactly depends on your progress and on the available exam slots at the CBR."),
             ("Wat kost een spoedcursus in {P}?",
-             "Je kiest een lespakket: 15 lessen €795, 20 lessen €1.060, 30 lessen €1.590 en 40 lessen €2.120. Betalen kan in termijnen, zonder rente. Het CBR-praktijkexamen (€350) betaal je apart.",
+             "Je kiest een lespakket: 15 lessen €795, 20 lessen €1.060, 30 lessen €1.590 en 40 lessen €2.120. Voor een spoedcursus komt daar één keer €300 toeslag bij. Betalen kan in termijnen, zonder rente. Het CBR-praktijkexamen (€350) betaal je apart.",
              "What does an intensive course cost in {PE}?",
-             "You choose a lesson package: 15 lessons €795, 20 lessons €1,060, 30 lessons €1,590 and 40 lessons €2,120. You can pay in instalments, interest-free. The CBR practical exam (€350) is paid separately."),
+             "You choose a lesson package: 15 lessons €795, 20 lessons €1,060, 30 lessons €1,590 and 40 lessons €2,120. An intensive course adds a one-off €300 surcharge. You can pay in instalments, interest-free. The CBR practical exam (€350) is paid separately."),
             ("Hoeveel lessen rijd ik per week?",
              "Bij een spoedcursus rijd je 3 tot 5 lessen per week. Je oefent vaker kort na elkaar, onthoudt meer en kunt daardoor sneller afrijden.",
              "How many lessons do I drive per week?",

@@ -15,9 +15,9 @@
       "faq": [
         {
           "q_nl": "Halen jullie mij op in Amersfoort?",
-          "a_nl": "Ja, wij halen je thuis op in Amersfoort. Je hoeft dus niet naar een leslocatie te reizen.",
+          "a_nl": "Ja, wij halen je thuis op in Amersfoort. Je kunt ook instappen bij station Amersfoort Centraal, Schothorst of Vathorst.",
           "q_en": "Do you pick me up in Amersfoort?",
-          "a_en": "Yes, we pick you up at home in Amersfoort. So you don't have to travel to a lesson location."
+          "a_en": "Yes, we pick you up at home in Amersfoort. You can also get in at Amersfoort Centraal, Schothorst or Vathorst station."
         },
         {
           "q_nl": "Waar doe ik praktijkexamen als ik in Amersfoort woon?",
@@ -134,14 +134,14 @@
         52.1733,
         5.2917
       ],
-      "intro_nl": "Wij geven rijles in Soest, in een automaat of een schakelauto. Je praktijkexamen doe je bij CBR Leusden, in dezelfde lesauto waarin je les hebt gehad. Zo is niets nieuw op de grote dag. Meld je vandaag aan en je rijdt binnen 1 à 2 dagen je eerste les.",
+      "intro_nl": "Onze autorijschool geeft rijles in Soest, in een automaat of een schakelauto. Je praktijkexamen doe je bij CBR Leusden, in dezelfde lesauto waarin je les hebt gehad. Zo is niets nieuw op de grote dag. Meld je vandaag aan en je rijdt binnen 1 à 2 dagen je eerste les.",
       "intro_en": "We teach driving lessons in Soest, in an automatic or a manual car. You take your practical exam at CBR Leusden, in the same lesson car you practised in. So nothing is new on the big day. Sign up today and you drive your first lesson within 1 to 2 days.",
       "faq": [
         {
           "q_nl": "Halen jullie mij op in Soest?",
-          "a_nl": "Ja, wij halen je thuis op in Soest. Je hoeft dus niet naar een leslocatie te reizen.",
+          "a_nl": "Ja, wij halen je thuis op in Soest. Je kunt ook instappen bij station Soest, Soest Zuid of Soestdijk.",
           "q_en": "Do you pick me up in Soest?",
-          "a_en": "Yes, we pick you up at home in Soest. So you don't have to travel to a lesson location."
+          "a_en": "Yes, we pick you up at home in Soest. You can also get in at Soest, Soest Zuid or Soestdijk station."
         },
         {
           "q_nl": "Waar doe ik praktijkexamen als ik in Soest woon?",
@@ -217,7 +217,9 @@
           "kop_nl": "Spoedcursus rijbewijs in Soest",
           "kop_en": "Intensive course in Soest",
           "nl": "Heb je je rijbewijs snel nodig? Dan rijd je vanuit Soest meerdere keren per week naar het examengebied. Wat je maandag leert in Randenbroek, oefen je een paar dagen later weer.",
-          "en": "Need your licence soon? Then you drive from Soest to the exam area several times a week. What you learn in Randenbroek on Monday, you practise again a few days later."
+          "en": "Need your licence soon? Then you drive from Soest to the exam area several times a week. What you learn in Randenbroek on Monday, you practise again a few days later.",
+          "week_nl": "Zo kan je week eruitzien: maandag via Soesterberg en de A28 naar Leusden, woensdag parkeren en omkeren in Randenbroek, vrijdag Hoevelaken en over de Birkstraat terug.",
+          "week_en": "This is what your week can look like: Monday via Soesterberg and the A28 to Leusden, Wednesday parking and turning around in Randenbroek, Friday Hoevelaken and back along Birkstraat."
         }
       },
       "examen": {
@@ -269,7 +271,7 @@
         52.2203,
         5.4864
       ],
-      "intro_nl": "Wij geven rijles in Nijkerk, in een automaat of een schakelauto. Je praktijkexamen doe je bij CBR Leusden, in dezelfde lesauto waarin je les hebt gehad. Zo is niets nieuw op de grote dag. Meld je vandaag aan en je rijdt binnen 1 à 2 dagen je eerste les.",
+      "intro_nl": "Onze autorijschool geeft rijles in Nijkerk, in een automaat of een schakelauto. Je praktijkexamen doe je bij CBR Leusden, in dezelfde lesauto waarin je les hebt gehad. Zo is niets nieuw op de grote dag. Meld je vandaag aan en je rijdt binnen 1 à 2 dagen je eerste les.",
       "intro_en": "We teach driving lessons in Nijkerk, in an automatic or a manual car. You take your practical exam at CBR Leusden, in the same lesson car you practised in. So nothing is new on the big day. Sign up today and you drive your first lesson within 1 to 2 days.",
       "faq": [
         {
@@ -404,7 +406,7 @@
         52.1326,
         5.429
       ],
-      "intro_nl": "Wij geven rijles in Leusden, in een automaat of een schakelauto. Je praktijkexamen doe je gewoon in Leusden, bij CBR Leusden, in dezelfde lesauto waarin je les hebt gehad. Zo is niets nieuw op de grote dag. Meld je vandaag aan en je rijdt binnen 1 à 2 dagen je eerste les.",
+      "intro_nl": "Onze autorijschool geeft rijles in Leusden, in een automaat of een schakelauto. Je praktijkexamen doe je gewoon in Leusden, bij CBR Leusden, in dezelfde lesauto waarin je les hebt gehad. Zo is niets nieuw op de grote dag. Meld je vandaag aan en je rijdt binnen 1 à 2 dagen je eerste les.",
       "intro_en": "We teach driving lessons in Leusden, in an automatic or a manual car. You take your practical exam right here in Leusden, at CBR Leusden, in the same lesson car you practised in. So nothing is new on the big day. Sign up today and you drive your first lesson within 1 to 2 days.",
       "faq": [
         {
@@ -539,7 +541,7 @@
         52.175,
         5.458
       ],
-      "intro_nl": "Wij geven rijles in Hoevelaken, in een automaat of een schakelauto. Je praktijkexamen doe je bij CBR Leusden, in dezelfde lesauto waarin je les hebt gehad. Zo is niets nieuw op de grote dag. Meld je vandaag aan en je rijdt binnen 1 à 2 dagen je eerste les.",
+      "intro_nl": "Onze autorijschool geeft rijles in Hoevelaken, in een automaat of een schakelauto. Je praktijkexamen doe je bij CBR Leusden, in dezelfde lesauto waarin je les hebt gehad. Zo is niets nieuw op de grote dag. Meld je vandaag aan en je rijdt binnen 1 à 2 dagen je eerste les.",
       "intro_en": "We teach driving lessons in Hoevelaken, in an automatic or a manual car. You take your practical exam at CBR Leusden, in the same lesson car you practised in. So nothing is new on the big day. Sign up today and you drive your first lesson within 1 to 2 days.",
       "faq": [
         {
@@ -674,14 +676,14 @@
         52.0893,
         5.2337
       ],
-      "intro_nl": "Wij geven rijles in Zeist, in een automaat of een schakelauto. Je praktijkexamen doe je bij CBR Utrecht, in dezelfde lesauto waarin je les hebt gehad. Zo is niets nieuw op de grote dag. Meld je vandaag aan en je rijdt binnen 1 à 2 dagen je eerste les.",
+      "intro_nl": "Onze autorijschool geeft rijles in Zeist, in een automaat of een schakelauto. Je praktijkexamen doe je bij CBR Utrecht, in dezelfde lesauto waarin je les hebt gehad. Zo is niets nieuw op de grote dag. Meld je vandaag aan en je rijdt binnen 1 à 2 dagen je eerste les.",
       "intro_en": "We teach driving lessons in Zeist, in an automatic or a manual car. You take your practical exam at CBR Utrecht, in the same lesson car you practised in. So nothing is new on the big day. Sign up today and you drive your first lesson within 1 to 2 days.",
       "faq": [
         {
           "q_nl": "Halen jullie mij op in Zeist?",
-          "a_nl": "Ja, wij halen je thuis op in Zeist. Je hoeft dus niet naar een leslocatie te reizen.",
+          "a_nl": "Ja, wij halen je thuis op in Zeist. Je kunt ook instappen bij station Driebergen-Zeist.",
           "q_en": "Do you pick me up in Zeist?",
-          "a_en": "Yes, we pick you up at home in Zeist. So you don't have to travel to a lesson location."
+          "a_en": "Yes, we pick you up at home in Zeist. You can also get in at Driebergen-Zeist station."
         },
         {
           "q_nl": "Waar doe ik praktijkexamen als ik in Zeist woon?",
@@ -755,7 +757,9 @@
           "kop_nl": "Spoedcursus rijbewijs in Zeist",
           "kop_en": "Intensive course in Zeist",
           "nl": "Met meerdere lessen per week rijd je de Zuilense Ring en Overvecht kort na elkaar. Zo onthoud je beter wat je in de vorige les hebt geleerd.",
-          "en": "With several lessons a week you drive the Zuilense Ring and Overvecht in quick succession. So you remember better what you learned in the previous lesson."
+          "en": "With several lessons a week you drive the Zuilense Ring and Overvecht in quick succession. So you remember better what you learned in the previous lesson.",
+          "week_nl": "Zo kan je week eruitzien: maandag de A28 en knooppunt Rijnsweerd, woensdag Overvecht en Zuilen, vrijdag Maarssen en via De Bilt terug.",
+          "week_en": "This is what your week can look like: Monday the A28 and the Rijnsweerd interchange, Wednesday Overvecht and Zuilen, Friday Maarssen and back through De Bilt."
         }
       },
       "examen": {
@@ -807,14 +811,14 @@
         52.2117,
         5.2878
       ],
-      "intro_nl": "Wij geven rijles in Baarn, in een automaat of een schakelauto. Je praktijkexamen doe je bij CBR Eemnes, in dezelfde lesauto waarin je les hebt gehad. Zo is niets nieuw op de grote dag. Meld je vandaag aan en je rijdt binnen 1 à 2 dagen je eerste les.",
+      "intro_nl": "Onze autorijschool geeft rijles in Baarn, in een automaat of een schakelauto. Je praktijkexamen doe je bij CBR Eemnes, in dezelfde lesauto waarin je les hebt gehad. Zo is niets nieuw op de grote dag. Meld je vandaag aan en je rijdt binnen 1 à 2 dagen je eerste les.",
       "intro_en": "We teach driving lessons in Baarn, in an automatic or a manual car. You take your practical exam at CBR Eemnes, in the same lesson car you practised in. So nothing is new on the big day. Sign up today and you drive your first lesson within 1 to 2 days.",
       "faq": [
         {
           "q_nl": "Halen jullie mij op in Baarn?",
-          "a_nl": "Ja, wij halen je thuis op in Baarn. Je hoeft dus niet naar een leslocatie te reizen.",
+          "a_nl": "Ja, wij halen je thuis op in Baarn. Je kunt ook instappen bij station Baarn.",
           "q_en": "Do you pick me up in Baarn?",
-          "a_en": "Yes, we pick you up at home in Baarn. So you don't have to travel to a lesson location."
+          "a_en": "Yes, we pick you up at home in Baarn. You can also get in at Baarn station."
         },
         {
           "q_nl": "Waar doe ik praktijkexamen als ik in Baarn woon?",
@@ -888,7 +892,9 @@
           "kop_nl": "Spoedcursus rijbewijs in Baarn",
           "kop_en": "Intensive course in Baarn",
           "nl": "Baarn is zelf een deel van het examengebied. Bij een spoedcursus rijden we de ene dag in Baarn en Eemnes en de andere dag in Hilversum of Huizen.",
-          "en": "Baarn itself is part of the exam area. With an intensive course we drive in Baarn and Eemnes one day and in Hilversum or Huizen the next."
+          "en": "Baarn itself is part of the exam area. With an intensive course we drive in Baarn and Eemnes one day and in Hilversum or Huizen the next.",
+          "week_nl": "Zo kan je week eruitzien: maandag Baarn en Eemnes, woensdag de A1 en de A27, vrijdag Laren, Blaricum en Huizen.",
+          "week_en": "This is what your week can look like: Monday Baarn and Eemnes, Wednesday the A1 and the A27, Friday Laren, Blaricum and Huizen."
         }
       },
       "examen": {
@@ -940,7 +946,7 @@
         52.244,
         5.379
       ],
-      "intro_nl": "Wij geven rijles in Bunschoten-Spakenburg, in een automaat of een schakelauto. Je praktijkexamen doe je bij CBR Leusden, in dezelfde lesauto waarin je les hebt gehad. Zo is niets nieuw op de grote dag. Meld je vandaag aan en je rijdt binnen 1 à 2 dagen je eerste les.",
+      "intro_nl": "Onze autorijschool geeft rijles in Bunschoten-Spakenburg, in een automaat of een schakelauto. Je praktijkexamen doe je bij CBR Leusden, in dezelfde lesauto waarin je les hebt gehad. Zo is niets nieuw op de grote dag. Meld je vandaag aan en je rijdt binnen 1 à 2 dagen je eerste les.",
       "intro_en": "We teach driving lessons in Bunschoten-Spakenburg, in an automatic or a manual car. You take your practical exam at CBR Leusden, in the same lesson car you practised in. So nothing is new on the big day. Sign up today and you drive your first lesson within 1 to 2 days.",
       "faq": [
         {
@@ -1075,7 +1081,7 @@
         52.0806,
         5.4167
       ],
-      "intro_nl": "Wij geven rijles in Woudenberg, in een automaat of een schakelauto. Je praktijkexamen doe je bij CBR Leusden, in dezelfde lesauto waarin je les hebt gehad. Zo is niets nieuw op de grote dag. Meld je vandaag aan en je rijdt binnen 1 à 2 dagen je eerste les.",
+      "intro_nl": "Onze autorijschool geeft rijles in Woudenberg, in een automaat of een schakelauto. Je praktijkexamen doe je bij CBR Leusden, in dezelfde lesauto waarin je les hebt gehad. Zo is niets nieuw op de grote dag. Meld je vandaag aan en je rijdt binnen 1 à 2 dagen je eerste les.",
       "intro_en": "We teach driving lessons in Woudenberg, in an automatic or a manual car. You take your practical exam at CBR Leusden, in the same lesson car you practised in. So nothing is new on the big day. Sign up today and you drive your first lesson within 1 to 2 days.",
       "faq": [
         {
@@ -1158,7 +1164,9 @@
           "kop_nl": "Spoedcursus rijbewijs in Woudenberg",
           "kop_en": "Intensive course in Woudenberg",
           "nl": "Vanuit Woudenberg ben je zonder snelweg in Leusden. Zo houd je in elke les tijd over voor het examengebied. Handig als je in korte tijd veel wilt oefenen.",
-          "en": "From Woudenberg you reach Leusden without the motorway. So every lesson leaves time for the exam area. Handy if you want to practise a lot in a short time."
+          "en": "From Woudenberg you reach Leusden without the motorway. So every lesson leaves time for the exam area. Handy if you want to practise a lot in a short time.",
+          "week_nl": "Zo kan je week eruitzien: maandag de N226 en Leusden, woensdag Randenbroek en Liendert, vrijdag Hoevelaken en via de A28 en de N224 terug.",
+          "week_en": "This is what your week can look like: Monday the N226 and Leusden, Wednesday Randenbroek and Liendert, Friday Hoevelaken and back via the A28 and the N224."
         }
       },
       "examen": {
@@ -1210,7 +1218,7 @@
         52.1186,
         5.2875
       ],
-      "intro_nl": "Wij geven rijles in Soesterberg, in een automaat of een schakelauto. Je praktijkexamen doe je bij CBR Leusden, in dezelfde lesauto waarin je les hebt gehad. Zo is niets nieuw op de grote dag. Meld je vandaag aan en je rijdt binnen 1 à 2 dagen je eerste les.",
+      "intro_nl": "Onze autorijschool geeft rijles in Soesterberg, in een automaat of een schakelauto. Je praktijkexamen doe je bij CBR Leusden, in dezelfde lesauto waarin je les hebt gehad. Zo is niets nieuw op de grote dag. Meld je vandaag aan en je rijdt binnen 1 à 2 dagen je eerste les.",
       "intro_en": "We teach driving lessons in Soesterberg, in an automatic or a manual car. You take your practical exam at CBR Leusden, in the same lesson car you practised in. So nothing is new on the big day. Sign up today and you drive your first lesson within 1 to 2 days.",
       "faq": [
         {
@@ -1293,7 +1301,9 @@
           "kop_nl": "Spoedcursus rijbewijs in Soesterberg",
           "kop_en": "Intensive course in Soesterberg",
           "nl": "In één rechte lijn naar Leusden: vanuit Soesterberg zijn we snel in het examengebied. Met meerdere lessen per week pakken we steeds een andere wijk.",
-          "en": "In a straight line to Leusden: from Soesterberg we are quickly in the exam area. With several lessons a week we take a different district each time."
+          "en": "In a straight line to Leusden: from Soesterberg we are quickly in the exam area. With several lessons a week we take a different district each time.",
+          "week_nl": "Zo kan je week eruitzien: maandag de A28 en Leusden, woensdag Randenbroek en Liendert, vrijdag Hoevelaken en over de Amersfoortsestraat terug.",
+          "week_en": "This is what your week can look like: Monday the A28 and Leusden, Wednesday Randenbroek and Liendert, Friday Hoevelaken and back along Amersfoortsestraat."
         }
       },
       "examen": {
@@ -1345,7 +1355,7 @@
         52.1286,
         5.2009
       ],
-      "intro_nl": "Wij geven rijles in Bilthoven, in een automaat of een schakelauto. Je praktijkexamen doe je bij CBR Utrecht, in dezelfde lesauto waarin je les hebt gehad. Zo is niets nieuw op de grote dag. Meld je vandaag aan en je rijdt binnen 1 à 2 dagen je eerste les.",
+      "intro_nl": "Onze autorijschool geeft rijles in Bilthoven, in een automaat of een schakelauto. Je praktijkexamen doe je bij CBR Utrecht, in dezelfde lesauto waarin je les hebt gehad. Zo is niets nieuw op de grote dag. Meld je vandaag aan en je rijdt binnen 1 à 2 dagen je eerste les.",
       "intro_en": "We teach driving lessons in Bilthoven, in an automatic or a manual car. You take your practical exam at CBR Utrecht, in the same lesson car you practised in. So nothing is new on the big day. Sign up today and you drive your first lesson within 1 to 2 days.",
       "faq": [
         {
@@ -1478,7 +1488,7 @@
         52.11,
         5.1806
       ],
-      "intro_nl": "Wij geven rijles in De Bilt, in een automaat of een schakelauto. Je praktijkexamen doe je bij CBR Utrecht, in dezelfde lesauto waarin je les hebt gehad. Zo is niets nieuw op de grote dag. Meld je vandaag aan en je rijdt binnen 1 à 2 dagen je eerste les.",
+      "intro_nl": "Onze autorijschool geeft rijles in De Bilt, in een automaat of een schakelauto. Je praktijkexamen doe je bij CBR Utrecht, in dezelfde lesauto waarin je les hebt gehad. Zo is niets nieuw op de grote dag. Meld je vandaag aan en je rijdt binnen 1 à 2 dagen je eerste les.",
       "intro_en": "We teach driving lessons in De Bilt, in an automatic or a manual car. You take your practical exam at CBR Utrecht, in the same lesson car you practised in. So nothing is new on the big day. Sign up today and you drive your first lesson within 1 to 2 days.",
       "faq": [
         {
@@ -1613,7 +1623,7 @@
         52.26,
         5.22
       ],
-      "intro_nl": "Wij geven rijles in Hilversum, Huizen, Bussum, Naarden, Laren, Blaricum en Eemnes, in een automaat of een schakelauto. We trainen in heel het Gooi, waar je ook examen doet: je praktijkexamen rijd je bij CBR Eemnes, in dezelfde lesauto waarin je les hebt gehad. Meld je vandaag aan en je rijdt binnen 1 à 2 dagen je eerste les.",
+      "intro_nl": "Onze autorijschool geeft rijles in Hilversum, Huizen, Bussum, Naarden, Laren, Blaricum en Eemnes, in een automaat of een schakelauto. We trainen in heel het Gooi, waar je ook examen doet: je praktijkexamen rijd je bij CBR Eemnes, in dezelfde lesauto waarin je les hebt gehad. Meld je vandaag aan en je rijdt binnen 1 à 2 dagen je eerste les.",
       "intro_en": "We give driving lessons in Hilversum, Huizen, Bussum, Naarden, Laren, Blaricum and Eemnes, in an automatic or a manual car. We train across the whole Gooi region, where you also take your exam: you drive your practical exam at CBR Eemnes, in the same lesson car you practised in. Sign up today and you drive your first lesson within 1 to 2 days.",
       "faq": [
         {
@@ -1802,7 +1812,7 @@
         52.2292,
         5.1669
       ],
-      "intro_nl": "Wij geven rijles in Hilversum, in een automaat of een schakelauto. We halen je thuis op of je stapt in bij station Hilversum. Je praktijkexamen rijd je bij CBR Eemnes, in dezelfde lesauto waarin je les hebt gehad. Meld je vandaag aan en je rijdt binnen 1 à 2 dagen je eerste les.",
+      "intro_nl": "Onze autorijschool geeft rijles in Hilversum, in een automaat of een schakelauto. We halen je thuis op of je stapt in bij station Hilversum. Je praktijkexamen rijd je bij CBR Eemnes, in dezelfde lesauto waarin je les hebt gehad. Meld je vandaag aan en je rijdt binnen 1 à 2 dagen je eerste les.",
       "intro_en": "We give driving lessons in Hilversum, in an automatic or a manual car. We pick you up at home or you get in at Hilversum station. You drive your practical exam at CBR Eemnes, in the same lesson car you practised in. Sign up today and you drive your first lesson within 1 to 2 days.",
       "faq": [
         {
@@ -1979,14 +1989,14 @@
         52.2737,
         5.1615
       ],
-      "intro_nl": "Wij geven rijles in Bussum en Naarden, in een automaat of een schakelauto. We halen je thuis op of je stapt in bij station Naarden-Bussum. Je praktijkexamen rijd je bij CBR Eemnes, in dezelfde lesauto waarin je les hebt gehad. Meld je vandaag aan en je rijdt binnen 1 à 2 dagen je eerste les.",
+      "intro_nl": "Onze autorijschool geeft rijles in Bussum en Naarden, in een automaat of een schakelauto. We halen je thuis op of je stapt in bij station Naarden-Bussum. Je praktijkexamen rijd je bij CBR Eemnes, in dezelfde lesauto waarin je les hebt gehad. Meld je vandaag aan en je rijdt binnen 1 à 2 dagen je eerste les.",
       "intro_en": "We give driving lessons in Bussum and Naarden, in an automatic or a manual car. We pick you up at home or you get in at Naarden-Bussum station. You drive your practical exam at CBR Eemnes, in the same lesson car you practised in. Sign up today and you drive your first lesson within 1 to 2 days.",
       "faq": [
         {
           "q_nl": "Halen jullie mij thuis op in Bussum en Naarden?",
-          "a_nl": "Ja. Wij halen je thuis op in Bussum en Naarden en brengen je na de les weer terug.",
+          "a_nl": "Ja, wij halen je thuis op in Bussum en Naarden. Je kunt ook instappen bij station Naarden-Bussum of Bussum Zuid.",
           "q_en": "Do you pick me up at home in Bussum and Naarden?",
-          "a_en": "Yes. We pick you up at home in Bussum and Naarden and bring you back after the lesson."
+          "a_en": "Yes, we pick you up at home in Bussum and Naarden. You can also get in at Naarden-Bussum or Bussum Zuid station."
         },
         {
           "q_nl": "Waar doe ik praktijkexamen als ik in Bussum en Naarden woon?",
@@ -2109,7 +2119,9 @@
           "kop_nl": "Spoedcursus rijbewijs in Bussum en Naarden",
           "kop_en": "Intensive course in Bussum and Naarden",
           "nl": "Wil je snel klaar zijn? Dan rijden we vanuit Bussum of Naarden meerdere keren per week naar Eemnes, Laren, Blaricum en Huizen.",
-          "en": "Want to be ready soon? Then we drive from Bussum or Naarden to Eemnes, Laren, Blaricum and Huizen several times a week."
+          "en": "Want to be ready soon? Then we drive from Bussum or Naarden to Eemnes, Laren, Blaricum and Huizen several times a week.",
+          "week_nl": "Zo kan je week eruitzien: maandag de A1 en de A27 naar Eemnes, woensdag Laren en Blaricum, vrijdag Huizen en via Naarden terug.",
+          "week_en": "This is what your week can look like: Monday the A1 and the A27 to Eemnes, Wednesday Laren and Blaricum, Friday Huizen and back via Naarden."
         }
       },
       "examen": {
@@ -2163,7 +2175,7 @@
         52.2993,
         5.2414
       ],
-      "intro_nl": "Wij geven rijles in Huizen, in een automaat of een schakelauto. We halen je thuis op. Je praktijkexamen rijd je bij CBR Eemnes, vlakbij, in dezelfde lesauto waarin je les hebt gehad. Meld je vandaag aan en je rijdt binnen 1 à 2 dagen je eerste les.",
+      "intro_nl": "Onze autorijschool geeft rijles in Huizen, in een automaat of een schakelauto. We halen je thuis op. Je praktijkexamen rijd je bij CBR Eemnes, vlakbij, in dezelfde lesauto waarin je les hebt gehad. Meld je vandaag aan en je rijdt binnen 1 à 2 dagen je eerste les.",
       "intro_en": "We give driving lessons in Huizen, in an automatic or a manual car. We pick you up at home. You drive your practical exam at nearby CBR Eemnes, in the same lesson car you practised in. Sign up today and you drive your first lesson within 1 to 2 days.",
       "faq": [
         {
@@ -2293,7 +2305,9 @@
           "kop_nl": "Spoedcursus rijbewijs in Huizen",
           "kop_en": "Intensive course in Huizen",
           "nl": "Je woont al in het examengebied van CBR Eemnes. Elke les begint dus meteen met oefenen. Met een spoedcursus uit Huizen telt elk kwartier.",
-          "en": "You already live in the exam area of CBR Eemnes. So every lesson starts with practice right away. With an intensive course from Huizen every quarter of an hour counts."
+          "en": "You already live in the exam area of CBR Eemnes. So every lesson starts with practice right away. With an intensive course from Huizen every quarter of an hour counts.",
+          "week_nl": "Zo kan je week eruitzien: maandag de rotondes in Huizen, woensdag de A27 en Eemnes, vrijdag Laren, Blaricum en Hilversum.",
+          "week_en": "This is what your week can look like: Monday the roundabouts in Huizen, Wednesday the A27 and Eemnes, Friday Laren, Blaricum and Hilversum."
         }
       },
       "examen": {
@@ -2347,7 +2361,7 @@
         52.2536,
         5.2575
       ],
-      "intro_nl": "Wij geven rijles in Eemnes, in een automaat of een schakelauto. We halen je thuis op. Je praktijkexamen rijd je bij CBR Eemnes, gewoon in je eigen dorp, in dezelfde lesauto waarin je les hebt gehad. Zo ken je het examengebied al door je lessen. Meld je vandaag aan en je rijdt binnen 1 à 2 dagen je eerste les.",
+      "intro_nl": "Onze autorijschool geeft rijles in Eemnes, in een automaat of een schakelauto. We halen je thuis op. Je praktijkexamen rijd je bij CBR Eemnes, gewoon in je eigen dorp, in dezelfde lesauto waarin je les hebt gehad. Zo ken je het examengebied al door je lessen. Meld je vandaag aan en je rijdt binnen 1 à 2 dagen je eerste les.",
       "intro_en": "We give driving lessons in Eemnes, in an automatic or a manual car. We pick you up at home. You drive your practical exam at CBR Eemnes, right in your own village, in the same lesson car you practised in. So you already know the exam area from your lessons. Sign up today and you drive your first lesson within 1 to 2 days.",
       "faq": [
         {
@@ -2532,7 +2546,7 @@
         52.2722,
         5.2425
       ],
-      "intro_nl": "Wij geven rijles in Blaricum, in een automaat of een schakelauto. We halen je thuis op. Je praktijkexamen rijd je bij CBR Eemnes, vlak naast Blaricum, in dezelfde lesauto waarin je les hebt gehad. Zo ken je het examengebied al door je lessen. Meld je vandaag aan en je rijdt binnen 1 à 2 dagen je eerste les.",
+      "intro_nl": "Onze autorijschool geeft rijles in Blaricum, in een automaat of een schakelauto. We halen je thuis op. Je praktijkexamen rijd je bij CBR Eemnes, vlak naast Blaricum, in dezelfde lesauto waarin je les hebt gehad. Zo ken je het examengebied al door je lessen. Meld je vandaag aan en je rijdt binnen 1 à 2 dagen je eerste les.",
       "intro_en": "We give driving lessons in Blaricum, in an automatic or a manual car. We pick you up at home. You drive your practical exam at CBR Eemnes, right next to Blaricum, in the same lesson car you practised in. So you already know the exam area from your lessons. Sign up today and you drive your first lesson within 1 to 2 days.",
       "faq": [
         {
@@ -2709,7 +2723,7 @@
         52.2567,
         5.2286
       ],
-      "intro_nl": "Wij geven rijles in Laren, in een automaat of een schakelauto. We halen je thuis op. Je praktijkexamen rijd je bij CBR Eemnes, vlak naast Laren, in dezelfde lesauto waarin je les hebt gehad. Zo ken je het examengebied al door je lessen. Meld je vandaag aan en je rijdt binnen 1 à 2 dagen je eerste les.",
+      "intro_nl": "Onze autorijschool geeft rijles in Laren, in een automaat of een schakelauto. We halen je thuis op. Je praktijkexamen rijd je bij CBR Eemnes, vlak naast Laren, in dezelfde lesauto waarin je les hebt gehad. Zo ken je het examengebied al door je lessen. Meld je vandaag aan en je rijdt binnen 1 à 2 dagen je eerste les.",
       "intro_en": "We give driving lessons in Laren, in an automatic or a manual car. We pick you up at home. You drive your practical exam at CBR Eemnes, right next to Laren, in the same lesson car you practised in. So you already know the exam area from your lessons. Sign up today and you drive your first lesson within 1 to 2 days.",
       "faq": [
         {
@@ -2886,7 +2900,7 @@
         52.3508,
         5.2647
       ],
-      "intro_nl": "Wij geven rijles in Almere, in een automaat of een schakelauto. We halen je thuis op, of je stapt in bij station Almere Centrum. Je praktijkexamen rijd je bij CBR Eemnes, in dezelfde lesauto waarin je les hebt gehad. Meld je vandaag aan en je rijdt binnen 1 à 2 dagen je eerste les.",
+      "intro_nl": "Onze autorijschool geeft rijles in Almere, in een automaat of een schakelauto. We halen je thuis op, of je stapt in bij station Almere Centrum. Je praktijkexamen rijd je bij CBR Eemnes, in dezelfde lesauto waarin je les hebt gehad. Meld je vandaag aan en je rijdt binnen 1 à 2 dagen je eerste les.",
       "intro_en": "We give driving lessons in Almere, in an automatic or a manual car. We pick you up at home, or you get in at Almere Centrum station. You drive your practical exam at CBR Eemnes, in the same lesson car you practised in. Sign up today and you drive your first lesson within 1 to 2 days.",
       "faq": [
         {
@@ -3064,7 +3078,7 @@
         52.0907,
         5.1214
       ],
-      "intro_nl": "Wij geven rijles in heel Utrecht, ook in Overvecht en Leidsche Rijn, en in Nieuwegein, Houten, IJsselstein en Maarssen. In een automaat of een schakelauto. Je praktijkexamen rijd je bij CBR Utrecht, in dezelfde lesauto waarin je les hebt gehad. Zo is niets nieuw op de grote dag. Meld je vandaag aan en je rijdt binnen 1 à 2 dagen je eerste les.",
+      "intro_nl": "Onze autorijschool geeft rijles in heel Utrecht, ook in Overvecht en Leidsche Rijn, en in Nieuwegein, Houten, IJsselstein en Maarssen. In een automaat of een schakelauto. Je praktijkexamen rijd je bij CBR Utrecht, in dezelfde lesauto waarin je les hebt gehad. Zo is niets nieuw op de grote dag. Meld je vandaag aan en je rijdt binnen 1 à 2 dagen je eerste les.",
       "intro_en": "We give driving lessons all over Utrecht, including Overvecht and Leidsche Rijn, and in Nieuwegein, Houten, IJsselstein and Maarssen. In an automatic or a manual car. You drive your practical exam at CBR Utrecht, in the same lesson car you practised in. So nothing is new on the big day. Sign up today and you drive your first lesson within 1 to 2 days.",
       "faq": [
         {
@@ -3268,7 +3282,7 @@
         52.0291,
         5.0811
       ],
-      "intro_nl": "Wij geven rijles in Nieuwegein, in een automaat of een schakelauto. Wij halen je thuis op in Nieuwegein. Je praktijkexamen rijd je bij CBR Utrecht, in dezelfde lesauto waarin je les hebt gehad. Zo is niets nieuw op de grote dag. Meld je vandaag aan en je rijdt binnen 1 à 2 dagen je eerste les.",
+      "intro_nl": "Onze autorijschool geeft rijles in Nieuwegein, in een automaat of een schakelauto. Wij halen je thuis op in Nieuwegein. Je praktijkexamen rijd je bij CBR Utrecht, in dezelfde lesauto waarin je les hebt gehad. Zo is niets nieuw op de grote dag. Meld je vandaag aan en je rijdt binnen 1 à 2 dagen je eerste les.",
       "intro_en": "We give driving lessons in Nieuwegein, in an automatic or a manual car. We pick you up at home in Nieuwegein. You drive your practical exam at CBR Utrecht, in the same lesson car you practised in. So nothing is new on the big day. Sign up today and you drive your first lesson within 1 to 2 days.",
       "faq": [
         {
@@ -3443,7 +3457,7 @@
         52.0283,
         5.1686
       ],
-      "intro_nl": "Wij geven rijles in Houten, in een automaat of een schakelauto. Wij halen je thuis op in Houten. Je praktijkexamen rijd je bij CBR Utrecht, in dezelfde lesauto waarin je les hebt gehad. Zo is niets nieuw op de grote dag. Meld je vandaag aan en je rijdt binnen 1 à 2 dagen je eerste les.",
+      "intro_nl": "Onze autorijschool geeft rijles in Houten, in een automaat of een schakelauto. Wij halen je thuis op in Houten. Je praktijkexamen rijd je bij CBR Utrecht, in dezelfde lesauto waarin je les hebt gehad. Zo is niets nieuw op de grote dag. Meld je vandaag aan en je rijdt binnen 1 à 2 dagen je eerste les.",
       "intro_en": "We give driving lessons in Houten, in an automatic or a manual car. We pick you up at home in Houten. You drive your practical exam at CBR Utrecht, in the same lesson car you practised in. So nothing is new on the big day. Sign up today and you drive your first lesson within 1 to 2 days.",
       "faq": [
         {
@@ -3618,7 +3632,7 @@
         52.0198,
         5.0433
       ],
-      "intro_nl": "Wij geven rijles in IJsselstein, in een automaat of een schakelauto. Wij halen je thuis op in IJsselstein. Je praktijkexamen rijd je bij CBR Utrecht, in dezelfde lesauto waarin je les hebt gehad. Zo is niets nieuw op de grote dag. Meld je vandaag aan en je rijdt binnen 1 à 2 dagen je eerste les.",
+      "intro_nl": "Onze autorijschool geeft rijles in IJsselstein, in een automaat of een schakelauto. Wij halen je thuis op in IJsselstein. Je praktijkexamen rijd je bij CBR Utrecht, in dezelfde lesauto waarin je les hebt gehad. Zo is niets nieuw op de grote dag. Meld je vandaag aan en je rijdt binnen 1 à 2 dagen je eerste les.",
       "intro_en": "We give driving lessons in IJsselstein, in an automatic or a manual car. We pick you up at home in IJsselstein. You drive your practical exam at CBR Utrecht, in the same lesson car you practised in. So nothing is new on the big day. Sign up today and you drive your first lesson within 1 to 2 days.",
       "faq": [
         {
@@ -3793,7 +3807,7 @@
         52.135,
         5.0414
       ],
-      "intro_nl": "Wij geven rijles in Maarssen, in een automaat of een schakelauto. Wij halen je thuis op in Maarssen. Je praktijkexamen rijd je bij CBR Utrecht, in dezelfde lesauto waarin je les hebt gehad. Zo is niets nieuw op de grote dag. Meld je vandaag aan en je rijdt binnen 1 à 2 dagen je eerste les.",
+      "intro_nl": "Onze autorijschool geeft rijles in Maarssen, in een automaat of een schakelauto. Wij halen je thuis op in Maarssen. Je praktijkexamen rijd je bij CBR Utrecht, in dezelfde lesauto waarin je les hebt gehad. Zo is niets nieuw op de grote dag. Meld je vandaag aan en je rijdt binnen 1 à 2 dagen je eerste les.",
       "intro_en": "We give driving lessons in Maarssen, in an automatic or a manual car. We pick you up at home in Maarssen. You drive your practical exam at CBR Utrecht, in the same lesson car you practised in. So nothing is new on the big day. Sign up today and you drive your first lesson within 1 to 2 days.",
       "faq": [
         {
@@ -3968,7 +3982,7 @@
         52.3676,
         4.9041
       ],
-      "intro_nl": "Wij geven rijles in heel Amsterdam: Centrum, Noord, Oost, Zuid, West, Nieuw-West en Zuidoost. In een automaat of een schakelauto. Je leert rijden tussen trams, fietsers en druk stadsverkeer. Je praktijkexamen rijd je bij CBR Amsterdam, in dezelfde lesauto waarin je les hebt gehad. Zo is niets nieuw op de grote dag. Meld je vandaag aan en je rijdt binnen 1 à 2 dagen je eerste les.",
+      "intro_nl": "Onze autorijschool geeft rijles in heel Amsterdam: Centrum, Noord, Oost, Zuid, West, Nieuw-West en Zuidoost. In een automaat of een schakelauto. Je leert rijden tussen trams, fietsers en druk stadsverkeer. Je praktijkexamen rijd je bij CBR Amsterdam, in dezelfde lesauto waarin je les hebt gehad. Zo is niets nieuw op de grote dag. Meld je vandaag aan en je rijdt binnen 1 à 2 dagen je eerste les.",
       "intro_en": "We give driving lessons all over Amsterdam: Centrum, Noord, Oost, Zuid, West, Nieuw-West and Zuidoost. In an automatic or a manual car. You learn to drive among trams, cyclists and busy city traffic. You drive your practical exam at CBR Amsterdam, in the same lesson car you practised in. So nothing is new on the big day. Sign up today and you drive your first lesson within 1 to 2 days.",
       "faq": [
         {
@@ -4173,7 +4187,7 @@
         52.3008,
         4.8639
       ],
-      "intro_nl": "Wij geven rijles in Amstelveen, in een automaat of een schakelauto. Wij halen je thuis op in Amstelveen. Je praktijkexamen rijd je bij CBR Amsterdam, in dezelfde lesauto waarin je les hebt gehad. Zo is niets nieuw op de grote dag. Meld je vandaag aan en je rijdt binnen 1 à 2 dagen je eerste les.",
+      "intro_nl": "Onze autorijschool geeft rijles in Amstelveen, in een automaat of een schakelauto. Wij halen je thuis op in Amstelveen. Je praktijkexamen rijd je bij CBR Amsterdam, in dezelfde lesauto waarin je les hebt gehad. Zo is niets nieuw op de grote dag. Meld je vandaag aan en je rijdt binnen 1 à 2 dagen je eerste les.",
       "intro_en": "We give driving lessons in Amstelveen, in an automatic or a manual car. We pick you up at home in Amstelveen. You drive your practical exam at CBR Amsterdam, in the same lesson car you practised in. So nothing is new on the big day. Sign up today and you drive your first lesson within 1 to 2 days.",
       "faq": [
         {
@@ -4340,7 +4354,7 @@
         52.3389,
         4.9622
       ],
-      "intro_nl": "Wij geven rijles in Diemen, in een automaat of een schakelauto. Wij halen je thuis op in Diemen. Je praktijkexamen rijd je bij CBR Amsterdam, in dezelfde lesauto waarin je les hebt gehad. Zo is niets nieuw op de grote dag. Meld je vandaag aan en je rijdt binnen 1 à 2 dagen je eerste les.",
+      "intro_nl": "Onze autorijschool geeft rijles in Diemen, in een automaat of een schakelauto. Wij halen je thuis op in Diemen. Je praktijkexamen rijd je bij CBR Amsterdam, in dezelfde lesauto waarin je les hebt gehad. Zo is niets nieuw op de grote dag. Meld je vandaag aan en je rijdt binnen 1 à 2 dagen je eerste les.",
       "intro_en": "We give driving lessons in Diemen, in an automatic or a manual car. We pick you up at home in Diemen. You drive your practical exam at CBR Amsterdam, in the same lesson car you practised in. So nothing is new on the big day. Sign up today and you drive your first lesson within 1 to 2 days.",
       "faq": [
         {
