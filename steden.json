@@ -1030,7 +1030,37 @@
           "en": "We pick you up at home in Eemnes.",
           "link": "/rijschool-eemnes"
         }
-      ]
+      ],
+      "examen": {
+        "titel_nl": "Oefenen voor je examen bij CBR Eemnes",
+        "titel_en": "Practising for your exam at CBR Eemnes",
+        "tekst_nl": "Woon je in het Gooi? Dan rijd je je praktijkexamen bij CBR Eemnes. Vaste examenroutes bestaan niet: de examinator bepaalt waar je rijdt. Daarom oefenen we in het gebied op de kaart.",
+        "tekst_en": "Do you live in the Gooi? Then you take your practical exam at CBR Eemnes. There are no fixed exam routes: the examiner decides where you drive. That is why we practise in the area on the map.",
+        "punten": [
+          [
+            "Eemnes en Baarn",
+            "de dorpen en de wegen ertussen",
+            "the villages and the roads between them"
+          ],
+          [
+            "Laren, Blaricum en Huizen",
+            "de wijken en de doorgaande wegen",
+            "the neighbourhoods and the through roads"
+          ],
+          [
+            "Hilversum",
+            "de oostkant van de stad",
+            "the east side of the city"
+          ]
+        ],
+        "slot_nl": "De A1 en de A27 lopen door dit gebied. Daar oefen je het in- en uitvoegen. In de wijken oefen je parkeren, omkeren en achteruitrijden.",
+        "slot_en": "The A1 and A27 run through this area. There you practise joining and leaving the motorway. In the neighbourhoods you practise parking, turning around and reversing.",
+        "kaart": "/kaarten/oefengebied-cbr-eemnes.webp",
+        "alt": "Kaart van het oefengebied voor CBR Eemnes: Hilversum-oost, Laren, Blaricum, Huizen, Eemnes en Baarn",
+        "link": "/cbr-eemnes",
+        "link_nl": "Alles over je examen bij CBR Eemnes",
+        "link_en": "All about your exam at CBR Eemnes"
+      }
     },
     {
       "slug": "hilversum",
