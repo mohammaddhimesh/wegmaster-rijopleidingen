@@ -354,8 +354,11 @@ def pas_jsonld_aan(h, s, url):
         elif t == "FAQPage":
             stad = [{"@type": "Question", "name": f["q_nl"],
                      "acceptedAnswer": {"@type": "Answer", "text": f["a_nl"]}} for f in s["faq"]]
-            namen = {q["name"] for q in stad}
-            d["mainEntity"] = stad + [q for q in d.get("mainEntity", []) if q.get("name") not in namen]
+            if s.get("soorten"):   # het zichtbare prijsblok (zie soortenblok) ook als vraag
+                v, a = prijsvraag(s)
+                stad.append({"@type": "Question", "name": v, "acceptedAnswer": {"@type": "Answer", "text": a}})
+            # alleen vragen die op deze pagina zichtbaar zijn; de algemene vragen staan op de homepage
+            d["mainEntity"] = stad
         nieuw = '<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False, indent=2) + "</script>"
         h = h[:m.start()] + nieuw + h[m.end():]
     for t in ("LocalBusiness", "FAQPage"):
@@ -564,6 +567,13 @@ def stadslinks(s):
 
 # prijzen voor het blok "Wat kost rijles in <stad>?" (moeten gelijk zijn aan de pakketten in index.html)
 PRIJZEN = [("15", "€795"), ("20", "€1.060"), ("30", "€1.590"), ("40", "€2.120")]
+PRIJS_NL = "Een les duurt 45 minuten. Betalen kan in termijnen, zonder rente. Het CBR-praktijkexamen (€350) betaal je apart."
+
+
+def prijsvraag(s):
+    """(vraag, antwoord) voor de FAQ-JSON-LD: dezelfde tekst als het zichtbare prijsblok."""
+    return (f'Wat kost rijles in {s.get("in_naam", s["naam"])}?',
+            ", ".join(f"{a} lessen {p}" for a, p in PRIJZEN) + ". " + PRIJS_NL)
 
 
 def soortenblok(s):
@@ -593,7 +603,7 @@ def soortenblok(s):
     prijzen = "".join(f'<li>{t("span", a + " lessen", a + " lessons")}<b>{p}</b></li>' for a, p in PRIJZEN)
     uit += ('<div class="sk">' + t("h3", f"Wat kost rijles in {n}?", f"What do driving lessons cost in {ne}?")
             + f'<ul class="sk-prijs">{prijzen}</ul>'
-            + t("p", "Een les duurt 45 minuten. Betalen kan in termijnen, zonder rente. Het CBR-praktijkexamen (€350) betaal je apart.",
+            + t("p", PRIJS_NL,
                 "A lesson takes 45 minutes. You can pay in instalments, interest-free. The CBR practical exam (€350) is paid separately.") + "</div>")
     uit += ('<div class="sk">' + t("h3", f"Proefles in {n} aanvragen", f"Book a trial lesson in {ne}")
             + t("p", f"Maak kennis met je instructeur en kijk wat bij je past: automaat of schakel, rustig opbouwen of een spoedcursus. We halen je thuis op in {n}.",
