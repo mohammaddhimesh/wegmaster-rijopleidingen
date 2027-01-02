@@ -4850,7 +4850,6 @@ function render(){
  ['pv-intro','pv-note','pv-calc-link'].forEach(id=>{const o=document.getElementById(id); if(o) o.remove();});
  if(slider){
   const spoed=/spoed/.test(location.pathname)||/spoed/.test(location.hash);
-  slider.insertAdjacentHTML('beforebegin',`<div id="pv-intro"><p class="pv-claim">${en?'We know what you’re looking for:<br><b>simply good lessons → passing.</b><br>That’s what we offer.':'Wij weten waar jij naar op zoek bent:<br><b>gewoon goede lessen → slagen.</b><br>Dat bieden wij.'}</p></div>`);
   slider.insertAdjacentHTML('afterend',note('pv-note'));
   const nt=document.getElementById('pv-note'); if(nt){ nt.insertAdjacentHTML('afterend',`<button type="button" class="pv-calc-link" id="pv-calc-link" onclick="openCostCalc()">💶 ${en?'Calculate what you pay':'Bereken wat je betaalt'} →</button>`); }
  }
